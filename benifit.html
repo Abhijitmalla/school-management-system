@@ -1,0 +1,2967 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b50" />
+    <meta name="description"
+        content="Explore the key benefits of School Management System — adaptable solutions for diverse educational institutions, 40+ integrations, award-winning cloud reliability, and 98% user satisfaction." />
+    <title>Key Benefits &amp; Solutions | School Management System</title>
+    <style>
+        :root {
+            --navy: #101b50;
+            --blue: #0862ce;
+            --blue2: #0c74dc;
+            --cyan: #00d4ff;
+            --pale: #eef6ff;
+            --green: #13a34a;
+            --ink: #101a3b;
+            --muted: #4a5876;
+            --line: #dce8f5;
+            --card-border: #e2ecf8;
+            --shadow: 0 12px 32px rgba(18, 61, 119, 0.08);
+            --shadow-hover: 0 20px 40px rgba(8, 98, 206, 0.16);
+            --dark-navy: #080e2a;
+            --dark-surface: #0e173d;
+            --dark-card: #142050;
+            --dark-line: rgba(220, 232, 245, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 82px;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font: 15px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, Arial, sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .wrap {
+            width: min(1360px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* =========================================================
+       HEADER & NAVIGATION (Identical to index.html)
+       ========================================================= */
+        .header {
+            height: 68px;
+            background: #ffffffed;
+            border-bottom: 1px solid #e7eef7;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 16px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .brand svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .links a {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            transition: all 0.2s ease;
+        }
+
+        .links a:hover,
+        .links a.active {
+            background: #eaf3ff;
+            color: #075cc3;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0968dc, #0452b4);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #0860ce;
+            box-shadow: 0 8px 18px rgba(8, 98, 206, 0.24);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #0a73f5, #075cc3);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(8, 98, 206, 0.32);
+        }
+
+        .btn.outline {
+            background: #fff;
+            color: var(--navy);
+            border-color: #cfdeee;
+            box-shadow: none;
+        }
+
+        .btn.outline:hover {
+            background: #f4f8fe;
+            border-color: #bad3ed;
+            color: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        .btn.secondary-btn {
+            background: #ffffff;
+            color: var(--navy);
+            border: 1px solid #d2e3f5;
+            box-shadow: 0 4px 14px rgba(16, 27, 80, 0.06);
+        }
+
+        .btn.secondary-btn:hover {
+            background: #f2f7fe;
+            border-color: #b7d6fb;
+            color: var(--blue);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* =========================================================
+       HERO / TOP INTRO SECTION: Adaptable Solutions
+       ========================================================= */
+        .benefits-hero {
+            padding: 56px 0 36px;
+            background: radial-gradient(circle at 50% 0%, #eaf3ff 0%, #ffffff 70%);
+            text-align: center;
+            position: relative;
+        }
+
+        .section-pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--blue);
+            background: #e6f1fe;
+            border: 1px solid #c9e0fc;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-bottom: 16px;
+        }
+
+        .section-pill-tag svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .benefits-hero h1 {
+            font-size: clamp(30px, 4.4vw, 46px);
+            font-weight: 850;
+            color: var(--navy);
+            letter-spacing: -1px;
+            margin: 0 0 14px;
+            line-height: 1.15;
+        }
+
+        .benefits-hero h1 span.gradient-text {
+            background: linear-gradient(135deg, #0b68cf 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .benefits-hero p.hero-subtitle {
+            max-width: 780px;
+            margin: 0 auto 48px;
+            font-size: 16.5px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+       SOLUTIONS SHOWCASE CLUSTERS (Matching Image Architecture)
+       ========================================================= */
+        .showcase-cluster {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .showcase-cluster.reverse {
+            grid-template-columns: 0.85fr 1.15fr;
+            margin-bottom: 60px;
+        }
+
+        /* Cards Grid */
+        .solution-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .solution-cards-grid.five-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .solution-cards-grid.five-cards .solution-card:last-child {
+            grid-column: span 2;
+        }
+
+        .solution-card {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 22px 20px;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(18, 61, 119, 0.04);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: #b9d8fc;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--pale);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid #d4e6fc;
+            transition: all 0.2s;
+        }
+
+        .solution-card:hover .card-icon-box {
+            background: linear-gradient(135deg, #0968dc, #0c74dc);
+            color: #ffffff;
+            border-color: #0862ce;
+        }
+
+        .card-icon-box svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Checkmark Circle (Matching image's check badge, styled in Fedena blue/green) */
+        .check-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #eaf3ff;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #bddbff;
+            flex-shrink: 0;
+        }
+
+        .solution-card:hover .check-badge {
+            background: #0862ce;
+            color: #ffffff;
+            border-color: #0862ce;
+        }
+
+        .check-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .solution-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0 0 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .solution-card p {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0 0 14px;
+            flex: 1;
+        }
+
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #085fc7;
+            background: #f0f6ff;
+            border: 1px solid #d7e8fc;
+            padding: 3px 8px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        /* =========================================================
+       SMARTPHONE 3D MOCKUPS (Matching Image Style in Fedena Navy & Blue)
+       ========================================================= */
+        .phone-mockup-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-glow {
+            position: absolute;
+            width: 280px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(8, 98, 206, 0.22) 0%, rgba(0, 212, 255, 0.1) 50%, transparent 75%);
+            filter: blur(36px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .phone-device {
+            position: relative;
+            z-index: 2;
+            width: 280px;
+            height: 540px;
+            background: #060b24;
+            border-radius: 42px;
+            border: 6px solid #1a2754;
+            box-shadow:
+                0 24px 60px rgba(10, 20, 60, 0.35),
+                0 0 0 2px rgba(255, 255, 255, 0.1) inset;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: rotate(-1.5deg);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .showcase-cluster.reverse .phone-device {
+            transform: rotate(1.5deg);
+        }
+
+        .phone-device:hover {
+            transform: translateY(-6px) rotate(0deg);
+            box-shadow:
+                0 30px 70px rgba(8, 98, 206, 0.4),
+                0 0 0 2px rgba(8, 98, 206, 0.4) inset;
+        }
+
+        /* Phone Speaker & Dynamic Island */
+        .phone-notch {
+            width: 88px;
+            height: 20px;
+            background: #000000;
+            border-radius: 12px;
+            margin: 10px auto 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .phone-camera {
+            width: 7px;
+            height: 7px;
+            background: #111a3b;
+            border-radius: 50%;
+            border: 1px solid #1f2d5a;
+        }
+
+        .phone-sensor {
+            width: 4px;
+            height: 4px;
+            background: #0d1633;
+            border-radius: 50%;
+        }
+
+        /* Screen UI inside Phone */
+        .phone-screen {
+            flex: 1;
+            background: linear-gradient(180deg, #0c153d 0%, #050a21 100%);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glowing 3D Orbs (Fedena Royal Blue & Cyan instead of Red) */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 110px;
+            height: 110px;
+            background: radial-gradient(circle at 35% 35%, #00d4ff 0%, #0862ce 70%, #002e75 100%);
+            box-shadow: 0 0 30px rgba(8, 98, 206, 0.6);
+            top: 50px;
+            right: -25px;
+        }
+
+        .orb-2 {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #0284c7 65%, #034f8a 100%);
+            box-shadow: 0 0 25px rgba(2, 132, 199, 0.5);
+            bottom: 80px;
+            left: -20px;
+        }
+
+        .orb-3 {
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle at 30% 30%, #60a5fa 0%, #1e40af 100%);
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.4);
+            bottom: 40px;
+            right: 35px;
+        }
+
+        /* App UI Header & Cards inside Phone */
+        .phone-status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: #9cb1d6;
+            margin-bottom: 12px;
+            z-index: 2;
+        }
+
+        .phone-app-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            z-index: 2;
+        }
+
+        .app-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0862ce, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .app-user-info strong {
+            display: block;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .app-user-info span {
+            font-size: 10px;
+            color: #8da4cb;
+        }
+
+        .app-mini-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+            z-index: 2;
+        }
+
+        .app-mini-card.highlight {
+            background: rgba(8, 98, 206, 0.25);
+            border-color: rgba(8, 98, 206, 0.4);
+        }
+
+        .app-mini-card-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .app-mini-card p {
+            font-size: 11.5px;
+            color: #e2edff;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Floating Pill Badge on Phone (Exact match to image: "HOW FEDENA HELPS +" / "FREE RESOURCES +") */
+        .phone-floating-pill {
+            position: absolute;
+            z-index: 5;
+            background: linear-gradient(135deg, #0968dc, #0452b4);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: 0 12px 28px rgba(8, 98, 206, 0.45);
+            border: 2px solid #58a2ff;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            animation: floatBadge 3.6s ease-in-out infinite;
+        }
+
+        .phone-floating-pill.top-right {
+            top: 140px;
+            right: -14px;
+        }
+
+        .phone-floating-pill.center-left {
+            top: 210px;
+            left: -14px;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes floatBadge {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .phone-floating-pill .plus-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        /* =========================================================
+       SECTION 2: AWARDS & EDTECH LEADER STRIP
+       ========================================================= */
+        .awards-section {
+            padding: 56px 0 60px;
+            background: #ffffff;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+        }
+
+        .awards-section h2 {
+            font-size: clamp(22px, 3.2vw, 30px);
+            font-weight: 850;
+            color: var(--navy);
+            letter-spacing: -0.6px;
+            margin: 0 auto 36px;
+            max-width: 720px;
+            line-height: 1.25;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            align-items: center;
+        }
+
+        .award-card {
+            background: #f8fbff;
+            border: 1px solid #e1ecf8;
+            border-radius: 14px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .award-card:hover {
+            background: #ffffff;
+            border-color: #b7d6fb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(8, 98, 206, 0.1);
+        }
+
+        .award-badge-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0862ce;
+        }
+
+        .award-badge-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .award-card strong {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--navy);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .award-card span {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        /* =========================================================
+       SECTION 3: 40+ INTEGRATIONS WITH INTERACTIVE ARC
+       ========================================================= */
+        .integrations-section {
+            padding: 84px 0;
+            background: linear-gradient(180deg, var(--dark-navy) 0%, #070d24 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .integrations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .integration-info {
+            max-width: 520px;
+        }
+
+        .tag-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 12px;
+            border-radius: 30px;
+            margin-bottom: 16px;
+        }
+
+        .integration-info h2 {
+            font-size: clamp(28px, 3.8vw, 42px);
+            font-weight: 850;
+            letter-spacing: -0.8px;
+            margin: 0 0 16px;
+            line-height: 1.18;
+            color: #ffffff;
+        }
+
+        .integration-info h2 span {
+            color: #38bdf8;
+        }
+
+        .integration-info p {
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: #9cb2d6;
+            margin: 0 0 24px;
+        }
+
+        .integration-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #d8e5f8;
+            font-weight: 600;
+        }
+
+        .bullet-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(8, 98, 206, 0.3);
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* Integration Arc Diagram (Exact layout from image translated to Fedena blue) */
+        .integration-arc-wrap {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arc-background-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(8, 98, 206, 0.28) 0%, rgba(0, 212, 255, 0.08) 50%, transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .arc-svg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Central Hub */
+        .arc-central-hub {
+            position: relative;
+            z-index: 5;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0b68cf, #053b82);
+            border: 3px solid #60a5fa;
+            box-shadow: 0 0 40px rgba(8, 98, 206, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .arc-central-hub svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .arc-central-hub span {
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* Tool Node Bubbles */
+        .tool-node {
+            position: absolute;
+            z-index: 4;
+            background: #ffffff;
+            border-radius: 50%;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            border: 2px solid #38bdf8;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+        }
+
+        .tool-node:hover {
+            transform: translate(-50%, -50%) scale(1.15);
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+        }
+
+        .tool-node svg,
+        .tool-node img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        /* Tool Node Radial Positions (Symmetrical Arc around Central Hub) */
+        .node-google {
+            top: 18%;
+            left: 50%;
+        }
+
+        .node-microsoft {
+            top: 27%;
+            left: 73%;
+        }
+
+        .node-teams {
+            top: 27%;
+            left: 27%;
+        }
+
+        .node-stripe {
+            top: 50%;
+            left: 82%;
+        }
+
+        .node-whatsapp {
+            top: 50%;
+            left: 18%;
+        }
+
+        .node-zoom {
+            top: 72%;
+            left: 78%;
+        }
+
+        .node-canvas {
+            top: 72%;
+            left: 22%;
+        }
+
+        .node-webex {
+            top: 85%;
+            left: 66%;
+        }
+
+        .node-moodle {
+            top: 85%;
+            left: 34%;
+        }
+
+        .node-paypal {
+            top: 86%;
+            left: 50%;
+        }
+
+        /* =========================================================
+       SECTION 4: 98% USER SATISFACTION RATING & REVIEWS
+       ========================================================= */
+        .satisfaction-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at 50% 10%, #0d173d 0%, #060b24 90%);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .satisfaction-section h2 {
+            font-size: clamp(28px, 4.2vw, 44px);
+            font-weight: 850;
+            letter-spacing: -0.8px;
+            margin: 0 0 12px;
+            color: #ffffff;
+        }
+
+        .satisfaction-section h2 span.rating-blue {
+            color: #38bdf8;
+        }
+
+        .satisfaction-section p.sub-lead {
+            max-width: 640px;
+            margin: 0 auto 32px;
+            font-size: 16px;
+            color: #9ab2d6;
+        }
+
+        /* Rating Badges Row */
+        .ratings-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .rating-pill-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 30px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2edff;
+        }
+
+        .rating-pill-card .stars {
+            color: #f59e0b;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* Testimonial Cards Layout (Staggered 3-Card Center Highlighted) */
+        .reviews-trio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 24px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            text-align: left;
+        }
+
+        .review-card {
+            background: rgba(20, 32, 80, 0.6);
+            border: 1px solid rgba(220, 232, 245, 0.14);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: 28px 24px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .review-card.center-featured {
+            background: #ffffff;
+            color: var(--ink);
+            border: 2px solid #38bdf8;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 35px rgba(56, 189, 248, 0.25);
+            transform: scale(1.05);
+            z-index: 3;
+        }
+
+        .review-card.center-featured:hover {
+            transform: scale(1.07) translateY(-4px);
+        }
+
+        .featured-ribbon {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #eaf3ff;
+            color: var(--blue);
+            border: 1px solid #b7d6fb;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .review-stars {
+            color: #f59e0b;
+            font-size: 17px;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+
+        .review-card p.quote {
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin: 0 0 20px;
+            color: #c8d9f4;
+        }
+
+        .review-card.center-featured p.quote {
+            font-size: 15px;
+            color: var(--ink);
+            font-weight: 550;
+        }
+
+        .reviewer-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 14px;
+        }
+
+        .review-card.center-featured .reviewer-meta {
+            border-top-color: #e6eef8;
+        }
+
+        .reviewer-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0862ce, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .reviewer-details strong {
+            display: block;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .review-card.center-featured .reviewer-details strong {
+            color: var(--navy);
+        }
+
+        .reviewer-details span {
+            font-size: 12px;
+            color: #8da4cb;
+        }
+
+        .review-card.center-featured .reviewer-details span {
+            color: var(--muted);
+        }
+
+        /* =========================================================
+       SECTION 5: STANDOUT COMPETITIVE ADVANTAGE BANNER
+       ========================================================= */
+        .standout-banner-section {
+            padding: 70px 0;
+            background: #ffffff;
+        }
+
+        .standout-card-container {
+            background: linear-gradient(135deg, #081132 0%, #0d1a4a 100%);
+            border-radius: 28px;
+            padding: 50px 60px;
+            color: #ffffff;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 50px;
+            align-items: center;
+            border: 1px solid rgba(220, 232, 245, 0.14);
+            box-shadow: 0 24px 60px rgba(16, 27, 80, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .standout-visual-box {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .standout-circle-graphic {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #0862ce 0%, #061d5c 80%);
+            border: 6px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 50px rgba(8, 98, 206, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            position: relative;
+        }
+
+        .standout-circle-graphic svg {
+            width: 60px;
+            height: 60px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .standout-circle-graphic strong {
+            font-size: 20px;
+            font-weight: 850;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .standout-circle-graphic span {
+            font-size: 13px;
+            color: #a4c2ee;
+            margin-top: 4px;
+        }
+
+        .standout-content h2 {
+            font-size: clamp(26px, 3.4vw, 38px);
+            font-weight: 850;
+            letter-spacing: -0.7px;
+            margin: 0 0 16px;
+            line-height: 1.2;
+        }
+
+        .standout-content p {
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: #a7bede;
+            margin: 0 0 26px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .metric-item strong {
+            font-size: 24px;
+            font-weight: 850;
+            color: #38bdf8;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .metric-item span {
+            font-size: 11.5px;
+            color: #c0d3ef;
+            line-height: 1.3;
+            display: block;
+        }
+
+        /* =========================================================
+       SECTION 6: FREE RESOURCES & INSIGHTS (4-Card Grid)
+       ========================================================= */
+        .resources-section {
+            padding: 80px 0;
+            background: #f7fbff;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-header-centered {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 48px;
+        }
+
+        .section-header-centered h2 {
+            font-size: clamp(26px, 3.6vw, 38px);
+            font-weight: 850;
+            color: var(--navy);
+            letter-spacing: -0.7px;
+            margin: 0 0 12px;
+        }
+
+        .section-header-centered p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 44px;
+        }
+
+        .resource-card {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 20px rgba(18, 61, 119, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: #b7d6fb;
+        }
+
+        .resource-thumb {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            background: #edf4fc;
+        }
+
+        .resource-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .resource-card:hover .resource-img {
+            transform: scale(1.06);
+        }
+
+        .resource-body {
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .resource-category {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+
+        .resource-body h3 {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.4;
+            margin: 0 0 12px;
+            flex: 1;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-top: auto;
+            transition: gap 0.2s;
+        }
+
+        .resource-card:hover .resource-link {
+            gap: 10px;
+        }
+
+        .resources-footer-cta {
+            text-align: center;
+        }
+
+        /* =========================================================
+       SECTION 7: MAXIMIZE EFFICIENCY PRE-FOOTER CTA
+       ========================================================= */
+        .efficiency-cta-section {
+            padding: 70px 0;
+            background: #ffffff;
+        }
+
+        .efficiency-card-inner {
+            background: linear-gradient(135deg, #0a133b 0%, #060b24 100%);
+            border-radius: 28px;
+            padding: 56px 40px;
+            text-align: center;
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 25px 60px rgba(10, 20, 60, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .efficiency-card-inner .cta-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(8, 98, 206, 0.35) 0%, transparent 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(50px);
+            pointer-events: none;
+        }
+
+        .efficiency-card-inner h2 {
+            font-size: clamp(26px, 3.8vw, 42px);
+            font-weight: 850;
+            letter-spacing: -0.8px;
+            margin: 0 0 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .efficiency-card-inner h2 span {
+            color: #38bdf8;
+        }
+
+        .efficiency-card-inner p {
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #9cb2d6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .efficiency-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================================
+       SECTION 8: FOOTER (Exact Match to index.html)
+       ========================================================= */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e7eef7;
+            padding: 56px 0 24px;
+            font-size: 13px;
+            color: #55657e;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+            gap: 36px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fedena-wordmark {
+            font-size: 27px;
+            font-weight: 850;
+            letter-spacing: -0.6px;
+            color: var(--navy);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .fedena-wordmark sup {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0 0 14px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #55657e;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--blue);
+        }
+
+        .footer-company-info {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #60718d;
+            margin-bottom: 14px;
+        }
+
+        .footer-contact-highlight {
+            font-size: 13.5px;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+
+        .footer-contact-highlight a {
+            color: var(--blue);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .app-download-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .app-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 170px;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #000000;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .app-badge:hover {
+            opacity: 0.88;
+        }
+
+        .app-badge-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .app-badge-text .small {
+            font-size: 8.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #cccccc;
+        }
+
+        .app-badge-text .big {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e7eef7;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: #6c7d99;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom-links a {
+            color: #4f6385;
+            text-decoration: none;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--blue);
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f0f4f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5c7c;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--blue);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .social-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Floating Action Buttons */
+        .floating-actions {
+            position: fixed;
+            right: 22px;
+            bottom: 24px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .float-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(16, 27, 80, 0.2);
+            border: 0;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .float-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(16, 27, 80, 0.3);
+        }
+
+        .float-btn.phone {
+            background: #0862ce;
+        }
+
+        .float-btn.mail {
+            background: #0ea5e9;
+        }
+
+        .float-btn.scroll-top {
+            background: #101b50;
+        }
+
+        .float-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* =========================================================
+       RESPONSIVE BREAKPOINTS (Desktop -> Tablet -> Mobile)
+       ========================================================= */
+        @media (max-width: 1120px) {
+            .awards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 960px) {
+
+            .showcase-cluster,
+            .showcase-cluster.reverse {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .showcase-cluster.reverse .phone-mockup-wrap {
+                order: -1;
+            }
+
+            .integrations-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .integration-info {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .integration-bullets {
+                align-items: center;
+            }
+
+            .reviews-trio-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .review-card.center-featured {
+                transform: none;
+            }
+
+            .review-card.center-featured:hover {
+                transform: translateY(-4px);
+            }
+
+            .standout-card-container {
+                grid-template-columns: 1fr;
+                padding: 40px 28px;
+                text-align: center;
+                gap: 36px;
+            }
+
+            .standout-content {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .wrap {
+                width: calc(100% - 32px);
+            }
+
+            .header {
+                height: 60px;
+            }
+
+            .brand {
+                font-size: 13.5px;
+            }
+
+            .brand svg {
+                width: 36px;
+                height: 36px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                border-radius: 8px;
+                background: #f1f5fa;
+                color: var(--navy);
+                font-size: 20px;
+                border: 0;
+                cursor: pointer;
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                padding: 14px 16px 18px;
+                box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 0 0 16px 16px;
+                border-bottom: 2px solid var(--line);
+                gap: 4px;
+                z-index: 100;
+            }
+
+            .links.open {
+                display: flex;
+                animation: slideDownNav 0.22s ease-out;
+            }
+
+            @keyframes slideDownNav {
+                from {
+                    opacity: 0;
+                    transform: translateY(-8px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .links a {
+                padding: 11px 14px;
+                font-size: 14px;
+                border-radius: 8px;
+                font-weight: 700;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-actions .outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .solution-cards-grid,
+            .solution-cards-grid.five-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-cards-grid.five-cards .solution-card:last-child {
+                grid-column: span 1;
+            }
+
+            .phone-device {
+                width: 250px;
+                height: 480px;
+            }
+
+            .phone-floating-pill.top-right {
+                right: 0;
+                top: 110px;
+            }
+
+            .phone-floating-pill.center-left {
+                left: 0;
+                top: 170px;
+            }
+
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .integration-arc-wrap {
+                height: 380px;
+            }
+
+            .arc-central-hub {
+                width: 76px;
+                height: 76px;
+            }
+
+            .tool-node {
+                width: 46px;
+                height: 46px;
+            }
+
+            .tool-node svg,
+            .tool-node img {
+                width: 22px;
+                height: 22px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-row {
+                grid-template-columns: 1fr;
+            }
+
+            .efficiency-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .efficiency-buttons .btn {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .floating-actions {
+                right: 14px;
+                bottom: 16px;
+            }
+
+            .float-btn {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+       HEADER & NAVIGATION BAR
+       ========================================================= -->
+    <header class="header">
+        <div class="wrap nav">
+            <a class="brand" href="index.html" aria-label="School Management System home">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+                    <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+                    <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+                    <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+                </svg>
+                <span>School Management<br />System</span>
+            </a>
+
+            <nav class="links" id="site-menu" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about-us.html">About</a>
+                <a href="features.html">Features</a>
+                <a class="active" href="benifit.html">Benefits</a>
+                <a href="index.html#modules">Modules</a>
+                <a href="index.html#testimonials">Testimonials</a>
+                <a href="contact-us.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn outline" href="contact-us.html">♟ &nbsp;Login</a>
+                <a class="btn" href="contact-us.html">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+         HERO SECTION: Adaptable Solutions for Diverse Needs
+         ========================================================= -->
+        <section class="benefits-hero">
+            <div class="wrap">
+                <div class="section-pill-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    Tailored Institutional Solutions
+                </div>
+                <h1>Adaptable Solutions for <span class="gradient-text">Diverse Needs</span></h1>
+                <p class="hero-subtitle">
+                    Discover modular, flexible solutions engineered for educational institutions of every scale. Your
+                    institution’s
+                    unique academic model paired with our customizable cloud software.
+                </p>
+
+                <!-- CLUSTER 1: 4 Cards on Left, Smartphone on Right -->
+                <div class="showcase-cluster">
+                    <!-- 4 Cards Grid -->
+                    <div class="solution-cards-grid">
+                        <!-- Card 1: K-12 -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge" title="Fully supported module">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>K-12 Schools</h3>
+                            <p>End-to-end management for primary, middle, and secondary schools: automated roll call,
+                                dynamic report cards, bus GPS tracking, and instant parent messaging.</p>
+                            <div class="card-tag">Student &amp; Parent Portal</div>
+                        </div>
+
+                        <!-- Card 2: Higher Ed -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                        <path d="M9 9h6M9 13h6M9 17h4"></path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Higher Education</h3>
+                            <p>Purpose-built for colleges, universities, and polytechnics. Manage complex semester
+                                credits, elective registrations, faculty workloads, GPA calculation, and thesis
+                                submissions.</p>
+                            <div class="card-tag">Credits &amp; Faculty Matrix</div>
+                        </div>
+
+                        <!-- Card 3: Vocational -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                        </polygon>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Vocational Schools</h3>
+                            <p>Flexible cohort scheduling for trade schools, apprenticeship hours tracking, practical
+                                workshop compliance logs, and verifiable digital certification.</p>
+                            <div class="card-tag">Apprenticeship &amp; Skills</div>
+                        </div>
+
+                        <!-- Card 4: Language Schools -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Language Academies</h3>
+                            <p>Rolling enrollment cycles, multilingual UI for international students, CEFR level
+                                progression tracking, and automated placement test scoring.</p>
+                            <div class="card-tag">Multilingual &amp; Rolling Intake</div>
+                        </div>
+                    </div>
+
+                    <!-- Smartphone 1: "HOW WE HELP +" -->
+                    <div class="phone-mockup-wrap">
+                        <div class="phone-glow"></div>
+                        <div class="phone-device">
+                            <div class="phone-notch">
+                                <div class="phone-sensor"></div>
+                                <div class="phone-camera"></div>
+                            </div>
+                            <div class="phone-screen">
+                                <div class="floating-orb orb-1"></div>
+                                <div class="floating-orb orb-2"></div>
+                                <div class="floating-orb orb-3"></div>
+
+                                <div class="phone-status-bar">
+                                    <span>9:41 AM</span>
+                                    <span>5G • 100%</span>
+                                </div>
+
+                                <div class="phone-app-header">
+                                    <div class="app-avatar">JD</div>
+                                    <div class="app-user-info">
+                                        <strong>Johnathan Doe</strong>
+                                        <span>Grade 10 • Lincoln High</span>
+                                    </div>
+                                </div>
+
+                                <div class="app-mini-card highlight">
+                                    <div class="app-mini-card-title">Today's Schedule</div>
+                                    <p><strong>09:30 AM</strong> — Advanced Physics (Lab 3)</p>
+                                    <p><strong>11:15 AM</strong> — World Literature (Hall B)</p>
+                                </div>
+
+                                <div class="app-mini-card">
+                                    <div class="app-mini-card-title">Live Attendance</div>
+                                    <p>Attendance Record: <strong>98.4%</strong></p>
+                                    <p style="color:#38bdf8; font-size:10.5px;">✓ Biometric Check-in at 08:42 AM</p>
+                                </div>
+
+                                <div class="app-mini-card">
+                                    <div class="app-mini-card-title">Fee Status</div>
+                                    <p>Term 2 Tuition: <span style="color:#4ade80; font-weight:700;">Paid in Full</span>
+                                    </p>
+                                    <p style="font-size:10.5px;">Receipt #FDN-89421-2026</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Interactive Pill -->
+                            <div class="phone-floating-pill top-right"
+                                title="Explore how our platform empowers students and teachers">
+                                HOW WE HELP
+                                <span class="plus-icon">+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLUSTER 2: Smartphone on Left, 5 Cards on Right (Reverse Layout) -->
+                <div class="showcase-cluster reverse">
+                    <!-- Smartphone 2: "KEY BENEFITS +" -->
+                    <div class="phone-mockup-wrap">
+                        <div class="phone-glow"></div>
+                        <div class="phone-device">
+                            <div class="phone-notch">
+                                <div class="phone-sensor"></div>
+                                <div class="phone-camera"></div>
+                            </div>
+                            <div class="phone-screen">
+                                <div class="floating-orb orb-2"></div>
+                                <div class="floating-orb orb-1"></div>
+
+                                <div class="phone-status-bar">
+                                    <span>2:15 PM</span>
+                                    <span>LTE • 94%</span>
+                                </div>
+
+                                <div class="phone-app-header">
+                                    <div class="app-avatar"
+                                        style="background: linear-gradient(135deg, #0284c7, #38bdf8);">AP</div>
+                                    <div class="app-user-info">
+                                        <strong>Admin Portal</strong>
+                                        <span>Executive Analytics Hub</span>
+                                    </div>
+                                </div>
+
+                                <div class="app-mini-card highlight">
+                                    <div class="app-mini-card-title">Collection Analytics</div>
+                                    <p style="font-size:14px; font-weight:800; color:#fff;">$482,900 Collected</p>
+                                    <p style="color:#4ade80; font-size:10.5px;">+18.4% faster online reconciliation</p>
+                                </div>
+
+                                <div class="app-mini-card">
+                                    <div class="app-mini-card-title">Staff Daily Check-In</div>
+                                    <p>94 of 96 Teachers on Campus</p>
+                                    <p style="font-size:10.5px; color:#93c5fd;">2 Approved Leaves Registered</p>
+                                </div>
+
+                                <div class="app-mini-card">
+                                    <div class="app-mini-card-title">Cloud System Health</div>
+                                    <p style="color:#4ade80; font-weight:700;">● 99.98% System Uptime</p>
+                                    <p style="font-size:10.5px;">Automated Backup at 01:00 AM</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Interactive Pill -->
+                            <div class="phone-floating-pill center-left" title="Discover core administrative benefits">
+                                KEY BENEFITS
+                                <span class="plus-icon">+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Cards Grid -->
+                    <div class="solution-cards-grid five-cards">
+                        <!-- Card 1: Special Ed -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Special Education</h3>
+                            <p>Confidential Individualized Education Plans (IEP), personalized therapy registers,
+                                sensory room logs, and real-time therapist-parent communication.</p>
+                            <div class="card-tag">Individualized IEP Portfolios</div>
+                        </div>
+
+                        <!-- Card 2: Online Academies -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Online &amp; Tutoring Academies</h3>
+                            <p>Built-in video classroom launchers, automated Zoom attendance registration, digital
+                                assignment submissions, and self-paced video modules.</p>
+                            <div class="card-tag">Virtual Classrooms &amp; LMS</div>
+                        </div>
+
+                        <!-- Card 3: Music & Arts -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 18V5l12-2v13"></path>
+                                        <circle cx="6" cy="18" r="3"></circle>
+                                        <circle cx="18" cy="16" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Music &amp; Arts Academies</h3>
+                            <p>Individual 1-on-1 teacher lesson booking, studio practice room reservations, instrument
+                                inventory checkout, and recital performance logs.</p>
+                            <div class="card-tag">Studio Booking &amp; 1-on-1s</div>
+                        </div>
+
+                        <!-- Card 4: Corporate Training -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Corporate &amp; Enterprise Training</h3>
+                            <p>Employee skill matrix audits, enterprise sponsor invoicing, professional development
+                                credit tracking, and executive compliance reporting.</p>
+                            <div class="card-tag">B2B Billing &amp; Compliance</div>
+                        </div>
+
+                        <!-- Card 5: Seminaries & Religious Institutions -->
+                        <div class="solution-card">
+                            <div class="card-head">
+                                <div class="card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="check-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>Seminaries &amp; Faith-Based Schools</h3>
+                            <p>Customized spiritual formation curricula, on-campus boarding residency registers,
+                                pastoral mentorship tracking, and donor donation receipts.</p>
+                            <div class="card-tag">Boarding Logistics &amp; Mentorship</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 2: AWARDS & EDTECH LEADER STRIP
+         ========================================================= -->
+        <section class="awards-section">
+            <div class="wrap">
+                <h2>School Management System is an <strong>Award-Winning Platform</strong> &amp; a Global Leader in the
+                    EdTech Revolution</h2>
+                <div class="awards-grid">
+                    <!-- Award 1 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <strong>G2 Leader 2026</strong>
+                        <span>#1 in School ERP Usability</span>
+                    </div>
+
+                    <!-- Award 2 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
+                        </div>
+                        <strong>EdTech Breakthrough</strong>
+                        <span>Best Administration System</span>
+                    </div>
+
+                    <!-- Award 3 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z">
+                                </path>
+                            </svg>
+                        </div>
+                        <strong>Capterra 4.9/5</strong>
+                        <span>Top Ease of Use &amp; Value</span>
+                    </div>
+
+                    <!-- Award 4 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </div>
+                        <strong>Software Advice</strong>
+                        <span>FrontRunners 2026</span>
+                    </div>
+
+                    <!-- Award 5 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1c1.9-.3 3.5-1.5 4.39-3.06C19.92 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z">
+                                </path>
+                            </svg>
+                        </div>
+                        <strong>GetApp Top Pick</strong>
+                        <span>Category Leader in Education</span>
+                    </div>
+
+                    <!-- Award 6 -->
+                    <div class="award-card">
+                        <div class="award-badge-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z">
+                                </path>
+                            </svg>
+                        </div>
+                        <strong>Education Investor</strong>
+                        <span>Excellence in Cloud ERP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 3: 40+ INTEGRATIONS WITH INTERACTIVE ARC
+         ========================================================= -->
+        <section class="integrations-section">
+            <div class="wrap">
+                <div class="integrations-grid">
+                    <!-- Text Info -->
+                    <div class="integration-info">
+                        <div class="tag-dark">Seamless Connectivity</div>
+                        <h2>School Management System is Integrated with <span>40+ Modern Tools</span></h2>
+                        <p>
+                            Eliminate data silos forever. Connect your school’s daily workflows with Google Workspace,
+                            Microsoft 365,
+                            leading payment gateways, online meeting rooms, and LMS databases.
+                        </p>
+
+                        <div class="integration-bullets">
+                            <div class="bullet-item">
+                                <div class="bullet-dot">✓</div>
+                                <span>Single Sign-On (SSO) with Google &amp; Microsoft Azure AD</span>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot">✓</div>
+                                <span>Automated Fee Gateways: Stripe, PayPal, Razorpay &amp; UPI</span>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot">✓</div>
+                                <span>1-Click Virtual Classrooms: Zoom, MS Teams &amp; Google Meet</span>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-dot">✓</div>
+                                <span>Two-Way Gradebook Sync: Moodle, Canvas &amp; Google Classroom</span>
+                            </div>
+                        </div>
+
+                        <a href="contact-us.html" class="btn">Explore All 40+ Integrations &rarr;</a>
+                    </div>
+
+                    <!-- Interactive Arc Diagram -->
+                    <div class="integration-arc-wrap">
+                        <div class="arc-background-glow"></div>
+
+                        <!-- Concentric SVG Connecting Arcs -->
+                        <svg class="arc-svg-canvas" viewBox="0 0 500 500">
+                            <circle cx="250" cy="250" r="110" fill="none" stroke="rgba(56, 189, 248, 0.22)"
+                                stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                            <circle cx="250" cy="250" r="180" fill="none" stroke="rgba(56, 189, 248, 0.16)"
+                                stroke-width="1.5"></circle>
+                            <circle cx="250" cy="250" r="235" fill="none" stroke="rgba(56, 189, 248, 0.10)"
+                                stroke-width="1.5" stroke-dasharray="6 6"></circle>
+                        </svg>
+
+                        <!-- Center Hub -->
+                        <div class="arc-central-hub" title="Central School Management System Hub">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#ffffff" />
+                                <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#38bdf8" />
+                                <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#ffffff" />
+                            </svg>
+                            <span>CORE ERP</span>
+                        </div>
+
+                        <!-- Surrounding Integrated Tool Nodes (Semicircular Arc matching screenshot) -->
+                        <!-- 1. Google Workspace -->
+                        <div class="tool-node node-google" title="Google Workspace SSO & Classroom">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                    fill="#4285F4" />
+                                <path
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                    fill="#34A853" />
+                                <path
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                                    fill="#FBBC05" />
+                                <path
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                                    fill="#EA4335" />
+                            </svg>
+                        </div>
+
+                        <!-- 2. Microsoft 365 -->
+                        <div class="tool-node node-microsoft" title="Microsoft 365 & Azure AD">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="9" height="9" fill="#f25022" />
+                                <rect x="13" y="2" width="9" height="9" fill="#7fba00" />
+                                <rect x="2" y="13" width="9" height="9" fill="#00a4ef" />
+                                <rect x="13" y="13" width="9" height="9" fill="#ffb900" />
+                            </svg>
+                        </div>
+
+                        <!-- 3. Zoom Meetings -->
+                        <div class="tool-node node-zoom" title="Zoom Video Classrooms">
+                            <svg viewBox="0 0 24 24" fill="#2D8CFF">
+                                <path
+                                    d="M4 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H4zm13.5 3.5l4.5-3v11l-4.5-3V9.5z" />
+                            </svg>
+                        </div>
+
+                        <!-- 4. Microsoft Teams -->
+                        <div class="tool-node node-teams" title="Microsoft Teams Collaboration">
+                            <svg viewBox="0 0 24 24">
+                                <rect width="24" height="24" rx="4" fill="#5059C9" />
+                                <path d="M8 8h8v2.5h-2.5V17h-3v-6.5H8V8z" fill="#ffffff" />
+                            </svg>
+                        </div>
+
+                        <!-- 5. Stripe Payments -->
+                        <div class="tool-node node-stripe" title="Stripe Automated Tuition Collections">
+                            <svg viewBox="0 0 24 24" fill="#635BFF">
+                                <path
+                                    d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C17.652.825 15.19 0 12.19 0 6.643 0 2.89 2.923 2.89 7.625c0 5.485 5.568 6.452 8.784 7.643 2.502.923 3.356 1.631 3.356 2.656 0 1.042-.906 1.621-2.227 1.621-2.464 0-5.263-1.155-7.143-2.261L4.8 22.8c2.25 1.05 5.25 1.7 8.08 1.7 6.07 0 9.87-2.85 9.87-7.73 0-5.34-5.21-6.53-8.774-7.62z" />
+                            </svg>
+                        </div>
+
+                        <!-- 6. PayPal -->
+                        <div class="tool-node node-paypal" title="PayPal Global Gateway">
+                            <svg viewBox="0 0 24 24" fill="#003087">
+                                <path
+                                    d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.822a1.282 1.282 0 0 1 1.266-1.077h7.32c3.414 0 5.86 1.848 5.457 5.176-.464 3.824-3.084 5.928-6.613 5.928H9.378a.962.962 0 0 0-.95.807l-1.352 7.681z" />
+                            </svg>
+                        </div>
+
+                        <!-- 7. Moodle LMS -->
+                        <div class="tool-node node-moodle" title="Moodle Learning Management System">
+                            <svg viewBox="0 0 24 24" fill="#F98012">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-4h2v4zm-2-8a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                            </svg>
+                        </div>
+
+                        <!-- 8. Canvas LMS -->
+                        <div class="tool-node node-canvas" title="Canvas LMS Sync">
+                            <svg viewBox="0 0 24 24" fill="#E62429">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="4" fill="#ffffff" />
+                            </svg>
+                        </div>
+
+                        <!-- 9. Cisco Webex -->
+                        <div class="tool-node node-webex" title="Cisco Webex Conferencing">
+                            <svg viewBox="0 0 24 24" fill="#005073">
+                                <circle cx="8" cy="12" r="4" />
+                                <circle cx="16" cy="12" r="4" />
+                            </svg>
+                        </div>
+
+                        <!-- 10. WhatsApp Business -->
+                        <div class="tool-node node-whatsapp" title="WhatsApp Parent Alerts & Inquiries">
+                            <svg viewBox="0 0 24 24" fill="#25D366">
+                                <path
+                                    d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 4: 98% USER SATISFACTION RATING & REVIEWS
+         ========================================================= -->
+        <section class="satisfaction-section">
+            <div class="wrap">
+                <h2><span class="rating-blue">98%</span> User Satisfaction Rating</h2>
+                <p class="sub-lead">
+                    Over 40,000 institutions across 120+ countries rely on our platform daily to streamline
+                    administrative
+                    operations and elevate student success.
+                </p>
+
+                <!-- Rating Badges Row -->
+                <div class="ratings-badges-row">
+                    <div class="rating-pill-card">
+                        <span>Capterra</span>
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 / 5</span>
+                    </div>
+                    <div class="rating-pill-card">
+                        <span>G2 Crowd</span>
+                        <span class="stars">★★★★★</span>
+                        <span>4.8 / 5</span>
+                    </div>
+                    <div class="rating-pill-card">
+                        <span>Software Advice</span>
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 / 5</span>
+                    </div>
+                    <div class="rating-pill-card">
+                        <span>Trustpilot</span>
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 / 5</span>
+                    </div>
+                </div>
+
+                <!-- Reviews Trio Grid (Center Card Featured & Highlighted) -->
+                <div class="reviews-trio-grid">
+                    <!-- Card 1 -->
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="quote">
+                            "We migrated from an outdated on-premise system to this cloud platform. Fee collection
+                            reconciliation that used
+                            to take three full weeks now happens in minutes with automated WhatsApp notifications."
+                        </p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar">SJ</div>
+                            <div class="reviewer-details">
+                                <strong>Dr. Sarah Jenkins</strong>
+                                <span>Principal, Oakridge International</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Center Featured -->
+                    <div class="review-card center-featured">
+                        <div class="featured-ribbon">
+                            ★ Featured Case Study
+                        </div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="quote">
+                            "The most dependable and flexible school ERP we have ever deployed. 12,000+ students, 850
+                            faculty members,
+                            and 3 multi-city campuses are now managed through a single intuitive dashboard with zero
+                            server maintenance."
+                        </p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar" style="background: linear-gradient(135deg, #0968dc, #0452b4);">
+                                MV</div>
+                            <div class="reviewer-details">
+                                <strong>Marcus Vance</strong>
+                                <span>Academic Director, St. Jude Collegiate Network</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="quote">
+                            "The dynamic gradebook, automated timetable scheduler, and 40+ tool integrations made
+                            rollout effortless.
+                            Our teachers love the mobile app for quick attendance and instant exam mark submissions."
+                        </p>
+                        <div class="reviewer-meta">
+                            <div class="reviewer-avatar">PS</div>
+                            <div class="reviewer-details">
+                                <strong>Priya Sharma</strong>
+                                <span>Head of IT, Heritage Global Academy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 5: STANDOUT COMPETITIVE ADVANTAGE BANNER
+         ========================================================= -->
+        <section class="standout-banner-section">
+            <div class="wrap">
+                <div class="standout-card-container">
+                    <!-- Left Standout Visual Graphic -->
+                    <div class="standout-visual-box">
+                        <div class="standout-circle-graphic">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            <strong>#1 Ranked</strong>
+                            <span>Ahead of Legacy Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Content -->
+                    <div class="standout-content">
+                        <div class="tag-dark">Competitive Advantage</div>
+                        <h2>See Why School Management System <strong>Ranks Among the Best!</strong></h2>
+                        <p>
+                            Engineered specifically to solve the friction of legacy school databases. Experience lower
+                            total cost of
+                            ownership, transparent pricing, unlimited customer support, and continuous cloud updates.
+                        </p>
+
+                        <div class="metrics-row">
+                            <div class="metric-item">
+                                <strong>60%</strong>
+                                <span>Lower Total Cost of Ownership</span>
+                            </div>
+                            <div class="metric-item">
+                                <strong>99.9%</strong>
+                                <span>Guaranteed Cloud Uptime SLA</span>
+                            </div>
+                            <div class="metric-item">
+                                <strong>3x</strong>
+                                <span>Faster Campus Onboarding</span>
+                            </div>
+                        </div>
+
+                        <a href="contact-us.html" class="btn"
+                            style="background:#ffffff; color:#101b50; border-color:#ffffff; box-shadow: 0 10px 24px rgba(0,0,0,0.3);">
+                            Compare Us With Competitors &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 6: FREE RESOURCES & INSIGHTS (4-Card Grid)
+         ========================================================= -->
+        <section class="resources-section">
+            <div class="wrap">
+                <div class="section-header-centered">
+                    <div class="section-pill-tag">Knowledge Hub</div>
+                    <h2>Free Resources &amp; Guides</h2>
+                    <p>Read expert guides, case studies, and best practices to help your educational institution operate
+                        smarter.</p>
+                </div>
+
+                <div class="resources-grid">
+                    <!-- Resource 1 -->
+                    <div class="resource-card">
+                        <div class="resource-thumb">
+                            <img src="assets/resource_smart_attendance.webp"
+                                alt="How Smart Attendance Boosts Campus Safety" class="resource-img" loading="lazy" />
+                        </div>
+                        <div class="resource-body">
+                            <div class="resource-category">Guide • 5 min read</div>
+                            <h3>How Smart Attendance Boosts Campus Safety &amp; Parent Peace of Mind</h3>
+                            <a href="contact-us.html" class="resource-link">Read Resource &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Resource 2 -->
+                    <div class="resource-card">
+                        <div class="resource-thumb">
+                            <img src="assets/resource_fee_collection.webp"
+                                alt="Multi-Gateway School Fee Collection & Reconciliation" class="resource-img"
+                                loading="lazy" />
+                        </div>
+                        <div class="resource-body">
+                            <div class="resource-category">Whitepaper • 7 min read</div>
+                            <h3>The Definitive Guide to Multi-Gateway School Fee Collection &amp; Reconciliation</h3>
+                            <a href="contact-us.html" class="resource-link">Read Resource &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Resource 3 -->
+                    <div class="resource-card">
+                        <div class="resource-thumb">
+                            <img src="assets/resource_hybrid_learning.webp"
+                                alt="Hybrid Learning in 2026: Bridging Physical Classrooms" class="resource-img"
+                                loading="lazy" />
+                        </div>
+                        <div class="resource-body">
+                            <div class="resource-category">Best Practices • 6 min read</div>
+                            <h3>Hybrid Learning in 2026: Bridging Physical Classrooms with Zoom &amp; Teams</h3>
+                            <a href="contact-us.html" class="resource-link">Read Resource &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Resource 4 -->
+                    <div class="resource-card">
+                        <div class="resource-thumb">
+                            <img src="assets/resource_student_analytics.webp"
+                                alt="Data-Driven Leadership: Improving Student Retention" class="resource-img"
+                                loading="lazy" />
+                        </div>
+                        <div class="resource-body">
+                            <div class="resource-category">Case Study • 8 min read</div>
+                            <h3>Data-Driven Leadership: Improving Student Retention with Learning Analytics</h3>
+                            <a href="contact-us.html" class="resource-link">Read Resource &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources-footer-cta">
+                    <a href="contact-us.html" class="btn outline" style="padding: 12px 28px;">View All Resources &amp;
+                        Articles &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         SECTION 7: MAXIMIZE EFFICIENCY PRE-FOOTER CTA
+         ========================================================= -->
+        <section class="efficiency-cta-section">
+            <div class="wrap">
+                <div class="efficiency-card-inner">
+                    <div class="cta-glow"></div>
+                    <h2>Maximize Educational Efficiency &amp; <span>Streamline Every Process</span></h2>
+                    <p>
+                        Ready to upgrade your school’s digital infrastructure? Experience why over 40,000 institutions
+                        rely on our
+                        complete school management system.
+                    </p>
+                    <div class="efficiency-buttons">
+                        <a href="contact-us.html" class="btn" style="padding: 14px 28px; font-size: 15px;">Book a Live
+                            Demo &rarr;</a>
+                        <a href="contact-us.html" class="btn outline"
+                            style="padding: 14px 28px; font-size: 15px; background: rgba(255,255,255,0.1); color: #ffffff; border-color: rgba(255,255,255,0.3);">
+                            Contact Our EdTech Team
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+       SECTION 8: FOOTER (Exact Match to index.html)
+       ========================================================= -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-brand">
+                    <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
+                        fedena<sup>®</sup>
+                    </a>
+                </div>
+
+                <!-- Col 2: Product -->
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Feature Tour</a></li>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="features.html#student-lifecycle">Student Information System</a></li>
+                        <li><a href="benifit.html">Pricing &amp; Plans</a></li>
+                        <li><a href="contact-us.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Why Fedena? -->
+                <div class="footer-col">
+                    <h4>Why Fedena?</h4>
+                    <ul>
+                        <li><a href="benifit.html">101 Reasons</a></li>
+                        <li><a href="benifit.html">Fedena Differences</a></li>
+                        <li><a href="features.html">Custom ERP</a></li>
+                        <li><a href="index.html#testimonials">Our Customers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Help -->
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="contact-us.html">Support</a></li>
+                        <li><a href="features.html">Services</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="features.html">API Playground</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 5: Company & Apps -->
+                <div class="footer-col">
+                    <div class="footer-company-info">
+                        Foradian Technologies Pvt Ltd.<br />
+                        First Floor, Hustlehub Tech Park,<br />
+                        Somasundarapalya Main Rd, Sector 2,<br />
+                        HSR Layout, Bengaluru-560102,<br />
+                        Karnataka, India
+                    </div>
+
+                    <div class="footer-contact-highlight">
+                        <strong>Contact us @</strong>
+                        <a href="tel:+918927656368">+91 8927656368</a>
+                    </div>
+
+                    <div class="app-download-title">Download App</div>
+                    <div class="app-buttons">
+                        <!-- App Store -->
+                        <a href="#" class="app-badge" aria-label="Download on Apple App Store">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z" />
+                            </svg>
+                            <div class="app-badge-text">
+                                <span class="small">Download on the</span>
+                                <span class="big">App Store</span>
+                            </div>
+                        </a>
+                        <!-- Google Play -->
+                        <a href="#" class="app-badge" aria-label="Get it on Google Play">
+                            <svg width="22" height="22" viewBox="0 0 24 24">
+                                <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z"
+                                    fill="#00e5ff" />
+                                <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z"
+                                    fill="#ffc107" />
+                                <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00" />
+                                <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50" />
+                            </svg>
+                            <div class="app-badge-text">
+                                <span class="small">GET IT ON</span>
+                                <span class="big">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-links">
+                    ©<span id="year">2026</span> Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp;
+                    <a href="#">Privacy</a>
+                </div>
+                <div class="social-links" aria-label="Social media channels">
+                    <!-- Facebook -->
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                        </svg>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z" />
+                        </svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions" aria-label="Floating quick actions">
+        <a href="tel:+918927656368" class="float-btn phone" title="Call +91-8927-6563-68"
+            aria-label="Call +91-8927-6563-68">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+        </a>
+        <a href="mailto:sales@fedena.com" class="float-btn mail" title="Email sales@fedena.com"
+            aria-label="Email sales@fedena.com">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+        </a>
+        <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Back to Top" aria-label="Back to Top">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Set dynamic current year in footer
+        document.querySelector("#year").textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const menuButton = document.querySelector(".menu-toggle");
+        const menu = document.querySelector("#site-menu");
+        if (menuButton && menu) {
+            menuButton.addEventListener("click", () => {
+                const open = menu.classList.toggle("open");
+                menuButton.setAttribute("aria-expanded", String(open));
+                menuButton.setAttribute(
+                    "aria-label",
+                    open ? "Close navigation" : "Open navigation"
+                );
+                menuButton.textContent = open ? "×" : "☰";
+            });
+
+            menu.querySelectorAll("a").forEach((link) =>
+                link.addEventListener("click", () => {
+                    menu.classList.remove("open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation");
+                    menuButton.textContent = "☰";
+                })
+            );
+
+            document.addEventListener("click", (e) => {
+                if (menu.classList.contains("open") && !menu.contains(e.target) && !menuButton.contains(e.target)) {
+                    menu.classList.remove("open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation");
+                    menuButton.textContent = "☰";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2443 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description"
+    content="A complete, easy-to-use school management platform for students, teachers, classes, attendance, fees and exams." />
+  <title>School Management System | One platform for your school</title>
+  <style>
+    :root {
+      --navy: #101b50;
+      --blue: #0862ce;
+      --blue2: #0c74dc;
+      --pale: #eef6ff;
+      --green: #13a34a;
+      --ink: #101a3b;
+      --muted: #4a5876;
+      --line: #dce8f5;
+      --shadow: 0 12px 32px #123d7714;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font:
+        15px/1.5 "Segoe UI",
+        Arial,
+        sans-serif;
+      background: #fff;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1400px, calc(100% - 64px));
+      margin: auto;
+    }
+
+    .header {
+      height: 68px;
+      background: #ffffffed;
+      border-bottom: 1px solid #e7eef7;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .links a:hover,
+    .links a.active {
+      background: #eaf3ff;
+      color: #075cc3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      box-shadow: 0 3px 8px #0058b51c;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #004fae;
+      transform: translateY(-1px);
+    }
+
+    .btn.outline {
+      background: white;
+      color: #075cc3;
+    }
+
+    .btn.outline:hover {
+      background: #eff6ff;
+    }
+
+    .btn.white {
+      background: white;
+      color: #064eaa;
+      border-color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--navy);
+      font-size: 26px;
+    }
+
+    .hero {
+      background: radial-gradient(ellipse at 73% 40%,
+          #d8edff 0,
+          #eff7ff 47%,
+          #f8fbff 100%);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      min-height: 425px;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-copy {
+      padding: 43px 0 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #dce8ff;
+      color: #143875;
+      border-radius: 7px;
+      font-weight: 750;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 4.1vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -1.5px;
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-weight: 850;
+    }
+
+    .hero-copy>p {
+      max-width: 440px;
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .checks span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check {
+      color: var(--green);
+      font-size: 17px;
+    }
+
+    .hero-visual {
+      height: 425px;
+      align-self: stretch;
+      position: relative;
+      margin-right: -90px;
+    }
+
+    .hero-visual:before {
+      content: "";
+      position: absolute;
+      width: 470px;
+      height: 470px;
+      border-radius: 50%;
+      background: #0d66cd;
+      left: -15px;
+      top: -22px;
+    }
+
+    .hero-visual:after {
+      content: "";
+      position: absolute;
+      width: 455px;
+      height: 455px;
+      border-radius: 50%;
+      background: #b8ddff;
+      left: -1px;
+      top: -8px;
+    }
+
+    .hero-visual img {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      clip-path: ellipse(62% 77% at 62% 50%);
+    }
+
+    .quick {
+      position: relative;
+      z-index: 3;
+      margin-top: -42px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      padding: 14px 12px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-item {
+      text-align: center;
+      padding: 0 9px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 88px;
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+
+    .quick-item:last-child {
+      border: 0;
+    }
+
+    .quick-item .ico {
+      font-size: 27px;
+      line-height: 1;
+      margin-bottom: 7px;
+      color: #2180dc;
+    }
+
+    .quick-item:nth-child(6) .ico {
+      color: #159c9e;
+    }
+
+    .why {
+      padding: 30px 0 19px;
+      display: grid;
+      grid-template-columns: 1fr 1.06fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .laptop {
+      position: relative;
+      text-align: center;
+    }
+
+    .laptop img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: contain;
+    }
+
+    .why-copy h2 {
+      font-size: 29px;
+      line-height: 1.15;
+      color: var(--navy);
+      margin: 0 0 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .why-copy ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 15px;
+    }
+
+    .why-copy li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .why-copy li .check {
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .stats {
+      background: linear-gradient(100deg, #1269c6, #0752ae);
+      color: white;
+      border-radius: 17px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 15px 10px;
+      margin: 0 auto 12px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      border-right: 1px solid #ffffff66;
+    }
+
+    .stat:last-child {
+      border: 0;
+    }
+
+    .stat .ico {
+      font-size: 31px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      font-size: 12px;
+    }
+
+    .modules {
+      text-align: center;
+      padding: 0 0 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin: 8px 0 1px;
+    }
+
+    .section-sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 13px;
+    }
+
+    .module {
+      border-radius: 15px;
+      padding: 12px 10px 13px;
+      min-height: 108px;
+    }
+
+    .module .ico {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .module h3 {
+      font-size: 14px;
+      margin: 1px 0 2px;
+      color: var(--navy);
+    }
+
+    .module p {
+      font-size: 12px;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .module:nth-child(1),
+    .module:nth-child(6) {
+      background: #eeebff;
+    }
+
+    .module:nth-child(1) .ico,
+    .module:nth-child(6) .ico {
+      color: #6749d5;
+    }
+
+    .module:nth-child(2) {
+      background: #e3f3ff;
+    }
+
+    .module:nth-child(2) .ico {
+      color: #1482e5;
+    }
+
+    .module:nth-child(3) {
+      background: #e5f8e9;
+    }
+
+    .module:nth-child(3) .ico {
+      color: #15a34a;
+    }
+
+    .module:nth-child(4) {
+      background: #fff5df;
+    }
+
+    .module:nth-child(4) .ico {
+      color: #e8a700;
+    }
+
+    .module:nth-child(5) {
+      background: #fff0f2;
+    }
+
+    .module:nth-child(5) .ico {
+      color: #e84c62;
+    }
+
+    .testimonials {
+      background: linear-gradient(110deg, #eff7ff, #f9fbff);
+      padding: 5px 0 16px;
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-size: 21px;
+      color: var(--navy);
+      margin: 0 0 5px;
+    }
+
+    .testimonial-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 870px;
+      margin: auto;
+    }
+
+    .round-btn {
+      border: 0;
+      background: white;
+      color: #075cc3;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      box-shadow: 0 4px 12px #163b6817;
+      font-size: 24px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .quote {
+      background: white;
+      box-shadow: 0 5px 18px #204c7812;
+      border-radius: 17px;
+      min-height: 88px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      padding: 10px 25px;
+      gap: 25px;
+    }
+
+    .quote img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .quote blockquote {
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .quote cite {
+      display: block;
+      color: #075cc3;
+      font-style: normal;
+      font-weight: 750;
+      margin-top: 4px;
+    }
+
+    .stars {
+      margin-left: auto;
+      color: #f7ae00;
+      white-space: nowrap;
+      font-size: 17px;
+    }
+
+    /* Frequently Asked Questions Section */
+    .faq-section {
+      padding: 96px 0 88px;
+      background: #ffffff;
+      border-top: 1px solid #eef3f9;
+      width: 100%;
+    }
+
+    .faq-container {
+      width: min(1020px, calc(100% - 48px));
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 12px;
+      box-sizing: border-box;
+    }
+
+    .faq-badge-wrap {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .faq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef6ff;
+      color: #0862ce;
+      border: 1px solid #cce3fd;
+      padding: 7px 20px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 750;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .faq-title {
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 850;
+      letter-spacing: -1px;
+      color: var(--navy);
+      margin: 0 0 14px;
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .faq-gradient-text {
+      background: linear-gradient(135deg, #0862ce 0%, #00b4d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .faq-sub {
+      font-size: 17px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 52px;
+      line-height: 1.6;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(16, 27, 80, 0.04);
+      padding: 22px 28px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .faq-item:hover {
+      border-color: #cbdbee;
+      box-shadow: 0 8px 26px rgba(16, 27, 80, 0.07);
+    }
+
+    .faq-item.active {
+      border-color: var(--blue);
+      box-shadow: 0 8px 28px rgba(8, 98, 206, 0.1);
+      background: #ffffff;
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .faq-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .faq-item.active .faq-num {
+      background: #eef6ff;
+      color: var(--blue);
+    }
+
+    .faq-question {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+      flex: 1;
+      line-height: 1.45;
+      letter-spacing: -0.2px;
+      transition: color 0.2s;
+    }
+
+    .faq-item:hover .faq-question {
+      color: var(--blue);
+    }
+
+    .faq-chevron {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, color 0.2s;
+    }
+
+    .faq-item.active .faq-chevron {
+      background: #eef6ff;
+      color: var(--blue);
+      transform: rotate(180deg);
+    }
+
+    .faq-chevron svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.4;
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+      padding-top: 0;
+    }
+
+    .faq-item.active .faq-body {
+      max-height: 400px;
+      opacity: 1;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .faq-answer {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #475569;
+      margin: 0;
+    }
+
+    .closing {
+      color: white;
+      background: linear-gradient(110deg, #0963bd, #06499e);
+      position: relative;
+      overflow: hidden;
+      border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+      margin-top: 0;
+    }
+
+    .closing-inner {
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 17px 0;
+    }
+
+    .closing h2 {
+      font-size: 27px;
+      line-height: 1.1;
+      margin: 0 0 4px;
+    }
+
+    .closing p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .closing .buttons {
+      display: flex;
+      gap: 12px;
+      flex: none;
+    }
+
+    /* Comprehensive Footer */
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid #e7eef7;
+      padding: 56px 0 24px;
+      font-size: 13px;
+      color: #55657e;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fedena-wordmark {
+      font-size: 27px;
+      font-weight: 850;
+      letter-spacing: -0.6px;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: baseline;
+      text-decoration: none;
+    }
+
+    .fedena-wordmark sup {
+      font-size: 11px;
+      margin-left: 2px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0 0 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #50617a;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--blue);
+    }
+
+    .footer-col ul li a.active-link {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .footer-company-info {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #50617a;
+      margin-bottom: 14px;
+    }
+
+    .footer-contact-highlight {
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .footer-contact-highlight strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .footer-contact-highlight a {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .footer-contact-highlight a:hover {
+      color: var(--blue);
+    }
+
+    .app-download-title {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+
+    .app-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 170px;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #000000;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .app-badge:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .app-badge svg {
+      flex-shrink: 0;
+    }
+
+    .app-badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .app-badge-text .small {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #d1d5db;
+    }
+
+    .app-badge-text .big {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      border-top: 1px solid #edf2f7;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .footer-bottom-links a {
+      color: #64748b;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--blue);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      background: #2b3956;
+      color: #ffffff;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-icon:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .social-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Floating Action Buttons (Bottom Right) */
+    .floating-actions {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+      border: none;
+      outline: none;
+      color: #ffffff;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .float-btn.phone {
+      background: var(--blue);
+    }
+
+    .float-btn.phone:hover {
+      background: #004fae;
+    }
+
+    .float-btn.mail {
+      background: var(--blue2);
+    }
+
+    .float-btn.mail:hover {
+      background: #075ec4;
+    }
+
+    .float-btn.scroll-top {
+      background: #94a3b8;
+      opacity: 0.92;
+    }
+
+    .float-btn.scroll-top:hover {
+      background: var(--navy);
+      opacity: 1;
+    }
+
+    .float-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    @media (min-width: 1500px) {
+      .wrap {
+        width: calc(100% - 96px);
+        max-width: 1600px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 42% 58%;
+      }
+
+      .hero h1 {
+        max-width: 720px;
+        white-space: nowrap;
+      }
+
+      .hero-visual {
+        margin-right: -48px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .hero-inner {
+        grid-template-columns: 46% 54%;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-visual {
+        margin-right: -40px;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+        row-gap: 12px;
+      }
+
+      .quick-item:nth-child(4) {
+        border-right: 0;
+      }
+
+      .quick-item:nth-child(n + 5) {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+
+      .module-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .wrap {
+        width: calc(100% - 40px);
+      }
+
+      .links {
+        gap: 2px;
+      }
+
+      .links a {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero-copy {
+        padding: 36px 0 24px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      .hero-copy>p {
+        max-width: 100%;
+      }
+
+      .hero-visual {
+        height: 320px;
+        margin: 0 auto;
+        max-width: 440px;
+        width: 100%;
+      }
+
+      .why {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 0 16px;
+      }
+
+      .laptop img {
+        max-height: 250px;
+      }
+
+      .why-copy h2 {
+        font-size: 26px;
+        text-align: center;
+      }
+
+      .module-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .wrap {
+        width: calc(100% - 32px);
+        max-width: 100%;
+      }
+
+      .header {
+        height: 60px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 35px;
+        height: 35px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: var(--navy);
+        font-size: 20px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 0 0 16px 16px;
+        border-bottom: 2px solid var(--line);
+        gap: 4px;
+        z-index: 100;
+      }
+
+      .links.open {
+        display: flex;
+        animation: slideDownNav 0.22s ease-out;
+      }
+
+      @keyframes slideDownNav {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .links a {
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      .links a:hover,
+      .links a.active {
+        background: var(--pale);
+        color: var(--blue);
+      }
+
+      .nav-actions {
+        margin-left: auto;
+        gap: 8px;
+      }
+
+      .nav-actions .outline {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 13px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 0 0 12px;
+      }
+
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+      }
+
+      .hero-copy {
+        padding: 28px 0 20px;
+      }
+
+      .eyebrow {
+        font-size: 11.5px;
+        padding: 4px 10px;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 7.8vw, 38px);
+        line-height: 1.14;
+        letter-spacing: -0.6px;
+        margin-bottom: 12px;
+      }
+
+      .hero-copy>p {
+        font-size: 14.5px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        color: #3b4964;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .hero-ctas .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 11px 14px;
+        font-size: 13px;
+        min-height: 44px;
+        text-align: center;
+      }
+
+      .checks {
+        gap: 8px 12px;
+        margin-top: 18px;
+        font-size: 12px;
+      }
+
+      .checks span {
+        background: rgba(220, 232, 255, 0.6);
+        padding: 5px 12px;
+        border-radius: 20px;
+        color: #102652;
+        font-weight: 600;
+        gap: 6px;
+      }
+
+      .hero-visual {
+        height: 250px;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 320px;
+        overflow: hidden;
+        border-radius: 16px 16px 0 0;
+        position: relative;
+      }
+
+      .hero-visual:before {
+        width: 270px;
+        height: 270px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+      }
+
+      .hero-visual:after {
+        width: 255px;
+        height: 255px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 8px;
+      }
+
+      .hero-visual img {
+        clip-path: ellipse(68% 76% at 50% 50%);
+        object-position: center 25%;
+      }
+
+      /* Quick Features Bar */
+      .quick {
+        margin-top: 14px;
+      }
+
+      .quick-grid {
+        padding: 10px;
+        border-radius: 16px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        box-shadow: 0 8px 24px rgba(18, 61, 119, 0.08);
+      }
+
+      .quick-item {
+        font-size: 10.5px;
+        padding: 10px 4px;
+        min-height: 74px;
+        border: 1px solid #edf3fa;
+        border-radius: 10px;
+        background: #fbfdff;
+      }
+
+      .quick-item .ico {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .quick-item:nth-child(n) {
+        border-top: 1px solid #edf3fa;
+        border-right: 1px solid #edf3fa;
+      }
+
+      /* Why Section */
+      .why {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px 0 16px;
+      }
+
+      .laptop img {
+        max-height: 200px;
+        width: 100%;
+        object-fit: contain;
+      }
+
+      .why-copy h2 {
+        font-size: 22px;
+        text-align: center;
+        line-height: 1.25;
+        margin-bottom: 14px;
+      }
+
+      .why-copy ul {
+        gap: 9px;
+      }
+
+      .why-copy li {
+        background: #f8fbff;
+        border: 1px solid #e7eff8;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        line-height: 1.4;
+        align-items: center;
+      }
+
+      .why-copy li .check {
+        font-size: 15px;
+      }
+
+      /* Stats Section */
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 14px;
+        border-radius: 16px;
+        margin: 10px auto 20px;
+      }
+
+      .stat {
+        border: 0;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 12px 10px;
+        flex-direction: column;
+        text-align: center;
+        gap: 4px;
+      }
+
+      .stat .ico {
+        font-size: 24px;
+      }
+
+      .stat strong {
+        font-size: 22px;
+      }
+
+      .stat span {
+        font-size: 11.5px;
+        opacity: 0.9;
+      }
+
+      /* Modules Section */
+      .modules {
+        padding: 10px 0 28px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .section-sub {
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .module {
+        min-height: 106px;
+        padding: 14px 10px;
+        border-radius: 13px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+      }
+
+      .module .ico {
+        font-size: 26px;
+        margin-bottom: 3px;
+      }
+
+      .module h3 {
+        font-size: 14px;
+        font-weight: 750;
+        margin-bottom: 2px;
+      }
+
+      .module p {
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        padding: 24px 0 30px;
+      }
+
+      .testimonials h2 {
+        font-size: 19px;
+        margin-bottom: 14px;
+      }
+
+      .testimonial-row {
+        position: relative;
+        padding-bottom: 50px;
+        gap: 0;
+      }
+
+      .quote {
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 14px;
+        gap: 8px;
+        border-radius: 16px;
+        min-height: 110px;
+      }
+
+      .quote img {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto;
+      }
+
+      .quote blockquote {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .quote cite {
+        font-size: 12px;
+        margin-top: 5px;
+      }
+
+      .stars {
+        display: block;
+        margin: 2px auto 0;
+        font-size: 16px;
+      }
+
+      .round-btn {
+        position: absolute;
+        bottom: 0;
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .round-btn.prev {
+        left: calc(50% - 46px);
+      }
+
+      .round-btn.next {
+        right: calc(50% - 46px);
+      }
+
+      /* Closing Section */
+      .closing {
+        border-radius: 18px 18px 0 0;
+      }
+
+      .closing-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 0 24px;
+        gap: 18px;
+      }
+
+      .closing h2 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .closing p {
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      .closing .buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        gap: 10px;
+      }
+
+      .closing .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 18px;
+        font-size: 13px;
+        min-height: 44px;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        padding: 44px 0 38px;
+      }
+
+      .faq-container {
+        width: calc(100% - 32px);
+        padding: 0;
+      }
+
+      .faq-badge {
+        font-size: 11px;
+        padding: 5px 14px;
+      }
+
+      .faq-title {
+        font-size: clamp(24px, 6vw, 28px);
+        margin-bottom: 8px;
+      }
+
+      .faq-sub {
+        font-size: 13.5px;
+        margin-bottom: 22px;
+        padding: 0 4px;
+      }
+
+      .faq-list {
+        gap: 12px;
+      }
+
+      .faq-item {
+        padding: 14px 16px;
+        border-radius: 12px;
+      }
+
+      .faq-header {
+        gap: 10px;
+      }
+
+      .faq-num {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+
+      .faq-question {
+        font-size: 14.5px;
+        line-height: 1.4;
+      }
+
+      .faq-chevron {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .faq-item.active .faq-body {
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+
+      .faq-answer {
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      .footer {
+        padding: 40px 0 22px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .fedena-wordmark {
+        font-size: 25px;
+      }
+
+      .footer-col h4 {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul {
+        gap: 9px;
+      }
+
+      .footer-col ul li a {
+        font-size: 13.5px;
+        display: inline-block;
+        padding: 2px 0;
+      }
+
+      .app-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 10px;
+      }
+
+      .app-badge {
+        flex: 1;
+        min-width: 135px;
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+        align-items: center;
+        padding-top: 18px;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      /* Floating Actions */
+      .floating-actions {
+        right: 14px;
+        bottom: 18px;
+        gap: 10px;
+      }
+
+      .float-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .float-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* Small phone optimizations <= 480px */
+    @media (max-width: 480px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .quick-item {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        min-height: 52px;
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+
+      .quick-item .ico {
+        font-size: 20px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+      }
+
+      .hero-ctas .btn {
+        width: 100%;
+      }
+
+      .checks {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+      }
+
+      .checks span {
+        width: 100%;
+      }
+    }
+
+    /* Extra small screens <= 360px */
+    @media (max-width: 360px) {
+      .wrap {
+        width: calc(100% - 22px);
+      }
+
+      .brand span {
+        font-size: 11.5px;
+      }
+
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+
+      .module-grid {
+        gap: 7px;
+      }
+
+      .module {
+        padding: 10px 6px;
+      }
+
+      .module h3 {
+        font-size: 13px;
+      }
+
+      .module p {
+        font-size: 10.5px;
+      }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *:before,
+      *:after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="School Management System home"><svg viewBox="0 0 48 48" fill="none"
+          aria-hidden="true">
+          <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+          <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+          <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+          <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+        </svg><span>School Management<br />System</span></a>
+      <nav class="links" id="site-menu" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
+          href="benifit.html">Benefits</a><a href="#modules">Modules</a><a href="#testimonials">Testimonials</a><a
+          href="contact-us.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn outline" href="#contact">♟ &nbsp;Login</a><a class="btn" href="contact-us.html">Get Started</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+        ☰
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">All-in-One Solution for Modern Schools</span>
+          <h1>School Management<br />System</h1>
+          <p>
+            A complete and easy-to-use platform to manage students, teachers,
+            classes, attendance, fees, exams and more — all in one place.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn" href="#contact">Get Started <span aria-hidden="true">→</span></a><a class="btn outline"
+              href="#contact">▶ &nbsp;Request Demo</a>
+          </div>
+          <div class="checks">
+            <span><b class="check">●</b>Easy to Use</span><span><b class="check">●</b>Secure &amp;
+              Reliable</span><span><b class="check">●</b>Web &amp; Mobile Friendly</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/school_students_hero.jpg" alt="Students standing together in front of their school" />
+        </div>
+      </div>
+    </section>
+    <section class="quick wrap" id="features" aria-label="Platform features">
+      <div class="quick-grid">
+        <div class="quick-item">
+          <span class="ico">♟</span>Student<br />Management
+        </div>
+        <div class="quick-item">
+          <span class="ico">👩‍🏫</span>Teacher<br />Management
+        </div>
+        <div class="quick-item">
+          <span class="ico">☑</span>Attendance<br />Tracking
+        </div>
+        <div class="quick-item">
+          <span class="ico">🪙</span>Fee<br />Management
+        </div>
+        <div class="quick-item">
+          <span class="ico">▤</span>Exam &amp; Result<br />Management
+        </div>
+        <div class="quick-item">
+          <span class="ico">🚌</span>Transport<br />Management
+        </div>
+        <div class="quick-item">
+          <span class="ico">📢</span>Notice &amp;<br />Communication
+        </div>
+        <div class="quick-item">
+          <span class="ico">▥</span>Reports &amp;<br />Analytics
+        </div>
+      </div>
+    </section>
+    <section class="wrap why" id="benefits">
+      <div class="laptop">
+        <img src="assets/school_dashboard_laptop.webp" alt="School Management System dashboard displayed on a laptop" />
+      </div>
+      <div class="why-copy">
+        <h2>Why Choose Our<br />School Management System?</h2>
+        <ul>
+          <li><b class="check">●</b>Automates daily school operations</li>
+          <li><b class="check">●</b>Reduces manual work and saves time</li>
+          <li>
+            <b class="check">●</b>Real-time access to important information
+          </li>
+          <li>
+            <b class="check">●</b>Improves communication between school,
+            teachers and parents
+          </li>
+          <li><b class="check">●</b>Secure, scalable and easy to maintain</li>
+        </ul>
+      </div>
+    </section>
+    <section class="wrap stats" aria-label="School platform statistics">
+      <div class="stat">
+        <span class="ico">♟</span>
+        <div><strong>1,000+</strong><span>Students Managed</span></div>
+      </div>
+      <div class="stat">
+        <span class="ico">🏫</span>
+        <div><strong>50+</strong><span>Schools Using</span></div>
+      </div>
+      <div class="stat">
+        <span class="ico">♧</span>
+        <div><strong>99%</strong><span>User Satisfaction</span></div>
+      </div>
+      <div class="stat">
+        <span class="ico">♢</span>
+        <div><strong>24/7</strong><span>Support</span></div>
+      </div>
+    </section>
+    <section class="wrap modules" id="modules">
+      <h2 class="section-title">Our Key Modules</h2>
+      <p class="section-sub">
+        Powerful modules to manage every aspect of your school
+      </p>
+      <div class="module-grid">
+        <article class="module">
+          <div class="ico">🎓</div>
+          <h3>Students</h3>
+          <p>Admission, profiles<br />and records</p>
+        </article>
+        <article class="module">
+          <div class="ico">♟</div>
+          <h3>Teachers</h3>
+          <p>Profiles, classes<br />and subjects</p>
+        </article>
+        <article class="module">
+          <div class="ico">▦</div>
+          <h3>Attendance</h3>
+          <p>Daily, monthly<br />and reports</p>
+        </article>
+        <article class="module">
+          <div class="ico">🪙</div>
+          <h3>Fees</h3>
+          <p>Fee collection,<br />receipts and dues</p>
+        </article>
+        <article class="module">
+          <div class="ico">▤</div>
+          <h3>Exams</h3>
+          <p>Timetables, marks<br />and results</p>
+        </article>
+        <article class="module">
+          <div class="ico">🚌</div>
+          <h3>Transport</h3>
+          <p>Routes, vehicles<br />and tracking</p>
+        </article>
+      </div>
+    </section>
+    <section class="testimonials" id="testimonials">
+      <div class="wrap">
+        <h2>What Schools Say About Us</h2>
+        <div class="testimonial-row">
+          <button class="round-btn prev" aria-label="Previous testimonial">
+            ‹
+          </button>
+          <div class="quote">
+            <img src="assets/school_students_hero.jpg" alt="Sunrise Public School" />
+            <blockquote>
+              “This School Management System has made our administration
+              faster, simpler and more efficient. It’s a complete solution for
+              modern schools.”<cite>— Sunrise Public School</cite>
+            </blockquote>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          </div>
+          <button class="round-btn next" aria-label="Next testimonial">
+            ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions Section -->
+    <section class="faq-section" id="faq">
+      <div class="faq-container">
+        <!-- Badge -->
+        <div class="faq-badge-wrap">
+          <span class="faq-badge">✦ ONBOARDING &amp; OPERATIONS FAQ</span>
+        </div>
+
+        <!-- Heading & Subtitle -->
+        <h2 class="faq-title">
+          Frequently Asked <span class="faq-gradient-text">Questions</span>
+        </h2>
+        <p class="faq-sub">
+          Clear answers to common questions asked by school owners, directors, and administrators.
+        </p>
+
+        <!-- FAQ Accordion List -->
+        <div class="faq-list">
+          <!-- Item 01 -->
+          <div class="faq-item active" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">01</span>
+              <h3 class="faq-question">How long does it take to implement School Axis in our school?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Complete implementation typically takes between 3 to 7 business days. Our dedicated technical onboarding
+                team assists with full data migration (importing existing student records, parent contacts, staff
+                profiles, and academic histories), customizes fee schedules, configures dynamic timetables, and conducts
+                interactive training sessions for your administrative staff and teachers so your institution transitions
+                smoothly with zero operational downtime.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 02 -->
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">02</span>
+              <h3 class="faq-question">Is our school student and financial data secure?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes, absolutely. We enforce military-grade security standards with bank-grade 256-bit SSL encryption in
+                transit and AES-256 encryption at rest. All databases are securely hosted on certified tier-4 AWS cloud
+                infrastructure with automated daily multi-region backups, strict role-based access control (RBAC), and
+                complete compliance with global student data privacy regulations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 03 -->
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">03</span>
+              <h3 class="faq-question">Does School Axis work with our existing biometric attendance machines?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes. Our platform connects seamlessly with standard biometric fingerprint scanners, RFID smart card
+                readers, and AI facial recognition attendance devices through plug-and-play API connectors. Attendance
+                logs synchronize in real-time, instantly notifying parents via automated SMS and mobile app push
+                notifications when students enter or leave campus.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 04 -->
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">04</span>
+              <h3 class="faq-question">Do we really get a customized school website included?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes! Every school plan includes a modern, mobile-responsive, and search-engine-optimized website
+                tailored to your institution’s identity. It features your custom school logo, campus photos, virtual
+                tours, announcement boards, and online admission enquiry forms that feed directly into your ERP student
+                admissions pipeline.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 05 -->
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">05</span>
+              <h3 class="faq-question">Can parents pay school fees online and receive instant receipts?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes. Parents can view complete fee breakdowns and pay tuition, bus transportation, laboratory, and
+                examination fees directly via the Parent Mobile App or web portal using UPI (Google Pay, PhonePe,
+                Paytm), Net Banking, Debit/Credit Cards, or digital wallets. Digitally signed instant receipts are
+                generated, and accounts ledgers reconcile automatically.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 06 -->
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
+              <span class="faq-num">06</span>
+              <h3 class="faq-question">What kind of ongoing support and staff training is provided?</h3>
+              <div class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                We provide 24x7 priority technical support through phone, WhatsApp, and email, alongside an assigned
+                dedicated Customer Success Manager. In addition to initial onboarding, our team conducts regular
+                refresher training sessions for new teachers and administrators, provides step-by-step video guides, and
+                deploys automatic software updates at no additional charge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap closing-inner">
+        <div>
+          <h2>Ready to Digitize Your School?</h2>
+          <p>
+            Join hundreds of schools already using our School Management
+            System.
+          </p>
+        </div>
+        <div class="buttons">
+          <a class="btn white" href="contact-us.html">Get Started &nbsp; →</a><a class="btn white"
+            href="contact-us.html">▶ &nbsp; Request Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Comprehensive Website Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
+            fedena<sup>®</sup>
+          </a>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Feature Tour</a></li>
+            <li><a href="./about-us.html">About Us</a></li>
+            <li><a href="#modules">Student Information System</a></li>
+            <li><a href="#benefits">Pricing &amp; Plans</a></li>
+            <li><a href="contact-us.html">Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Why Fedena? -->
+        <div class="footer-col">
+          <h4>Why Fedena?</h4>
+          <ul>
+            <li><a href="#benefits">101 Reasons</a></li>
+            <li><a href="#benefits">Fedena Differences</a></li>
+            <li><a href="#modules">Custom ERP</a></li>
+            <li><a href="#testimonials">Our Customers</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html">Contact Us</a></li>
+            <li><a href="contact-us.html">Support</a></li>
+            <li><a href="#features">Services</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#features">API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Company & Apps -->
+        <div class="footer-col">
+          <div class="footer-company-info">
+            Foradian Technologies Pvt Ltd.<br />
+            First Floor, Hustlehub Tech Park,<br />
+            Somasundarapalya Main Rd, Sector 2,<br />
+            HSR Layout, Bengaluru-560102,<br />
+            Karnataka, India
+          </div>
+
+          <div class="footer-contact-highlight">
+            <strong>Contact us @</strong>
+            <a href="tel:+918927656368">+91 8927656368</a>
+          </div>
+
+          <div class="app-download-title">Download App</div>
+          <div class="app-buttons">
+            <!-- App Store -->
+            <a href="#" class="app-badge" aria-label="Download on Apple App Store">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z" />
+              </svg>
+              <div class="app-badge-text">
+                <span class="small">Download on the</span>
+                <span class="big">App Store</span>
+              </div>
+            </a>
+            <!-- Google Play -->
+            <a href="#" class="app-badge" aria-label="Get it on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z" fill="#00e5ff" />
+                <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z" fill="#ffc107" />
+                <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00" />
+                <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50" />
+              </svg>
+              <div class="app-badge-text">
+                <span class="small">GET IT ON</span>
+                <span class="big">Google Play</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          ©<span id="year">2026</span> Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp; <a
+            href="#">Privacy</a>
+        </div>
+        <div class="social-links" aria-label="Social media channels">
+          <!-- Facebook -->
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+            </svg>
+          </a>
+          <!-- Twitter / X -->
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z" />
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-actions" aria-label="Floating quick actions">
+    <a href="tel:+918927656368" class="float-btn phone" title="Call +91-8927-6563-68"
+      aria-label="Call +91-8927-6563-68">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      </svg>
+    </a>
+    <a href="mailto:sales@fedena.com" class="float-btn mail" title="Email sales@fedena.com"
+      aria-label="Email sales@fedena.com">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+      </svg>
+    </a>
+    <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+      title="Back to Top" aria-label="Back to Top">
+      <svg viewBox="0 0 24 24">
+        <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+      </svg>
+    </button>
+  </div>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+    menuButton.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute(
+        "aria-label",
+        open ? "Close navigation" : "Open navigation",
+      );
+      menuButton.textContent = open ? "×" : "☰";
+    });
+    menu.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", () => {
+        menu.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+      }),
+    );
+    // Close mobile menu when clicking outside
+    document.addEventListener("click", (e) => {
+      if (
+        menu &&
+        menu.classList.contains("open") &&
+        !menu.contains(e.target) &&
+        !menuButton.contains(e.target)
+      ) {
+        menu.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+      }
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    const quotes = [
+      [
+        "“This School Management System has made our administration faster, simpler and more efficient. It’s a complete solution for modern schools.”",
+        "Sunrise Public School",
+      ],
+      [
+        "“We can manage attendance, fees and parent communication from one simple platform. It has made every school day smoother.”",
+        "Green Valley Academy",
+      ],
+      [
+        "“Our teachers and families stay connected, and our records are always up to date. We highly recommend this system.”",
+        "Bright Future School",
+      ],
+    ];
+    let quoteIndex = 0;
+    function showQuote(step) {
+      quoteIndex = (quoteIndex + step + quotes.length) % quotes.length;
+      const quote = document.querySelector(".quote blockquote");
+      quote.firstChild.textContent = quotes[quoteIndex][0];
+      quote.querySelector("cite").textContent = "— " + quotes[quoteIndex][1];
+    }
+    document
+      .querySelector(".prev")
+      .addEventListener("click", () => showQuote(-1));
+    document
+      .querySelector(".next")
+      .addEventListener("click", () => showQuote(1));
+
+    // FAQ Accordion Toggle
+    function toggleFaq(item) {
+      const wasActive = item.classList.contains("active");
+      document.querySelectorAll(".faq-item").forEach((el) => {
+        el.classList.remove("active");
+      });
+      if (!wasActive) {
+        item.classList.add("active");
+      }
+    }
+  </script>
+</body>
+
+</html>

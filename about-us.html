@@ -1,0 +1,3785 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b50" />
+    <meta name="description"
+        content="Powering India's Next-Gen Campus OS & Healthcare Clouds. Engineered by Savarna CloudTech - School Asia ERP & MedVana HealthTech Suite." />
+    <title>About Us | Powering Next-Gen Campus OS &amp; Healthcare Clouds</title>
+    <style>
+        :root {
+            --navy: #101b50;
+            --navy-dark: #080d24;
+            --navy-mid: #0d173d;
+            --navy-card: #111e48;
+            --blue: #0862ce;
+            --blue2: #0c74dc;
+            --cyan: #00d2ff;
+            --pale: #eef6ff;
+            --pale-subtle: #f4f8fd;
+            --green: #10b981;
+            --green-bg: #ecfdf5;
+            --ink: #101a3b;
+            --muted: #4a5876;
+            --line: #dce8f5;
+            --line-dark: #1e2c5c;
+            --card-bg: #f7f9fc;
+            --shadow: 0 12px 32px #123d7714;
+            --shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 82px;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* Container */
+        .wrap {
+            width: min(1320px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Header matching index.html */
+        .header {
+            height: 68px;
+            background: #ffffffed;
+            border-bottom: 1px solid #e7eef7;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 16px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .brand svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .links a {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: var(--ink);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .links a:hover,
+        .links a.active {
+            background: var(--pale);
+            color: #075cc3;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--blue);
+            background: var(--blue);
+            color: #fff;
+            font-weight: 750;
+            font-size: 13px;
+            box-shadow: 0 3px 8px #0058b51c;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #004fae;
+            border-color: #004fae;
+            transform: translateY(-1px);
+        }
+
+        .btn.outline {
+            background: transparent;
+            color: #ffffff;
+            border-color: #3b4e85;
+        }
+
+        .btn.outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #ffffff;
+        }
+
+        .btn.light-outline {
+            background: white;
+            color: #075cc3;
+            border: 1px solid var(--line);
+        }
+
+        .btn.light-outline:hover {
+            background: var(--pale);
+            border-color: var(--blue);
+        }
+
+        .btn.cyan {
+            background: linear-gradient(135deg, #0099ff, #00c6ff);
+            border-color: #00c6ff;
+            color: #081028;
+        }
+
+        .btn.cyan:hover {
+            background: #00b4ff;
+            transform: translateY(-1px);
+        }
+
+        .btn.green {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .btn.green:hover {
+            background: #059669;
+            border-color: #059669;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            color: var(--navy);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* Main */
+        main {
+            flex: 1;
+        }
+
+        /* =========================================================
+         SECTION 1: HERO DARK SECTION (Matching Image Top)
+         ========================================================= */
+        .hero-dark {
+            background: radial-gradient(circle at 50% 18%, #14255d 0%, #0a112c 55%, #060a1d 100%);
+            color: #ffffff;
+            padding: 52px 0 68px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-dark::before {
+            content: "";
+            position: absolute;
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(ellipse at 50% 50%, rgba(8, 98, 206, 0.18) 0%, transparent 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* Hero Badges / Pills Row */
+        .hero-pills {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 11.5px;
+            font-weight: 750;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-pill.blue {
+            background: rgba(8, 98, 206, 0.25);
+            color: #70b4ff;
+            border: 1px solid rgba(8, 98, 206, 0.5);
+        }
+
+        .hero-pill.red {
+            background: rgba(225, 29, 72, 0.2);
+            color: #ff99b0;
+            border: 1px solid rgba(225, 29, 72, 0.45);
+        }
+
+        .hero-pill.amber {
+            background: rgba(217, 119, 6, 0.22);
+            color: #ffd074;
+            border: 1px solid rgba(217, 119, 6, 0.5);
+        }
+
+        /* Hero Title & Subtitle */
+        .hero-dark h1 {
+            text-align: center;
+            font-size: clamp(32px, 3.8vw, 50px);
+            font-weight: 850;
+            letter-spacing: -1.2px;
+            line-height: 1.16;
+            margin: 0 auto 16px;
+            max-width: 900px;
+        }
+
+        .text-highlight {
+            color: #00d2ff;
+            display: inline;
+        }
+
+        .hero-dark .hero-sub {
+            text-align: center;
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #9cb2db;
+            max-width: 780px;
+            margin: 0 auto 52px;
+        }
+
+        /* Hero 3 Cards Row */
+        .hero-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.08fr 1fr;
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .hero-card {
+            background: rgba(13, 23, 61, 0.75);
+            border: 1px solid #1c2b5c;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-card.featured {
+            background: linear-gradient(180deg, rgba(20, 36, 88, 0.95) 0%, rgba(10, 18, 48, 0.95) 100%);
+            border: 1.5px solid #2d488e;
+            box-shadow: 0 0 32px rgba(8, 98, 206, 0.25);
+        }
+
+        .hero-card.featured::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 18px;
+            padding: 1.5px;
+            background: linear-gradient(180deg, #3d68c9, transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .card-tag {
+            display: inline-block;
+            align-self: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-tag.blue {
+            background: rgba(8, 98, 206, 0.35);
+            color: #99c7ff;
+            border: 1px solid rgba(8, 98, 206, 0.5);
+        }
+
+        .card-tag.gold {
+            background: rgba(217, 119, 6, 0.3);
+            color: #ffdf85;
+            border: 1px solid rgba(217, 119, 6, 0.5);
+        }
+
+        .card-tag.green {
+            background: rgba(16, 185, 129, 0.28);
+            color: #86efac;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        /* Card Visual Preview Box */
+        .card-visual-box {
+            height: 140px;
+            background: rgba(6, 11, 30, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-visual-box svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #a1b5d6;
+            margin: 0 0 20px;
+            flex: 1;
+        }
+
+        /* Center Card Spec Boxes */
+        .center-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .spec-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 9px 10px;
+            text-align: center;
+        }
+
+        .spec-pill strong {
+            display: block;
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 750;
+        }
+
+        .spec-pill span {
+            font-size: 10.5px;
+            color: #8da4cb;
+        }
+
+        .card-link {
+            font-size: 13px;
+            font-weight: 750;
+            color: #38bdf8;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .card-link:hover {
+            color: #7dd3fc;
+            transform: translateX(3px);
+        }
+
+        .card-link.green-link {
+            color: #4ade80;
+        }
+
+        .card-link.green-link:hover {
+            color: #86efac;
+        }
+
+        /* Stats Metric Counter Strip */
+        .hero-stats-bar {
+            margin-top: 52px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background: rgba(10, 18, 48, 0.85);
+            border: 1px solid #1c2b5c;
+            border-radius: 14px;
+            padding: 16px 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric-cell {
+            text-align: center;
+            padding: 10px 14px;
+            border-right: 1px solid #1c2b5c;
+        }
+
+        .metric-cell:last-child {
+            border-right: none;
+        }
+
+        .metric-val {
+            font-size: clamp(22px, 2.4vw, 30px);
+            font-weight: 850;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 3px;
+            display: block;
+            letter-spacing: -0.5px;
+        }
+
+        .metric-val.amber {
+            color: #fbbf24;
+        }
+
+        .metric-val.blue {
+            color: #38bdf8;
+        }
+
+        .metric-val.green {
+            color: #34d399;
+        }
+
+        .metric-val.pink {
+            color: #f472b6;
+        }
+
+        .metric-val.purple {
+            color: #a78bfa;
+        }
+
+        .metric-name {
+            font-size: 11.5px;
+            font-weight: 650;
+            color: #8ea4ca;
+        }
+
+        /* =========================================================
+         SECTION: OUR MISSION (Separate Dedicated Section)
+         ========================================================= */
+        .section-mission {
+            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 60%, #f4f8fe 100%);
+            padding: 44px 0 28px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #e1ecf8;
+        }
+
+        .section-mission::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: 5%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(8, 98, 206, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .mission-layout {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .mission-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mission-pill {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #eaf3ff;
+            border: 1px solid #c7e0ff;
+            color: #0862ce;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .mission-content h2 {
+            font-size: clamp(25px, 3.2vw, 36px);
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.22;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .mission-content h2 .highlight-blue {
+            background: linear-gradient(135deg, #0862ce 0%, #0099ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mission-lead {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .mission-pillars {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mission-pillar-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1px solid #dce8f5;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px -2px rgba(16, 27, 80, 0.04);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .mission-pillar-item:hover {
+            transform: translateX(3px);
+            border-color: #bad9ff;
+            box-shadow: 0 6px 16px -3px rgba(8, 98, 206, 0.1);
+        }
+
+        .mission-pillar-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #0862ce;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .mission-pillar-icon svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .mission-pillar-text {
+            font-size: 13.5px;
+            line-height: 1.48;
+            color: #2b3956;
+        }
+
+        .mission-pillar-text strong {
+            color: var(--navy);
+            font-weight: 750;
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .mission-footnote {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #f0f7ff;
+            color: #075cc3;
+            border: 1px dashed #b8daff;
+            font-size: 13px;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Right Side: Mission Card Showcase */
+        .mission-showcase-card {
+            background: #ffffff;
+            border: 1px solid #dce8f5;
+            border-radius: 20px;
+            padding: 24px 22px;
+            box-shadow: 0 16px 40px -10px rgba(16, 27, 80, 0.09);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-top: 0;
+        }
+
+        .mission-showcase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #0862ce 0%, #00d2ff 100%);
+        }
+
+        .showcase-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eef4fc;
+        }
+
+        .showcase-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .showcase-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0862ce, #0c74dc);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px -2px rgba(8, 98, 206, 0.3);
+        }
+
+        .showcase-icon-box svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .showcase-title-group h3 {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .showcase-title-group span {
+            font-size: 11.5px;
+            color: var(--muted);
+            display: block;
+        }
+
+        .live-pulse-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 750;
+            color: #059669;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .live-pulse-badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.25);
+        }
+
+        .showcase-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .showcase-stat-box {
+            background: #f8fbff;
+            border: 1px solid #eef4fc;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .showcase-stat-box:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+            border-color: #bad9ff;
+        }
+
+        .showcase-stat-number {
+            font-size: 22px;
+            font-weight: 850;
+            color: #0862ce;
+            display: block;
+            line-height: 1.1;
+            margin-bottom: 3px;
+        }
+
+        .showcase-stat-label {
+            font-size: 11px;
+            font-weight: 650;
+            color: #4a5876;
+            line-height: 1.3;
+            display: block;
+        }
+
+        .showcase-illustration-box {
+            background: linear-gradient(135deg, #101b50 0%, #162463 100%);
+            border-radius: 14px;
+            padding: 14px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .showcase-illustration-title {
+            font-size: 11.5px;
+            font-weight: 750;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: #93c5fd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .showcase-module-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .showcase-module-chip {
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 5px 10px;
+            border-radius: 7px;
+            color: #e2e8f0;
+        }
+
+        .showcase-module-chip.active {
+            background: rgba(8, 98, 206, 0.45);
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+
+        .showcase-status-bar {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: #f8fbff;
+            border: 1px solid #e2effd;
+            border-radius: 10px;
+            font-size: 11.5px;
+            color: #4a5876;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.35;
+        }
+
+        .status-indicator-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.25);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+         SECTION: OUR VISION (Separate Dedicated Section)
+         ========================================================= */
+        .section-vision {
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 50%, #f6fafc 100%);
+            padding: 28px 0 36px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #dcefe3;
+        }
+
+        .section-vision::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 5%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .vision-layout {
+            display: grid;
+            grid-template-columns: 0.88fr 1.12fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        /* Left Side: Vision Roadmap Card */
+        .vision-showcase-card {
+            background: #ffffff;
+            border: 1px solid #d1fae5;
+            border-radius: 20px;
+            padding: 24px 22px;
+            box-shadow: 0 16px 40px -10px rgba(16, 185, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-top: 0;
+        }
+
+        .vision-showcase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #10b981 0%, #00d2ff 100%);
+        }
+
+        .vision-showcase-card .showcase-icon-box {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.3);
+        }
+
+        .vision-roadmap-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .vision-roadmap-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #f0fdf4;
+            border: 1px solid #e0f8ec;
+            border-radius: 10px;
+            font-size: 12.5px;
+            color: #1e3a2b;
+            font-weight: 600;
+        }
+
+        .vision-roadmap-item .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            flex-shrink: 0;
+        }
+
+        .vision-showcase-card .showcase-stat-number {
+            color: #059669;
+        }
+
+        /* Right Side: Vision Narrative */
+        .vision-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vision-pill {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #059669;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .vision-content h2 {
+            font-size: clamp(25px, 3.2vw, 36px);
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.22;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .vision-content h2 .highlight-green {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vision-lead {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .vision-pillars {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vision-pillar-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1px solid #e2ece6;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px -2px rgba(16, 185, 129, 0.04);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .vision-pillar-item:hover {
+            transform: translateX(3px);
+            border-color: #86efac;
+            box-shadow: 0 6px 16px -3px rgba(16, 185, 129, 0.1);
+        }
+
+        .vision-pillar-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #d1fae5;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .vision-pillar-icon svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .vision-pillar-text {
+            font-size: 13.5px;
+            line-height: 1.48;
+            color: #1e3a2b;
+        }
+
+        .vision-pillar-text strong {
+            color: var(--navy);
+            font-weight: 750;
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .vision-footnote {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #f0fdf4;
+            color: #047857;
+            border: 1px dashed #a7f3d0;
+            font-size: 13px;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =========================================================
+         SECTION: CORE VALUES RIBBON (Foundational Principles)
+         ========================================================= */
+        .section-values {
+            background: #ffffff;
+            padding: 44px 0 48px;
+            border-bottom: 1px solid #e1ecf8;
+        }
+
+        .values-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 32px;
+        }
+
+        .values-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #eaf3ff;
+            border: 1px solid #c7e0ff;
+            color: #0862ce;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .values-header h2 {
+            font-size: clamp(22px, 2.8vw, 30px);
+            font-weight: 850;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .values-header p {
+            font-size: 14.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .value-card {
+            background: #f8fbff;
+            border: 1px solid #e5effa;
+            border-radius: 16px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            border-color: #bad9ff;
+            box-shadow: 0 10px 24px -6px rgba(8, 98, 206, 0.12);
+        }
+
+        .value-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #eef6ff;
+            color: #0862ce;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .value-card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .value-card h3 {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .value-card p {
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Responsive Rules for Mission, Vision & Values */
+        @media (max-width: 1024px) {
+
+            .mission-layout,
+            .vision-layout {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .mission-showcase-card,
+            .vision-showcase-card {
+                height: auto;
+            }
+
+            .vision-layout {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section-mission {
+                padding: 36px 0 24px;
+            }
+
+            .section-vision {
+                padding: 24px 0 32px;
+            }
+
+            .section-values {
+                padding: 36px 0;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-showcase-card,
+            .vision-showcase-card {
+                padding: 20px 16px;
+            }
+
+            .showcase-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================================
+         SECTION 2: BUILT FOR SCALE (Light Section from Image)
+         ========================================================= */
+        .section-scale {
+            background: #ffffff;
+            padding: 56px 0;
+        }
+
+        .scale-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        /* Left Side Enterprise Card */
+        .enterprise-card-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .enterprise-card {
+            background: #0d173d;
+            border: 1px solid #1c2b5c;
+            border-radius: 18px;
+            padding: 36px 32px;
+            color: #ffffff;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enterprise-card::after {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(8, 98, 206, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .corp-pill {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(225, 29, 72, 0.25);
+            color: #fda4af;
+            border: 1px solid rgba(225, 29, 72, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .corp-brand-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .corp-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .corp-brand-logo svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .corp-brand-name {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+
+        .corp-brand-name small {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--blue);
+            text-transform: uppercase;
+        }
+
+        .corp-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #1e2c5c;
+            padding-top: 16px;
+            font-size: 12.5px;
+            color: #9bb0d3;
+        }
+
+        .corp-meta-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        /* Disaster Recovery Info Box */
+        .redundancy-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .redundancy-icon {
+            color: #059669;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .redundancy-text {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #065f46;
+            margin: 0;
+        }
+
+        .redundancy-text strong {
+            color: #047857;
+        }
+
+        /* Right Side Text & 4 Feature Cards */
+        .scale-info .section-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .scale-info h2 {
+            font-size: clamp(26px, 2.9vw, 36px);
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin: 0 0 16px;
+        }
+
+        .scale-info>p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--muted);
+            margin: 0 0 32px;
+        }
+
+        .scale-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .scale-card {
+            background: #ffffff;
+            border: 1px solid #e7edf6;
+            border-radius: 12px;
+            padding: 20px 18px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .scale-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            border-color: #cbdbee;
+        }
+
+        .scale-card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .scale-card-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .scale-card-icon.blue {
+            background: #eef6ff;
+            color: #0862ce;
+        }
+
+        .scale-card-icon.green {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .scale-card-icon.purple {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .scale-card-icon.coral {
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        .scale-card h3 {
+            font-size: 14.5px;
+            font-weight: 750;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .scale-card p {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* =========================================================
+         SECTION 3: TWO PURPOSE-BUILT ECOSYSTEMS (Dark Section)
+         ========================================================= */
+        .section-ecosystems {
+            background: #090e23;
+            color: #ffffff;
+            padding: 92px 0;
+        }
+
+        .ecosystems-header {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 56px;
+        }
+
+        .ecosystems-header .section-eyebrow {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(8, 98, 206, 0.25);
+            color: #70b4ff;
+            border: 1px solid rgba(8, 98, 206, 0.4);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .ecosystems-header h2 {
+            font-size: clamp(28px, 3.4vw, 42px);
+            font-weight: 850;
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+            margin: 0 0 14px;
+        }
+
+        .ecosystems-header p {
+            font-size: 15.5px;
+            color: #9cb2db;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Ecosystem Product Row 1 (School Asia) */
+        .product-block {
+            background: linear-gradient(180deg, #101c47 0%, #0a1334 100%);
+            border: 1px solid #1e2c5c;
+            border-radius: 20px;
+            padding: 44px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 48px;
+            align-items: center;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        .product-block.reverse {
+            grid-template-columns: 1.05fr 0.95fr;
+        }
+
+        /* Illustration container */
+        .product-visual-wrap {
+            position: relative;
+            text-align: center;
+        }
+
+        .product-visual-card {
+            background: radial-gradient(circle at 50% 50%, rgba(8, 98, 206, 0.25) 0%, rgba(6, 11, 30, 0.8) 75%);
+            border: 1px solid #233772;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-visual-card svg {
+            width: 100%;
+            max-height: 270px;
+        }
+
+        .floating-tag {
+            position: absolute;
+            bottom: -12px;
+            right: 20px;
+            background: #0862ce;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 750;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(8, 98, 206, 0.4);
+        }
+
+        .floating-tag.green {
+            background: #10b981;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Product Content Side */
+        .product-pill {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(8, 98, 206, 0.3);
+            color: #99c7ff;
+            border: 1px solid rgba(8, 98, 206, 0.5);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .product-pill.green {
+            background: rgba(16, 185, 129, 0.25);
+            color: #86efac;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .product-title {
+            font-size: 26px;
+            font-weight: 850;
+            color: #ffffff;
+            margin: 0 0 4px;
+            letter-spacing: -0.4px;
+        }
+
+        .product-subtitle {
+            font-size: 14px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .product-subtitle.green {
+            color: #34d399;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #a4badc;
+            margin: 0 0 24px;
+        }
+
+        /* 2x2 Feature Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .spec-box {
+            background: rgba(6, 11, 30, 0.6);
+            border: 1px solid #1c2b5c;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .spec-box strong {
+            display: block;
+            font-size: 12.5px;
+            color: #ffffff;
+            font-weight: 750;
+            margin-bottom: 4px;
+        }
+
+        .spec-box span {
+            font-size: 11.5px;
+            color: #8da4cb;
+            line-height: 1.45;
+            display: block;
+        }
+
+        .product-ctas {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+         SECTION 4: OPERATIONS & HEADQUARTERS CENTER
+         ========================================================= */
+        .section-hq {
+            background: #f8fafc;
+            padding: 88px 0;
+        }
+
+        .hq-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 52px;
+        }
+
+        .hq-header .section-eyebrow {
+            display: inline-block;
+            padding: 4px 14px;
+            background: #eef6ff;
+            color: var(--blue);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hq-header h2 {
+            font-size: clamp(26px, 3vw, 36px);
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin: 0 0 12px;
+        }
+
+        .hq-header p {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .hq-card {
+            background: #ffffff;
+            border: 1px solid #e2eaf4;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .hq-left {
+            padding: 38px 36px;
+        }
+
+        .hq-right {
+            background: #0d173d;
+            color: #ffffff;
+            padding: 38px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hq-brand-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .hq-brand-icon {
+            width: 44px;
+            height: 44px;
+            background: #eef6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+        }
+
+        .hq-brand-title h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .hq-brand-title span {
+            font-size: 12px;
+            color: var(--muted);
+            display: block;
+        }
+
+        .hq-address {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #4a5876;
+            margin-bottom: 24px;
+        }
+
+        .hq-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13.5px;
+            margin-bottom: 24px;
+        }
+
+        .hq-contacts a {
+            color: var(--blue);
+            font-weight: 650;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hq-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        .hq-directions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--blue);
+        }
+
+        /* Right Side NOC Checklist */
+        .hq-right h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 18px;
+        }
+
+        .hq-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .hq-checklist li {
+            font-size: 13px;
+            color: #a4badc;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+        }
+
+        .hq-checklist li svg {
+            color: #34d399;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+         SECTION 5: CLOSING CTA (Matching Image Bottom Callout)
+         ========================================================= */
+        .closing-banner {
+            background: radial-gradient(circle at 50% 120%, #17337c 0%, #0d173d 50%, #080d24 100%);
+            color: #ffffff;
+            padding: 72px 0;
+            text-align: center;
+            border-top: 1px solid #1c2b5c;
+            border-bottom: 1px solid #1c2b5c;
+        }
+
+        .closing-banner .section-eyebrow {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(8, 98, 206, 0.3);
+            color: #70b4ff;
+            border: 1px solid rgba(8, 98, 206, 0.5);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .closing-banner h2 {
+            font-size: clamp(26px, 3.2vw, 38px);
+            font-weight: 850;
+            letter-spacing: -0.6px;
+            margin: 0 auto 14px;
+            max-width: 820px;
+            line-height: 1.2;
+        }
+
+        .closing-banner p {
+            font-size: 15.5px;
+            color: #9cb2db;
+            max-width: 680px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .closing-banner .buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+         SECTION 6: COMPREHENSIVE FOOTER (Matching index.html)
+         ========================================================= */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e7eef7;
+            padding: 56px 0 24px;
+            font-size: 13px;
+            color: #55657e;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+            gap: 36px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fedena-wordmark {
+            font-size: 27px;
+            font-weight: 850;
+            letter-spacing: -0.6px;
+            color: var(--navy);
+            display: inline-flex;
+            align-items: baseline;
+            text-decoration: none;
+        }
+
+        .fedena-wordmark sup {
+            font-size: 11px;
+            margin-left: 2px;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 750;
+            color: var(--navy);
+            margin: 0 0 16px;
+            letter-spacing: -0.2px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #50617a;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--blue);
+        }
+
+        .footer-col ul li a.active-link {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .footer-company-info {
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: #50617a;
+            margin-bottom: 14px;
+        }
+
+        .footer-contact-highlight {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .footer-contact-highlight strong {
+            display: block;
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .footer-contact-highlight a {
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .footer-contact-highlight a:hover {
+            color: var(--blue);
+        }
+
+        .app-download-title {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--navy);
+            margin: 0 0 10px;
+        }
+
+        .app-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 170px;
+        }
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #000000;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .app-badge:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .app-badge svg {
+            flex-shrink: 0;
+        }
+
+        .app-badge-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .app-badge-text .small {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #d1d5db;
+        }
+
+        .app-badge-text .big {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid #edf2f7;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .footer-bottom-links a {
+            color: #64748b;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            background: #2b3956;
+            color: #ffffff;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .social-icon:hover {
+            background: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        .social-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Floating Action Buttons */
+        .floating-actions {
+            position: fixed;
+            right: 22px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+            border: none;
+            outline: none;
+            color: #ffffff;
+        }
+
+        .float-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .float-btn.phone {
+            background: var(--blue);
+        }
+
+        .float-btn.phone:hover {
+            background: #004fae;
+        }
+
+        .float-btn.mail {
+            background: var(--blue2);
+        }
+
+        .float-btn.mail:hover {
+            background: #075ec4;
+        }
+
+        .float-btn.scroll-top {
+            background: #94a3b8;
+            opacity: 0.92;
+        }
+
+        .float-btn.scroll-top:hover {
+            background: var(--navy);
+            opacity: 1;
+        }
+
+        .float-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Responsive Rules */
+        @media (max-width: 1100px) {
+            .hero-cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 650px;
+                margin: 0 auto;
+            }
+
+            .hero-stats-bar {
+                grid-template-columns: repeat(3, 1fr);
+                row-gap: 16px;
+            }
+
+            .metric-cell:nth-child(3) {
+                border-right: none;
+            }
+
+            .scale-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-block,
+            .product-block.reverse {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 32px 24px;
+            }
+
+            .hq-card {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .wrap {
+                width: calc(100% - 40px);
+            }
+
+            .links {
+                gap: 2px;
+            }
+
+            .links a {
+                padding: 8px 10px;
+                font-size: 12.5px;
+            }
+
+            .nav-actions .btn {
+                padding: 9px 12px;
+                font-size: 12.5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metric-cell:nth-child(2) {
+                border-right: none;
+            }
+
+            .scale-cards-grid,
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 14px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .wrap {
+                width: calc(100% - 32px);
+                max-width: 100%;
+            }
+
+            .header {
+                height: 60px;
+            }
+
+            .nav {
+                gap: 10px;
+            }
+
+            .brand {
+                font-size: 13.5px;
+                gap: 8px;
+            }
+
+            .brand svg {
+                width: 35px;
+                height: 35px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                border-radius: 8px;
+                background: #f1f5fa;
+                color: var(--navy);
+                font-size: 20px;
+                border: 0;
+                cursor: pointer;
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                padding: 14px 16px 18px;
+                box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 0 0 16px 16px;
+                border-bottom: 2px solid var(--line);
+                gap: 4px;
+                z-index: 100;
+            }
+
+            .links.open {
+                display: flex;
+                animation: slideDownNav 0.22s ease-out;
+            }
+
+            @keyframes slideDownNav {
+                from {
+                    opacity: 0;
+                    transform: translateY(-8px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .links a {
+                padding: 11px 14px;
+                font-size: 14px;
+                border-radius: 8px;
+                font-weight: 700;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            .links a:hover,
+            .links a.active {
+                background: var(--pale);
+                color: var(--blue);
+            }
+
+            .nav-actions {
+                margin-left: auto;
+                gap: 8px;
+            }
+
+            .nav-actions .outline,
+            .nav-actions .light-outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 8px 13px;
+                font-size: 12px;
+                border-radius: 7px;
+            }
+
+            /* Hero Dark Section */
+            .hero-dark {
+                padding: 36px 0 44px;
+            }
+
+            .hero-pills {
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+
+            .hero-pill {
+                font-size: 11px;
+                padding: 4px 11px;
+            }
+
+            .hero-dark h1 {
+                font-size: clamp(25px, 7vw, 34px);
+                line-height: 1.2;
+                margin-bottom: 12px;
+            }
+
+            .hero-dark .hero-sub {
+                font-size: 14.5px;
+                line-height: 1.55;
+                margin-bottom: 30px;
+                padding: 0 4px;
+            }
+
+            .hero-cards-grid {
+                gap: 16px;
+                width: 100%;
+            }
+
+            .hero-card {
+                padding: 22px 18px;
+                border-radius: 16px;
+            }
+
+            .hero-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 14px;
+                border-radius: 16px;
+                margin-top: 32px;
+            }
+
+            .metric-cell {
+                border: 0;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 10px;
+                padding: 12px 8px;
+                text-align: center;
+            }
+
+            .metric-cell strong {
+                font-size: 22px;
+            }
+
+            .metric-cell span {
+                font-size: 11px;
+                opacity: 0.88;
+            }
+
+            /* Mission & Vision */
+            .section-mission {
+                padding: 32px 0 20px;
+            }
+
+            .section-vision {
+                padding: 20px 0 28px;
+            }
+
+            .mission-layout,
+            .vision-layout {
+                gap: 20px;
+            }
+
+            .mission-showcase-card,
+            .vision-showcase-card {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+
+            /* Values */
+            .section-values {
+                padding: 32px 0;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .value-card {
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+
+            /* Scale */
+            .section-scale {
+                padding: 36px 0;
+            }
+
+            .scale-layout {
+                gap: 24px;
+            }
+
+            .scale-cards-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .scale-card {
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+
+            /* Product Blocks & Specs */
+            .section-ecosystems {
+                padding: 36px 0;
+            }
+
+            .product-block,
+            .product-block.reverse {
+                padding: 22px 16px;
+                border-radius: 16px;
+                gap: 20px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            /* HQ Card */
+            .section-hq {
+                padding: 36px 0;
+            }
+
+            .hq-card {
+                padding: 22px 16px;
+                border-radius: 16px;
+                gap: 18px;
+            }
+
+            /* Closing Banner */
+            .closing-banner {
+                padding: 36px 0;
+                border-radius: 18px 18px 0 0;
+                text-align: center;
+            }
+
+            .closing-banner .buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+                gap: 10px;
+            }
+
+            .closing-banner .btn {
+                width: 100%;
+                min-height: 44px;
+                justify-content: center;
+                padding: 12px 18px;
+            }
+
+            /* Footer */
+            .footer {
+                padding: 40px 0 22px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            .fedena-wordmark {
+                font-size: 25px;
+            }
+
+            .footer-col h4 {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .footer-col ul {
+                gap: 9px;
+            }
+
+            .footer-col ul li a {
+                font-size: 13.5px;
+                display: inline-block;
+                padding: 2px 0;
+            }
+
+            .app-buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+                max-width: 100%;
+                gap: 10px;
+            }
+
+            .app-badge {
+                flex: 1;
+                min-width: 135px;
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 14px;
+                text-align: center;
+                align-items: center;
+                padding-top: 18px;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            /* Floating Actions */
+            .floating-actions {
+                right: 14px;
+                bottom: 18px;
+                gap: 10px;
+            }
+
+            .float-btn {
+                width: 44px;
+                height: 44px;
+            }
+
+            .float-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Extra Small Screens <= 360px */
+        @media (max-width: 360px) {
+            .wrap {
+                width: calc(100% - 22px);
+            }
+
+            .brand span {
+                font-size: 11.5px;
+            }
+
+            .brand svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .nav-actions .btn {
+                padding: 7px 9px;
+                font-size: 11px;
+            }
+
+            .hero-card,
+            .scale-card,
+            .value-card,
+            .product-block {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="wrap nav">
+            <a class="brand" href="index.html" aria-label="School Management System home">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+                    <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+                    <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+                    <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+                </svg>
+                <span>School Management<br />System</span>
+            </a>
+            <nav class="links" id="site-menu" aria-label="Main navigation">
+                <a href="index.html#home">Home</a>
+                <a class="active" href="about-us.html">About</a>
+                <a href="./features.html">Features</a>
+                <a href="benifit.html">Benefits</a>
+                <a href="index.html#modules">Modules</a>
+                <a href="index.html#testimonials">Testimonials</a>
+                <a href="contact-us.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="btn light-outline" href="index.html#contact">♟ &nbsp;Login</a>
+                <a class="btn" href="contact-us.html">Get Started</a>
+            </div>
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- =========================================================
+           HERO SECTION: NEXT-GEN CAMPUS OS & HEALTHCARE CLOUDS
+           ========================================================= -->
+        <section class="hero-dark">
+            <div class="wrap">
+                <!-- Top Badges / Pills -->
+                <div class="hero-pills">
+                    <span class="hero-pill blue">✦ Next-Gen Cloud Platforms</span>
+                    <span class="hero-pill red">✦ ISO 9001:2015 &amp; 27001 Certified Cloud ERP</span>
+                    <span class="hero-pill amber">✦ 24x7 Dedicated Enterprise Support</span>
+                </div>
+
+                <!-- Hero Heading & Subtitle -->
+                <h1>
+                    Powering India's Next-Gen<br />
+                    <span class="text-highlight">Campus OS</span> &amp; Healthcare Clouds
+                </h1>
+                <p class="hero-sub">
+                    Engineered by Savarna CloudTech Pvt. Ltd. since 2014. We develop high-availability cloud platforms
+                    that
+                    automate administration and scale connected intelligence for 500+ schools and modern healthcare
+                    clinics across India.
+                </p>
+
+                <!-- 3 Showcase Cards (School Asia, Savarna CloudTech, MedVana) -->
+                <div class="hero-cards-grid">
+                    <!-- Card 1: School Asia ERP -->
+                    <div class="hero-card">
+                        <span class="card-tag blue">Education Sector</span>
+                        <div class="card-visual-box">
+                            <!-- 3D School & Bus SVG Graphic -->
+                            <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Background Glow & Clouds -->
+                                <circle cx="140" cy="70" r="55" fill="rgba(8, 98, 206, 0.25)" />
+                                <ellipse cx="60" cy="35" rx="25" ry="12" fill="#20346b" />
+                                <ellipse cx="220" cy="40" rx="30" ry="14" fill="#20346b" />
+                                <!-- School Building -->
+                                <rect x="95" y="42" width="90" height="65" rx="4" fill="#1e2c5c" stroke="#395299"
+                                    stroke-width="1.5" />
+                                <polygon points="140,20 85,42 195,42" fill="#0862ce" />
+                                <!-- Clock Tower / Emblem -->
+                                <circle cx="140" cy="33" r="5" fill="#ffd074" />
+                                <!-- Pillars -->
+                                <rect x="110" y="55" width="8" height="52" fill="#2d427d" />
+                                <rect x="126" y="55" width="8" height="52" fill="#2d427d" />
+                                <rect x="146" y="55" width="8" height="52" fill="#2d427d" />
+                                <rect x="162" y="55" width="8" height="52" fill="#2d427d" />
+                                <!-- Door -->
+                                <rect x="133" y="78" width="14" height="29" rx="2" fill="#00d2ff" opacity="0.8" />
+                                <!-- School Bus -->
+                                <rect x="180" y="86" width="60" height="26" rx="5" fill="#f59e0b" />
+                                <rect x="185" y="89" width="10" height="9" rx="1.5" fill="#1e293b" />
+                                <rect x="198" y="89" width="10" height="9" rx="1.5" fill="#1e293b" />
+                                <rect x="211" y="89" width="10" height="9" rx="1.5" fill="#1e293b" />
+                                <rect x="224" y="89" width="12" height="11" rx="1.5" fill="#dbeafe" />
+                                <circle cx="195" cy="112" r="5.5" fill="#0f172a" />
+                                <circle cx="228" cy="112" r="5.5" fill="#0f172a" />
+                                <!-- Tablet Device -->
+                                <rect x="40" y="65" width="46" height="34" rx="3" fill="#0d173d" stroke="#00d2ff"
+                                    stroke-width="1.5" />
+                                <line x1="46" y1="74" x2="72" y2="74" stroke="#70b4ff" stroke-width="2" />
+                                <line x1="46" y1="80" x2="65" y2="80" stroke="#70b4ff" stroke-width="2" />
+                                <line x1="46" y1="86" x2="78" y2="86" stroke="#34d399" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="card-title-row">
+                            <h3 class="card-title">School Asia ERP</h3>
+                        </div>
+                        <p class="card-desc">
+                            Complete campus automation platform for modern schools and colleges. Admissions, fees,
+                            exams, live GPS bus tracking, and parent mobile apps.
+                        </p>
+                        <a href="#school-asia" class="card-link">Explore School Asia ERP &nbsp;→</a>
+                    </div>
+
+                    <!-- Card 2: Savarna CloudTech (Featured / Promoted Card) -->
+                    <div class="hero-card featured">
+                        <span class="card-tag gold">Enterprise Cloud Foundation</span>
+                        <div class="card-visual-box" style="background: rgba(8, 98, 206, 0.15);">
+                            <!-- Savarna CloudTech Logo Brandmark -->
+                            <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Pulsing Cloud Infrastructure Network -->
+                                <circle cx="140" cy="70" r="50" fill="rgba(8, 98, 206, 0.2)" />
+                                <circle cx="140" cy="70" r="32" stroke="#00d2ff" stroke-width="1.5"
+                                    stroke-dasharray="4 4" />
+                                <!-- Server Nodes -->
+                                <circle cx="95" cy="50" r="8" fill="#0862ce" stroke="#70b4ff" stroke-width="1.5" />
+                                <circle cx="185" cy="50" r="8" fill="#0862ce" stroke="#70b4ff" stroke-width="1.5" />
+                                <circle cx="85" cy="95" r="7" fill="#10b981" stroke="#86efac" stroke-width="1.5" />
+                                <circle cx="195" cy="95" r="7" fill="#10b981" stroke="#86efac" stroke-width="1.5" />
+                                <circle cx="140" cy="108" r="9" fill="#00d2ff" stroke="#ffffff" stroke-width="2" />
+                                <!-- Connecting Data Lines -->
+                                <line x1="95" y1="50" x2="140" y2="70" stroke="#3b82f6" stroke-width="1.5" />
+                                <line x1="185" y1="50" x2="140" y2="70" stroke="#3b82f6" stroke-width="1.5" />
+                                <line x1="85" y1="95" x2="140" y2="70" stroke="#3b82f6" stroke-width="1.5" />
+                                <line x1="195" y1="95" x2="140" y2="70" stroke="#3b82f6" stroke-width="1.5" />
+                                <line x1="140" y1="108" x2="140" y2="70" stroke="#00d2ff" stroke-width="2" />
+                                <!-- Center Cloud Symbol -->
+                                <path d="M130 68a8 8 0 0 1 15-4 7 7 0 0 1 7 7h-26a4 4 0 0 1 4-3z" fill="#ffffff" />
+                            </svg>
+                        </div>
+                        <div class="card-title-row">
+                            <h3 class="card-title" style="color: #00d2ff;">Savarna CloudTech</h3>
+                        </div>
+                        <p class="card-desc">
+                            Proprietary scalable microservices architecture powering thousands of concurrent campus and
+                            clinic operations with 99.99% uptime SLA.
+                        </p>
+                        <div class="center-specs">
+                            <div class="spec-pill">
+                                <strong>API Security</strong>
+                                <span>Zero-Trust RBAC</span>
+                            </div>
+                            <div class="spec-pill">
+                                <strong>12,000+ Daily</strong>
+                                <span>Concurrent Users</span>
+                            </div>
+                        </div>
+                        <a href="#scale" class="card-link" style="color: #00d2ff;">Discover Cloud Architecture
+                            &nbsp;→</a>
+                    </div>
+
+                    <!-- Card 3: MedVana HealthTech -->
+                    <div class="hero-card">
+                        <span class="card-tag green">Healthcare Sector</span>
+                        <div class="card-visual-box">
+                            <!-- 3D Hospital & Clinic SVG Graphic -->
+                            <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Background Glow & Clouds -->
+                                <circle cx="140" cy="70" r="55" fill="rgba(16, 185, 129, 0.2)" />
+                                <!-- Hospital Building -->
+                                <rect x="100" y="38" width="80" height="70" rx="5" fill="#134e4a" stroke="#2dd4bf"
+                                    stroke-width="1.5" />
+                                <!-- Medical Cross Sign on Roof -->
+                                <rect x="136" y="22" width="8" height="18" fill="#10b981" />
+                                <rect x="131" y="27" width="18" height="8" fill="#10b981" />
+                                <!-- Hospital Windows -->
+                                <rect x="110" y="48" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <rect x="133" y="48" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <rect x="156" y="48" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <rect x="110" y="68" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <rect x="133" y="68" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <rect x="156" y="68" width="14" height="12" rx="2" fill="#5eead4" opacity="0.8" />
+                                <!-- Ambulance -->
+                                <rect x="185" y="88" width="55" height="24" rx="4" fill="#ffffff" />
+                                <rect x="185" y="96" width="55" height="4" fill="#e11d48" />
+                                <circle cx="198" cy="112" r="5" fill="#0f172a" />
+                                <circle cx="228" cy="112" r="5" fill="#0f172a" />
+                                <!-- Stethoscope / Heartbeat on Left -->
+                                <circle cx="55" cy="75" r="16" fill="#042f2e" stroke="#10b981" stroke-width="1.5" />
+                                <path d="M48 76l3-3 3 6 4-8 3 5h4" stroke="#34d399" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="card-title-row">
+                            <h3 class="card-title">MedVana HealthTech</h3>
+                        </div>
+                        <p class="card-desc">
+                            All-in-one cloud clinic and hospital ERP for OPD/IPD registrations, electronic health
+                            records (EHR), pharmacy inventory, and lab diagnostics.
+                        </p>
+                        <a href="#medvana" class="card-link green-link">Explore MedVana HealthTech &nbsp;→</a>
+                    </div>
+                </div>
+
+                <!-- 5 Stats Counters Strip -->
+                <div class="hero-stats-bar">
+                    <div class="metric-cell">
+                        <span class="metric-val amber">12+</span>
+                        <span class="metric-name">Years of Innovation</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-val blue">500+</span>
+                        <span class="metric-name">Connected Institutions</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-val green">1,50,000+</span>
+                        <span class="metric-name">Students &amp; Patients Managed</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-val pink">12,000+</span>
+                        <span class="metric-name">Active Daily Users</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-val purple">99.99%</span>
+                        <span class="metric-name">Cloud Infrastructure Uptime</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION: OUR MISSION (Separate Dedicated Section)
+           ========================================================= -->
+        <section class="section-mission" id="our-mission">
+            <div class="wrap mission-layout">
+                <!-- Left: Mission Content & Pillars -->
+                <div class="mission-content">
+                    <span class="mission-pill">✦ Our Purpose &amp; Commitment</span>
+                    <h2>
+                        Our Mission: Empowering Campuses with <span class="highlight-blue">Autonomous,
+                            Frictionless</span> Digital Infrastructure
+                    </h2>
+                    <p class="mission-lead">
+                        To liberate educators, academic heads, and institutional administrators from operational
+                        friction by delivering an intelligent, unified Campus Operating System. We make enterprise-grade
+                        institutional technology effortlessly accessible, reliable, and secure for institutions of every
+                        scale across India.
+                    </p>
+
+                    <ul class="mission-pillars">
+                        <li class="mission-pillar-item">
+                            <span class="mission-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="mission-pillar-text">
+                                <strong>Democratize Enterprise EdTech</strong>
+                                Eliminate repetitive paperwork, departmental silos, and compliance friction with
+                                automated cloud workflows.
+                            </div>
+                        </li>
+                        <li class="mission-pillar-item">
+                            <span class="mission-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="mission-pillar-text">
+                                <strong>Unify Campus Stakeholder Synergy</strong>
+                                Bridge communication across teachers, students, parents, and trustees via real-time
+                                multi-channel alerts and mobile connectivity.
+                            </div>
+                        </li>
+                        <li class="mission-pillar-item">
+                            <span class="mission-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="mission-pillar-text">
+                                <strong>Uncompromised Security &amp; Compliance</strong>
+                                Safeguard sensitive student records, examination matrices, and financial transactions
+                                with bank-grade encryption and ISO-compliant integrity.
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mission-footnote">
+                        <span style="font-size: 16px;">⚡</span>
+                        <span><strong>Operational Benchmark:</strong> Accelerating 500+ campuses towards 100% paperless,
+                            zero-latency administration.</span>
+                    </div>
+                </div>
+
+                <!-- Right: Mission Showcase Card -->
+                <div class="mission-showcase-card">
+                    <div>
+                        <div class="showcase-header">
+                            <div class="showcase-title-group">
+                                <div class="showcase-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76">
+                                        </polygon>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>Mission In Action</h3>
+                                    <span>Savarna CloudTech Execution Metrics</span>
+                                </div>
+                            </div>
+                            <span class="live-pulse-badge">Live Campuses</span>
+                        </div>
+
+                        <div class="showcase-stats-grid">
+                            <div class="showcase-stat-box">
+                                <span class="showcase-stat-number">85%</span>
+                                <span class="showcase-stat-label">Reduction in Manual Admin Hours</span>
+                            </div>
+                            <div class="showcase-stat-box">
+                                <span class="showcase-stat-number">100%</span>
+                                <span class="showcase-stat-label">Paperless Digital Workflows</span>
+                            </div>
+                            <div class="showcase-stat-box">
+                                <span class="showcase-stat-number">Zero</span>
+                                <span class="showcase-stat-label">Data Redundancy or Loss</span>
+                            </div>
+                            <div class="showcase-stat-box">
+                                <span class="showcase-stat-number">Instant</span>
+                                <span class="showcase-stat-label">Fee Reconciliation &amp; Receipting</span>
+                            </div>
+                        </div>
+
+                        <div class="showcase-illustration-box">
+                            <div class="showcase-illustration-title">
+                                <span>Connected Institutional Flow</span>
+                                <span style="color: #60a5fa; font-weight: 700;">24/7 Active</span>
+                            </div>
+                            <div class="showcase-module-chips">
+                                <span class="showcase-module-chip active">Admissions &amp; CRM</span>
+                                <span class="showcase-module-chip active">Biometric Attendance</span>
+                                <span class="showcase-module-chip active">Fee Accounting</span>
+                                <span class="showcase-module-chip active">Exams &amp; CCE</span>
+                                <span class="showcase-module-chip active">Parent Mobile App</span>
+                                <span class="showcase-module-chip active">Transport GPS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-status-bar">
+                        <span class="status-indicator-dot"></span>
+                        <span><strong>Enterprise Cloud SLA:</strong> 99.99% Uptime with Automated Multi-Zone
+                            Failover</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION: OUR VISION (Separate Dedicated Section)
+           ========================================================= -->
+        <section class="section-vision" id="our-vision">
+            <div class="wrap vision-layout">
+                <!-- Left: Vision Roadmap Showcase Card -->
+                <div class="vision-showcase-card">
+                    <div>
+                        <div class="showcase-header">
+                            <div class="showcase-title-group">
+                                <div class="showcase-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>Vision 2030 Roadmap</h3>
+                                    <span>Future-Ready Knowledge Architecture</span>
+                                </div>
+                            </div>
+                            <span class="live-pulse-badge"
+                                style="background: #ecfdf5; color: #047857; border-color: #a7f3d0;">Horizon</span>
+                        </div>
+
+                        <div class="showcase-stats-grid">
+                            <div class="showcase-stat-box" style="border-color: #e0f8ec;">
+                                <span class="showcase-stat-number">2,500+</span>
+                                <span class="showcase-stat-label">Campuses Targeted by 2030</span>
+                            </div>
+                            <div class="showcase-stat-box" style="border-color: #e0f8ec;">
+                                <span class="showcase-stat-number">2.5M+</span>
+                                <span class="showcase-stat-label">Learners &amp; Patients Connected</span>
+                            </div>
+                        </div>
+
+                        <ul class="vision-roadmap-list">
+                            <li class="vision-roadmap-item">
+                                <span class="dot"></span>
+                                <span><strong>AI Academic Copilot:</strong> Predictive learning gap diagnostics</span>
+                            </li>
+                            <li class="vision-roadmap-item">
+                                <span class="dot"></span>
+                                <span><strong>Regional Edge Nodes:</strong> Sub-50ms latency across Tier-2/3
+                                    cities</span>
+                            </li>
+                            <li class="vision-roadmap-item">
+                                <span class="dot"></span>
+                                <span><strong>Universal Open API:</strong> Frictionless government &amp; LMS
+                                    interoperability</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="showcase-status-bar"
+                        style="background: #f0fdf4; border-color: #d1fae5; color: #1e3a2b;">
+                        <span class="status-indicator-dot"></span>
+                        <span><strong>Scalability Target:</strong> High-concurrency cluster supporting 100K+ live
+                            requests</span>
+                    </div>
+                </div>
+
+                <!-- Right: Vision Content & Pillars -->
+                <div class="vision-content">
+                    <span class="vision-pill">✦ Our Long-Term Horizon &amp; Strategy</span>
+                    <h2>
+                        Our Vision: Shaping the Future of <span class="highlight-green">Intelligent, Predictive</span>
+                        Campus Ecosystems
+                    </h2>
+                    <p class="vision-lead">
+                        To become India’s most trusted and technologically advanced cloud foundation for education and
+                        healthcare—where AI-driven insights, connected learning tools, and adaptive governance elevate
+                        institutional excellence and student achievements nationally.
+                    </p>
+
+                    <ul class="vision-pillars">
+                        <li class="vision-pillar-item">
+                            <span class="vision-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="vision-pillar-text">
+                                <strong>Next-Gen Predictive AI &amp; Analytics</strong>
+                                Transform raw academic and attendance data into actionable growth indicators, proactive
+                                student interventions, and institutional foresight.
+                            </div>
+                        </li>
+                        <li class="vision-pillar-item">
+                            <span class="vision-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="vision-pillar-text">
+                                <strong>Universal Mobile-First Access</strong>
+                                Deliver ultra-lightweight, lightning-fast native experiences that perform seamlessly
+                                across Metro flagships and regional rural campuses alike.
+                            </div>
+                        </li>
+                        <li class="vision-pillar-item">
+                            <span class="vision-pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="vision-pillar-text">
+                                <strong>Resilient Scalability to 2M+ Users</strong>
+                                Engineer distributed microservice architectures with 99.99% uptime guarantees,
+                                auto-scaling elasticity, and disaster recovery.
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="vision-footnote">
+                        <span style="font-size: 16px;">🚀</span>
+                        <span><strong>Growth Milestone:</strong> Targeted to empower 2,500+ institutions and over 2
+                            Million learners by 2030.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION: CORE VALUES RIBBON (Foundational Principles)
+           ========================================================= -->
+        <section class="section-values" id="core-values">
+            <div class="wrap">
+                <div class="values-header">
+                    <span class="values-pill">✦ Our Foundational DNA</span>
+                    <h2>Core Values That Drive Every Line of Code</h2>
+                    <p>The timeless engineering and ethical principles behind Savarna CloudTech's software suites.</p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v2"></path>
+                                <path d="M12 20v2"></path>
+                                <path d="m4.93 4.93 1.41 1.41"></path>
+                                <path d="m17.66 17.66 1.41 1.41"></path>
+                                <path d="M2 12h2"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m6.34 17.66-1.41 1.41"></path>
+                                <path d="m19.07 4.93-1.41 1.41"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3>Continuous Innovation</h3>
+                        <p>Proactive weekly upgrades and modern feature rollouts without ever interrupting live
+                            classroom or admin workflows.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>Zero-Trust Security</h3>
+                        <p>ISO 27001-certified governance with strict multi-factor authentication, granular RBAC, and
+                            daily automated encrypted backups.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Human-Centric UX</h3>
+                        <p>Engineered with zero learning curve for teachers, accountants, and non-technical staff to
+                            start within minutes.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>99.99% Reliability</h3>
+                        <p>Multi-zone cloud failovers, automatic load balancing, and dedicated 24x7 support engineers
+                            ensuring zero downtime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION 2: BUILT FOR SCALE, GUARANTEED FOR ZERO DOWNTIME
+           ========================================================= -->
+        <section class="section-scale" id="scale">
+            <div class="wrap scale-layout">
+                <!-- Left Column: Savarna CloudTech Card & Redundancy Info -->
+                <div class="enterprise-card-wrapper">
+                    <div class="enterprise-card">
+                        <span class="corp-pill">High-Availability Cloud</span>
+                        <div class="corp-brand-box">
+                            <div class="corp-brand-logo">
+                                <svg viewBox="0 0 44 44" fill="none">
+                                    <rect width="44" height="44" rx="10" fill="#0862ce" />
+                                    <path d="M12 28a7 7 0 0 1 13-3 6 6 0 0 1 7 6H12z" fill="#ffffff" />
+                                    <path d="M22 14l8 8-8 8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                <div class="corp-brand-name">
+                                    SAVARNA<br />CLOUDTECH
+                                    <small>High-Availability Cloud</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="corp-meta-row">
+                            <span>Enterprise Cloud Infrastructure</span>
+                            <span class="corp-meta-status">
+                                <span class="status-dot"></span> 99.99% Operational
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Redundancy Disaster Recovery Box -->
+                    <div class="redundancy-box">
+                        <div class="redundancy-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <p class="redundancy-text">
+                            <strong>Multi-Region Redundancy &amp; Daily Backups:</strong> Enterprise-grade Disaster
+                            Recovery (RPO &lt; 15 mins, RTO &lt; 1 hr) ensuring your campus operations never stall even
+                            during critical exam periods or high-volume fee drives.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Heading, Description & 4 Grid Cards -->
+                <div class="scale-info">
+                    <span class="section-eyebrow">System Architecture &amp; Security</span>
+                    <h2>Built for Scale, Guaranteed for Zero Downtime &amp; Total Data Integrity</h2>
+                    <p>
+                        Educational institutions and healthcare facilities cannot afford downtime or data loss. That's
+                        why our proprietary cloud architecture is engineered from the ground up with military-grade
+                        security, enterprise redundancy, and high-concurrency throughput.
+                    </p>
+
+                    <div class="scale-cards-grid">
+                        <!-- Card 1 -->
+                        <div class="scale-card">
+                            <div class="scale-card-head">
+                                <div class="scale-card-icon blue">🛡️</div>
+                                <h3>Zero Trust Architecture</h3>
+                            </div>
+                            <p>
+                                Role-based granular access control for principals, teachers, accountants, doctors, and
+                                parents. No unauthorized data leakage.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="scale-card">
+                            <div class="scale-card-head">
+                                <div class="scale-card-icon green">⚡</div>
+                                <h3>99.99% Real-Time Uptime</h3>
+                            </div>
+                            <p>
+                                Fault-tolerant load balancing on multi-zone AWS cloud infrastructure ensures peak
+                                admission and fee collection traffic runs smoothly.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="scale-card">
+                            <div class="scale-card-head">
+                                <div class="scale-card-icon purple">🔒</div>
+                                <h3>Bank-Grade Encryption</h3>
+                            </div>
+                            <p>
+                                256-bit SSL encryption in transit and AES-256 at rest for student records, fee payments,
+                                and confidential patient records.
+                            </p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="scale-card">
+                            <div class="scale-card-head">
+                                <div class="scale-card-icon coral">🌐</div>
+                                <h3>One Common Framework</h3>
+                            </div>
+                            <p>
+                                Single-pane management across multi-branch schools, multi-department clinics, or group
+                                institutions without complex setup.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION 3: TWO PURPOSE-BUILT ECOSYSTEMS
+           ========================================================= -->
+        <section class="section-ecosystems">
+            <div class="wrap">
+                <div class="ecosystems-header">
+                    <span class="section-eyebrow">Our Dual Product Suite</span>
+                    <h2>Two Purpose-Built Ecosystems for Mission-Critical Sectors</h2>
+                    <p>
+                        Tailored workflows for school education and modern outpatient healthcare, built on a unified
+                        high-performance cloud stack.
+                    </p>
+                </div>
+
+                <!-- Product Block 1: School Asia Connected Campus ERP -->
+                <div class="product-block" id="school-asia">
+                    <!-- Visual Side -->
+                    <div class="product-visual-wrap">
+                        <div class="product-visual-card">
+                            <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ground and Shadows -->
+                                <ellipse cx="170" cy="180" rx="140" ry="25" fill="#060c23" />
+                                <!-- School Campus Buildings -->
+                                <rect x="80" y="65" width="130" height="105" rx="6" fill="#1e2c5c" stroke="#3b82f6"
+                                    stroke-width="2" />
+                                <polygon points="145,28 65,65 225,65" fill="#0862ce" />
+                                <!-- Clock -->
+                                <circle cx="145" cy="46" r="8" fill="#ffd074" />
+                                <line x1="145" y1="46" x2="145" y2="42" stroke="#081028" stroke-width="2" />
+                                <line x1="145" y1="46" x2="149" y2="46" stroke="#081028" stroke-width="2" />
+                                <!-- Windows -->
+                                <rect x="95" y="80" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="120" y="80" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="152" y="80" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="177" y="80" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="95" y="108" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="120" y="108" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="152" y="108" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <rect x="177" y="108" width="18" height="16" rx="2" fill="#70b4ff" />
+                                <!-- Portal Door -->
+                                <rect x="135" y="138" width="20" height="32" rx="3" fill="#00d2ff" />
+                                <!-- School Bus -->
+                                <rect x="195" y="130" width="85" height="38" rx="6" fill="#f59e0b" stroke="#b45309"
+                                    stroke-width="1.5" />
+                                <rect x="202" y="136" width="14" height="14" rx="2" fill="#1e293b" />
+                                <rect x="220" y="136" width="14" height="14" rx="2" fill="#1e293b" />
+                                <rect x="238" y="136" width="14" height="14" rx="2" fill="#1e293b" />
+                                <rect x="256" y="136" width="18" height="16" rx="2" fill="#dbeafe" />
+                                <circle cx="218" cy="168" r="8" fill="#0f172a" />
+                                <circle cx="262" cy="168" r="8" fill="#0f172a" />
+                                <!-- Mobile App with GPS marker -->
+                                <rect x="20" y="85" width="60" height="85" rx="8" fill="#0d173d" stroke="#00d2ff"
+                                    stroke-width="2" />
+                                <circle cx="50" cy="120" r="12" fill="#ef4444" opacity="0.3" />
+                                <circle cx="50" cy="120" r="5" fill="#ef4444" />
+                            </svg>
+                        </div>
+                        <span class="floating-tag">📍 GPS Bus Live Tracking &amp; Parent Alerts</span>
+                    </div>
+
+                    <!-- Content Side -->
+                    <div>
+                        <span class="product-pill">Campus Management System | For K-12 &amp; Colleges</span>
+                        <h3 class="product-title">School Asia Connected Campus ERP</h3>
+                        <span class="product-subtitle">Smart Administration, Academics &amp; Student Lifecycle
+                            Platform</span>
+                        <p class="product-desc">
+                            A comprehensive cloud platform automating everything from student admissions, biometric
+                            attendance, dynamic timetables, and fee collection with automated SMS/WhatsApp alerts, to
+                            complete exam grading and parent-teacher communication.
+                        </p>
+
+                        <div class="specs-grid">
+                            <div class="spec-box">
+                                <strong>Automated Fee Collection</strong>
+                                <span>Multi-mode payment gateway with auto-receipts &amp; dues tracking</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>Smart Attendance &amp; Timetable</strong>
+                                <span>Biometric / RFID integration with auto timetable generator</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>Exams &amp; Report Cards</strong>
+                                <span>CBSE, ICSE, State Board grading templates with instant SMS</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>Parent App &amp; Bus Tracking</strong>
+                                <span>Real-time GPS bus live location and circular broadcast app</span>
+                            </div>
+                        </div>
+
+                        <div class="product-ctas">
+                            <a href="contact-us.html" class="btn">Request School Asia ERP Demo &nbsp;→</a>
+                            <a href="index.html#modules" class="btn outline">View 20+ ERP Modules</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Block 2: MedVana HealthTech Suite (Reversed Grid) -->
+                <div class="product-block reverse" id="medvana">
+                    <!-- Content Side -->
+                    <div>
+                        <span class="product-pill green">Clinic &amp; Hospital ERP | For Hospitals &amp; Clinics</span>
+                        <h3 class="product-title">MedVana HealthTech Suite</h3>
+                        <span class="product-subtitle green">Digital OPD, IPD, EHR, Pharmacy &amp; Patient Care
+                            Ecosystem</span>
+                        <p class="product-desc">
+                            Designed to digitize healthcare workflows with swift OPD/IPD registration, computerized
+                            doctor prescriptions, pharmacy inventory, lab investigations, and patient billing with
+                            effortless ease.
+                        </p>
+
+                        <div class="specs-grid">
+                            <div class="spec-box">
+                                <strong>Smart OPD/IPD Registration</strong>
+                                <span>Rapid patient entry, bed management, and doctor queue system</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>E-Prescription &amp; EHR</strong>
+                                <span>Digital case history, ICD-10 diagnostics, and drug dosage records</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>Pharmacy &amp; Inventory</strong>
+                                <span>Batch-wise expiry alerts, automated re-order levels, and POS billing</span>
+                            </div>
+                            <div class="spec-box">
+                                <strong>NABH &amp; Data Compliance</strong>
+                                <span>Complete audit trail, patient data privacy, and secure cloud storage</span>
+                            </div>
+                        </div>
+
+                        <div class="product-ctas">
+                            <a href="contact-us.html" class="btn green">Explore MedVana HealthTech &nbsp;→</a>
+                            <a href="contact-us.html" class="btn outline">Download HealthTech Brochure</a>
+                        </div>
+                    </div>
+
+                    <!-- Visual Side -->
+                    <div class="product-visual-wrap">
+                        <div class="product-visual-card" style="border-color: #10b981;">
+                            <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ground Shadow -->
+                                <ellipse cx="170" cy="180" rx="140" ry="25" fill="#04201c" />
+                                <!-- Hospital Complex -->
+                                <rect x="70" y="55" width="140" height="115" rx="6" fill="#0f463e" stroke="#10b981"
+                                    stroke-width="2" />
+                                <!-- Big Cross on Top -->
+                                <rect x="135" y="32" width="10" height="24" fill="#34d399" />
+                                <rect x="128" y="39" width="24" height="10" fill="#34d399" />
+                                <!-- Hospital Windows Matrix -->
+                                <rect x="85" y="70" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="110" y="70" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="152" y="70" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="177" y="70" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="85" y="96" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="110" y="96" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="152" y="96" width="18" height="16" rx="2" fill="#5eead4" />
+                                <rect x="177" y="96" width="18" height="16" rx="2" fill="#5eead4" />
+                                <!-- Sliding Entrance -->
+                                <rect x="125" y="132" width="30" height="38" rx="2" fill="#a7f3d0" />
+                                <!-- Ambulance -->
+                                <rect x="195" y="128" width="80" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"
+                                    stroke-width="1.5" />
+                                <rect x="195" y="140" width="80" height="5" fill="#e11d48" />
+                                <rect x="250" y="134" width="16" height="14" rx="2" fill="#38bdf8" />
+                                <circle cx="215" cy="166" r="7.5" fill="#0f172a" />
+                                <circle cx="258" cy="166" r="7.5" fill="#0f172a" />
+                                <!-- First Aid Kit / Stethoscope Icon -->
+                                <rect x="25" y="100" width="45" height="36" rx="5" fill="#ffffff" stroke="#e11d48"
+                                    stroke-width="2" />
+                                <rect x="44" y="110" width="7" height="16" fill="#e11d48" />
+                                <rect x="39" y="115" width="17" height="6" fill="#e11d48" />
+                            </svg>
+                        </div>
+                        <span class="floating-tag green">🏥 Doctor Queue &amp; Bed Management</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION 4: OPERATIONS & HEADQUARTERS CENTER
+           ========================================================= -->
+        <section class="section-hq">
+            <div class="wrap">
+                <div class="hq-header">
+                    <span class="section-eyebrow">Headquarters &amp; R&amp;D Labs</span>
+                    <h2>Our Technology &amp; Operations Center</h2>
+                    <p>Where our engineering, support, and innovation teams drive continuous advancement.</p>
+                </div>
+
+                <div class="hq-card">
+                    <!-- Left Info -->
+                    <div class="hq-left">
+                        <div class="hq-brand-title">
+                            <div class="hq-brand-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Noida Corporate Headquarters</h3>
+                                <span>Savarna CloudTech Pvt. Ltd.</span>
+                            </div>
+                        </div>
+
+                        <p class="hq-address">
+                            <strong>Registered Office &amp; Development Center:</strong><br />
+                            D-12, Sector 63, Tech Zone, Noida,<br />
+                            Gautam Buddha Nagar, Uttar Pradesh - 201301,<br />
+                            India
+                        </p>
+
+                        <div class="hq-contacts">
+                            <a href="tel:+918927656368">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                                </svg>
+                                +918927656368
+                            </a>
+                            <a href="mailto:sales@fedena.com">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                                sales@fedena.com / info@savarnacloudtech.com
+                            </a>
+                        </div>
+
+                        <a href="contact-us.html" class="hq-directions">
+                            Schedule a Visit to Our Tech Center &nbsp;→
+                        </a>
+                    </div>
+
+                    <!-- Right NOC Info -->
+                    <div class="hq-right">
+                        <div>
+                            <h4>Operations &amp; Support Center</h4>
+                            <ul class="hq-checklist">
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                    </svg>
+                                    <span>24x7 Enterprise Technical Support Network Operations Center (NOC)</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                    </svg>
+                                    <span>Dedicated Customer Success Managers for Every Connected Institution</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                    </svg>
+                                    <span>On-Campus Staff Training, Role-Based Access Setup &amp; Custom Integration
+                                        Lab</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                    </svg>
+                                    <span>99.99% Continuous Infrastructure Monitoring &amp; Automatic Failover</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <a href="contact-us.html" class="btn cyan" style="width: 100%;">
+                                Contact Operations Desk &nbsp;→
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+           SECTION 5: CLOSING CALLOUT (Matching Image CTA)
+           ========================================================= -->
+        <section class="closing-banner">
+            <div class="wrap">
+                <span class="section-eyebrow">Partner with Savarna CloudTech</span>
+                <h2>Ready to Digitize Your Institution with the Savarna CloudTech Advantage?</h2>
+                <p>
+                    Schedule a personalized demonstration for your school, college, or healthcare clinic with our
+                    solutions architecture team.
+                </p>
+                <div class="buttons">
+                    <a class="btn" href="contact-us.html">Book Free Campus Consultation &nbsp;→</a>
+                    <a class="btn outline" href="contact-us.html">Contact Headquarters</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 6: COMPREHENSIVE FOOTER (Matching index.html)
+         ========================================================= -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-brand">
+                    <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
+                        fedena<sup>®</sup>
+                    </a>
+                </div>
+
+                <!-- Col 2: Product -->
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="index.html#features">Feature Tour</a></li>
+                        <li><a href="./about-us.html">About Us</a></li>
+                        <li><a href="index.html#modules">Student Information System</a></li>
+                        <li><a href="index.html#benefits">Pricing &amp; Plans</a></li>
+                        <li><a href="contact-us.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Why Fedena? -->
+                <div class="footer-col">
+                    <h4>Why Fedena?</h4>
+                    <ul>
+                        <li><a href="index.html#benefits">101 Reasons</a></li>
+                        <li><a href="index.html#benefits">Fedena Differences</a></li>
+                        <li><a href="index.html#modules">Custom ERP</a></li>
+                        <li><a href="index.html#testimonials">Our Customers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Help -->
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="contact-us.html">Support</a></li>
+                        <li><a href="index.html#features">Services</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="index.html#features">API Playground</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 5: Company & Apps -->
+                <div class="footer-col">
+                    <div class="footer-company-info">
+                        Foradian Technologies Pvt Ltd.<br />
+                        First Floor, Hustlehub Tech Park,<br />
+                        Somasundarapalya Main Rd, Sector 2,<br />
+                        HSR Layout, Bengaluru-560102,<br />
+                        Karnataka, India
+                    </div>
+
+                    <div class="footer-contact-highlight">
+                        <strong>Contact us @</strong>
+                        <a href="tel:+918927656368">+91- 8927 6563 68</a>
+                    </div>
+
+                    <div class="app-download-title">Download App</div>
+                    <div class="app-buttons">
+                        <!-- App Store -->
+                        <a href="#" class="app-badge" aria-label="Download on Apple App Store">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z" />
+                            </svg>
+                            <div class="app-badge-text">
+                                <span class="small">Download on the</span>
+                                <span class="big">App Store</span>
+                            </div>
+                        </a>
+                        <!-- Google Play -->
+                        <a href="#" class="app-badge" aria-label="Get it on Google Play">
+                            <svg width="22" height="22" viewBox="0 0 24 24">
+                                <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z"
+                                    fill="#00e5ff" />
+                                <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z"
+                                    fill="#ffc107" />
+                                <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00" />
+                                <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50" />
+                            </svg>
+                            <div class="app-badge-text">
+                                <span class="small">GET IT ON</span>
+                                <span class="big">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-links">
+                    ©<span id="year">2026</span> Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp;
+                    <a href="#">Privacy</a>
+                </div>
+                <div class="social-links" aria-label="Social media channels">
+                    <!-- Facebook -->
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                        </svg>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z" />
+                        </svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions" aria-label="Floating quick actions">
+        <a href="tel:+918927656368" class="float-btn phone" title="Call +91-8927-6563-68"
+            aria-label="Call +91-8927-6563-68">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+        </a>
+        <a href="mailto:sales@fedena.com" class="float-btn mail" title="Email sales@fedena.com"
+            aria-label="Email sales@fedena.com">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+        </a>
+        <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Back to Top" aria-label="Back to Top">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Interactive Navigation Scripts -->
+    <script>
+        const menuButton = document.querySelector(".menu-toggle");
+        const menu = document.querySelector("#site-menu");
+        if (menuButton && menu) {
+            menuButton.addEventListener("click", () => {
+                const open = menu.classList.toggle("open");
+                menuButton.setAttribute("aria-expanded", String(open));
+                menuButton.setAttribute(
+                    "aria-label",
+                    open ? "Close navigation" : "Open navigation"
+                );
+                menuButton.textContent = open ? "×" : "☰";
+            });
+            menu.querySelectorAll("a").forEach((link) =>
+                link.addEventListener("click", () => {
+                    menu.classList.remove("open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation");
+                    menuButton.textContent = "☰";
+                })
+            );
+            // Close menu when clicking outside on mobile
+            document.addEventListener("click", (e) => {
+                if (
+                    menu &&
+                    menu.classList.contains("open") &&
+                    !menu.contains(e.target) &&
+                    !menuButton.contains(e.target)
+                ) {
+                    menu.classList.remove("open");
+                    menuButton.setAttribute("aria-expanded", "false");
+                    menuButton.setAttribute("aria-label", "Open navigation");
+                    menuButton.textContent = "☰";
+                }
+            });
+        }
+        document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

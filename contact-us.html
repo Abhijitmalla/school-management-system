@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Get in touch with Fedena School Management System team. Contact us for institution management, partnerships, pricing, and demos."
+    />
+    <title>Contact Us | Fedena School Management System</title>
+    <style>
+      :root {
+        --navy: #101b50;
+        --blue: #0862ce;
+        --blue2: #0c74dc;
+        --pale: #eef6ff;
+        --pale-subtle: #f4f8fd;
+        --green: #13a34a;
+        --ink: #101a3b;
+        --muted: #4a5876;
+        --line: #dce8f5;
+        --input-bg: #f3f5f8;
+        --input-border: #dce3ed;
+        --card-bg: #f7f9fc;
+        --shadow: 0 12px 32px #123d7714;
+        --shadow-sm: 0 4px 12px #123d770f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 82px;
+        overflow-x: hidden;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+        background: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        width: 100%;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+
+      /* Container */
+      .wrap {
+        width: min(1320px, calc(100% - 48px));
+        margin: auto;
+      }
+
+      /* Header matching index.html */
+      .header {
+        height: 68px;
+        background: #ffffffed;
+        border-bottom: 1px solid #e7eef7;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(14px);
+      }
+      .nav {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: var(--navy);
+        font-size: 16px;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+      .brand svg {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .links a {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: var(--ink);
+        transition: background 0.2s, color 0.2s;
+      }
+      .links a:hover,
+      .links a.active {
+        background: var(--pale);
+        color: #075cc3;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 20px;
+        border-radius: 8px;
+        border: 1px solid var(--blue);
+        background: var(--blue);
+        color: #fff;
+        font-weight: 750;
+        font-size: 13px;
+        box-shadow: 0 3px 8px #0058b51c;
+        cursor: pointer;
+        transition: 0.2s;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #004fae;
+        border-color: #004fae;
+        transform: translateY(-1px);
+      }
+      .btn.outline {
+        background: white;
+        color: #075cc3;
+      }
+      .btn.outline:hover {
+        background: var(--pale);
+      }
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: none;
+        color: var(--navy);
+        font-size: 26px;
+        cursor: pointer;
+      }
+
+      /* Main Content */
+      main {
+        flex: 1;
+        padding: 48px 0 80px;
+      }
+
+      /* Page Header Title */
+      .page-intro {
+        text-align: center;
+        margin-bottom: 44px;
+      }
+      .page-intro h1 {
+        font-size: clamp(26px, 3.2vw, 36px);
+        font-weight: 850;
+        color: var(--navy);
+        margin: 0 0 10px;
+        letter-spacing: -0.5px;
+      }
+      .page-intro p {
+        font-size: 16px;
+        color: var(--muted);
+        margin: 0;
+        font-weight: 500;
+      }
+
+      /* Contact Layout Grid */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1.32fr 0.88fr;
+        gap: 60px;
+        align-items: start;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      /* Form Section (Left Column) */
+      .contact-form-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .form-group {
+        margin-bottom: 22px;
+      }
+      .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .req {
+        color: #e53935;
+        font-weight: 700;
+        margin-left: 2px;
+      }
+      .form-control {
+        width: 100%;
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 6px;
+        padding: 13px 16px;
+        font-size: 14px;
+        font-family: inherit;
+        color: var(--ink);
+        transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+      }
+      .form-control::placeholder {
+        color: #9aa7b9;
+      }
+      .form-control:focus {
+        outline: none;
+        background: #ffffff;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(8, 98, 206, 0.12);
+      }
+      textarea.form-control {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      /* Interest Cards */
+      .interest-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 6px;
+      }
+      .interest-card {
+        position: relative;
+        border: 1.5px solid #2e384d;
+        border-radius: 8px;
+        padding: 14px 16px;
+        cursor: pointer;
+        background: #ffffff;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        user-select: none;
+      }
+      .interest-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .interest-card.active,
+      .interest-card:has(input:checked) {
+        border-color: var(--blue);
+        background: var(--pale);
+        box-shadow: 0 4px 12px rgba(8, 98, 206, 0.08);
+      }
+      .interest-card:hover:not(.active) {
+        border-color: #64748b;
+        background: #fbfcfe;
+      }
+      .interest-title {
+        font-size: 13.5px;
+        font-weight: 750;
+        color: var(--navy);
+        line-height: 1.3;
+        margin-bottom: 3px;
+      }
+      .interest-desc {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Captcha */
+      .captcha-row {
+        margin-top: 10px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .captcha-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        background: transparent;
+        border: none;
+        padding: 0;
+        user-select: none;
+      }
+      .captcha-canvas {
+        height: 40px;
+        width: 140px;
+        display: block;
+      }
+      .captcha-refresh {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .captcha-refresh:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+        background: var(--pale);
+      }
+      .captcha-refresh svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Submit Button */
+      .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 32px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #ffffff;
+        background: var(--blue);
+        border: 1px solid var(--blue);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 3px 8px rgba(8, 98, 206, 0.22);
+        margin-top: 10px;
+        width: auto;
+        align-self: flex-start;
+      }
+      .btn-submit:hover {
+        background: #004fae;
+        border-color: #004fae;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(8, 98, 206, 0.3);
+      }
+      .btn-submit:active {
+        transform: translateY(0);
+      }
+
+      /* Alert message */
+      .form-alert {
+        display: none;
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .form-alert.success {
+        display: block;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+      }
+      .form-alert.error {
+        display: block;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+      }
+
+      /* Sidebar Card (Right Column) */
+      .contact-sidebar {
+        background: #f7f9fa;
+        border-radius: 12px;
+        padding: 36px 32px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      }
+      .sidebar-block {
+        margin-bottom: 34px;
+      }
+      .sidebar-block:last-child {
+        margin-bottom: 0;
+      }
+      .sidebar-title {
+        font-size: 16px;
+        font-weight: 750;
+        color: var(--navy);
+        margin: 0 0 10px;
+        letter-spacing: -0.2px;
+      }
+      .quick-contact-phone {
+        font-size: 16px;
+        font-weight: 750;
+        color: var(--blue);
+        display: block;
+        margin-bottom: 5px;
+        transition: color 0.2s;
+      }
+      .quick-contact-phone:hover {
+        color: #004fae;
+        text-decoration: underline;
+      }
+      .quick-contact-email {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--blue);
+        display: block;
+        transition: color 0.2s;
+      }
+      .quick-contact-email:hover {
+        color: #004fae;
+        text-decoration: underline;
+      }
+
+      /* Key Contacts */
+      .contact-person-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .contact-person {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .contact-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .contact-avatar svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .person-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.35;
+      }
+      .person-name {
+        font-size: 13.5px;
+        font-weight: 750;
+        color: var(--ink);
+      }
+      .person-email {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--blue);
+        margin: 1px 0;
+        transition: color 0.2s;
+      }
+      .person-email:hover {
+        color: #004fae;
+        text-decoration: underline;
+      }
+      .person-wa {
+        font-size: 12px;
+        color: #15803d;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .person-wa:hover {
+        text-decoration: underline;
+      }
+      .wa-ico {
+        display: inline-flex;
+        width: 14px;
+        height: 14px;
+        color: #15803d;
+      }
+
+      /* Address */
+      .address-text {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* Divider line inside sidebar */
+      .sidebar-divider {
+        height: 1px;
+        background: #e5ebf3;
+        margin: 22px 0;
+      }
+
+      /* Comprehensive Footer */
+      .footer {
+        background: #ffffff;
+        border-top: 1px solid #e7eef7;
+        padding: 56px 0 24px;
+        font-size: 13px;
+        color: #55657e;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+        gap: 36px;
+        margin-bottom: 48px;
+      }
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .fedena-wordmark {
+        font-size: 27px;
+        font-weight: 850;
+        letter-spacing: -0.6px;
+        color: var(--navy);
+        display: inline-flex;
+        align-items: baseline;
+        text-decoration: none;
+      }
+      .fedena-wordmark sup {
+        font-size: 11px;
+        margin-left: 2px;
+        font-weight: 600;
+        color: var(--blue);
+      }
+
+      .footer-col h4 {
+        font-size: 14px;
+        font-weight: 750;
+        color: var(--navy);
+        margin: 0 0 16px;
+        letter-spacing: -0.2px;
+      }
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col ul li a {
+        color: #50617a;
+        font-size: 13px;
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: var(--blue);
+      }
+      .footer-col ul li a.active-link {
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      .footer-company-info {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #50617a;
+        margin-bottom: 14px;
+      }
+      .footer-contact-highlight {
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+      .footer-contact-highlight strong {
+        display: block;
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .footer-contact-highlight a {
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 14px;
+      }
+      .footer-contact-highlight a:hover {
+        color: var(--blue);
+      }
+
+      .app-download-title {
+        font-size: 13px;
+        font-weight: 750;
+        color: var(--navy);
+        margin: 0 0 10px;
+      }
+      .app-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 170px;
+      }
+      .app-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #000000;
+        color: #ffffff;
+        padding: 6px 14px;
+        border-radius: 7px;
+        text-decoration: none;
+        transition: transform 0.2s, opacity 0.2s;
+      }
+      .app-badge:hover {
+        opacity: 0.88;
+        transform: translateY(-1px);
+      }
+      .app-badge svg {
+        flex-shrink: 0;
+      }
+      .app-badge-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .app-badge-text .small {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        color: #d1d5db;
+      }
+      .app-badge-text .big {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+
+      /* Footer Bottom */
+      .footer-bottom {
+        border-top: 1px solid #edf2f7;
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .footer-bottom-links a {
+        color: #64748b;
+        transition: color 0.2s;
+      }
+      .footer-bottom-links a:hover {
+        color: var(--blue);
+      }
+      .social-links {
+        display: flex;
+        gap: 8px;
+      }
+      .social-icon {
+        width: 32px;
+        height: 32px;
+        background: #2b3956;
+        color: #ffffff;
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, transform 0.2s;
+      }
+      .social-icon:hover {
+        background: var(--blue);
+        transform: translateY(-2px);
+      }
+      .social-icon svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      /* Floating Action Buttons (Bottom Right) */
+      .floating-actions {
+        position: fixed;
+        right: 22px;
+        bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 999;
+      }
+      .float-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        border: none;
+        outline: none;
+        color: #ffffff;
+      }
+      .float-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      }
+      .float-btn.phone {
+        background: var(--blue);
+      }
+      .float-btn.phone:hover {
+        background: #004fae;
+      }
+      .float-btn.mail {
+        background: var(--blue2);
+      }
+      .float-btn.mail:hover {
+        background: #075ec4;
+      }
+      .float-btn.scroll-top {
+        background: #94a3b8;
+        opacity: 0.92;
+      }
+      .float-btn.scroll-top:hover {
+        background: var(--navy);
+        opacity: 1;
+      }
+      .float-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1024px) {
+        .contact-layout {
+          grid-template-columns: 1.2fr 1fr;
+          gap: 36px;
+        }
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .wrap {
+          width: calc(100% - 40px);
+        }
+        .links {
+          gap: 2px;
+        }
+        .links a {
+          padding: 8px 10px;
+          font-size: 12.5px;
+        }
+        .nav-actions .btn {
+          padding: 9px 12px;
+          font-size: 12.5px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        main {
+          padding: 36px 0 60px;
+        }
+        .contact-layout {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+        }
+        .interest-cards {
+          grid-template-columns: 1fr;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 14px;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .wrap {
+          width: calc(100% - 32px);
+          max-width: 100%;
+        }
+        main {
+          padding: 24px 0 50px;
+        }
+        .header {
+          height: 60px;
+        }
+        .nav {
+          gap: 10px;
+        }
+        .brand {
+          font-size: 13.5px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 35px;
+          height: 35px;
+        }
+        .menu-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 38px;
+          height: 38px;
+          border-radius: 8px;
+          background: #f1f5fa;
+          color: var(--navy);
+          font-size: 20px;
+          border: 0;
+          cursor: pointer;
+        }
+        .links {
+          display: none;
+          position: absolute;
+          top: 60px;
+          left: 0;
+          right: 0;
+          background: #ffffff;
+          padding: 14px 16px 18px;
+          box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+          flex-direction: column;
+          align-items: stretch;
+          border-radius: 0 0 16px 16px;
+          border-bottom: 2px solid var(--line);
+          gap: 4px;
+          z-index: 100;
+        }
+        .links.open {
+          display: flex;
+          animation: slideDownNav 0.22s ease-out;
+        }
+        @keyframes slideDownNav {
+          from {
+            opacity: 0;
+            transform: translateY(-8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .links a {
+          padding: 11px 14px;
+          font-size: 14px;
+          border-radius: 8px;
+          font-weight: 700;
+          min-height: 44px;
+          display: flex;
+          align-items: center;
+        }
+        .links a:hover,
+        .links a.active {
+          background: var(--pale);
+          color: var(--blue);
+        }
+        .nav-actions {
+          margin-left: auto;
+          gap: 8px;
+        }
+        .nav-actions .outline {
+          display: none;
+        }
+        .nav-actions .btn {
+          padding: 8px 13px;
+          font-size: 12px;
+          border-radius: 7px;
+        }
+
+        /* Page Intro */
+        .page-intro {
+          margin-bottom: 28px;
+        }
+        .page-intro h1 {
+          font-size: clamp(23px, 6.5vw, 29px);
+          line-height: 1.22;
+          margin-bottom: 8px;
+        }
+        .page-intro p {
+          font-size: 14.5px;
+        }
+
+        /* Form elements */
+        .form-group {
+          margin-bottom: 18px;
+        }
+        .form-label {
+          font-size: 13.5px;
+          margin-bottom: 6px;
+        }
+        .form-control {
+          padding: 12px 14px;
+          font-size: 16px; /* 16px prevents iOS Safari auto-zoom on focus */
+          border-radius: 8px;
+          min-height: 46px;
+        }
+        textarea.form-control {
+          min-height: 90px;
+        }
+
+        /* Interest Cards */
+        .interest-cards {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .interest-card {
+          padding: 14px 16px;
+          border-radius: 10px;
+        }
+        .interest-title {
+          font-size: 14px;
+        }
+        .interest-desc {
+          font-size: 12.5px;
+        }
+
+        /* Captcha */
+        .captcha-row {
+          margin-top: 8px;
+          gap: 10px;
+        }
+        .captcha-refresh {
+          width: 42px;
+          height: 42px;
+          border-radius: 8px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+          width: 100%;
+          padding: 14px 20px;
+          font-size: 15px;
+          min-height: 48px;
+          border-radius: 8px;
+          justify-content: center;
+          margin-top: 14px;
+        }
+
+        /* Sidebar Card */
+        .contact-sidebar {
+          padding: 24px 20px;
+          border-radius: 16px;
+          background: #f8fafc;
+          border: 1px solid #e8eff7;
+        }
+        .sidebar-block {
+          margin-bottom: 26px;
+        }
+        .sidebar-title {
+          font-size: 15px;
+          margin-bottom: 10px;
+        }
+        .quick-contact-phone {
+          font-size: 16px;
+        }
+        .quick-contact-email {
+          font-size: 14px;
+        }
+        .contact-person-list {
+          gap: 12px;
+        }
+        .contact-person {
+          background: #ffffff;
+          border: 1px solid #edf2f7;
+          border-radius: 12px;
+          padding: 12px 14px;
+          gap: 12px;
+          box-shadow: 0 2px 8px rgba(16, 27, 80, 0.03);
+        }
+        .person-name {
+          font-size: 14px;
+        }
+        .person-email {
+          font-size: 13px;
+        }
+        .person-wa {
+          background: #ecfdf5;
+          color: #15803d;
+          padding: 4px 10px;
+          border-radius: 6px;
+          border: 1px solid #bbf7d0;
+          font-size: 12px;
+          margin-top: 4px;
+          width: fit-content;
+        }
+
+        /* Footer */
+        .footer {
+          padding: 40px 0 22px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .fedena-wordmark {
+          font-size: 25px;
+        }
+        .footer-col h4 {
+          font-size: 14px;
+          margin-bottom: 10px;
+        }
+        .footer-col ul {
+          gap: 9px;
+        }
+        .footer-col ul li a {
+          font-size: 13.5px;
+          display: inline-block;
+          padding: 2px 0;
+        }
+        .app-buttons {
+          flex-direction: row;
+          flex-wrap: wrap;
+          max-width: 100%;
+          gap: 10px;
+        }
+        .app-badge {
+          flex: 1;
+          min-width: 135px;
+          justify-content: center;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 14px;
+          text-align: center;
+          align-items: center;
+          padding-top: 18px;
+        }
+        .social-links {
+          justify-content: center;
+        }
+
+        /* Floating Actions */
+        .floating-actions {
+          right: 14px;
+          bottom: 18px;
+          gap: 10px;
+        }
+        .float-btn {
+          width: 44px;
+          height: 44px;
+        }
+        .float-btn svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      /* Extra Small Screens <= 360px */
+      @media (max-width: 360px) {
+        .wrap {
+          width: calc(100% - 22px);
+        }
+        .brand span {
+          font-size: 11.5px;
+        }
+        .brand svg {
+          width: 30px;
+          height: 30px;
+        }
+        .nav-actions .btn {
+          padding: 7px 9px;
+          font-size: 11px;
+        }
+        .contact-sidebar {
+          padding: 20px 14px;
+        }
+        .contact-person {
+          padding: 10px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="index.html" aria-label="School Management System home">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+            <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+            <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+            <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+          </svg>
+          <span>School Management<br />System</span>
+        </a>
+        <nav class="links" id="site-menu" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="about-us.html">About</a>
+          <a href="./features.html">Features</a>
+          <a href="benifit.html">Benefits</a>
+          <a href="index.html#modules">Modules</a>
+          <a href="index.html#testimonials">Testimonials</a>
+          <a class="active" href="contact-us.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn outline" href="index.html#contact">♟ &nbsp;Login</a>
+          <a class="btn" href="contact-us.html">Get Started</a>
+        </div>
+        <button
+          class="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      <div class="wrap">
+        <!-- Title & Subtitle -->
+        <div class="page-intro">
+          <h1>Interested in Fedena School Management System?</h1>
+          <p>We'd love to hear from you!</p>
+        </div>
+
+        <!-- 2-Column Contact Container -->
+        <div class="contact-layout">
+          <!-- Left Column: Form -->
+          <div class="contact-form-wrap">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+              <!-- Name -->
+              <div class="form-group">
+                <label class="form-label" for="userName"
+                  >Name <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="userName"
+                  name="userName"
+                  class="form-control"
+                  placeholder="Your Name"
+                  required
+                />
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label class="form-label" for="userEmail"
+                  >Email <span class="req">*</span></label
+                >
+                <input
+                  type="email"
+                  id="userEmail"
+                  name="userEmail"
+                  class="form-control"
+                  placeholder="Email"
+                  required
+                />
+              </div>
+
+              <!-- Contact Number -->
+              <div class="form-group">
+                <label class="form-label" for="userPhone"
+                  >Contact Number <span class="req">*</span></label
+                >
+                <input
+                  type="tel"
+                  id="userPhone"
+                  name="userPhone"
+                  class="form-control"
+                  placeholder="Contact Number with Country Code"
+                  required
+                />
+              </div>
+
+              <!-- Location -->
+              <div class="form-group">
+                <label class="form-label" for="userLocation"
+                  >Location <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="userLocation"
+                  name="userLocation"
+                  class="form-control"
+                  placeholder="City Name"
+                  required
+                />
+              </div>
+
+              <!-- Interest Selection -->
+              <div class="form-group">
+                <label class="form-label"
+                  >Please Select Your Interest <span class="req">*</span></label
+                >
+                <div class="interest-cards" id="interestGroup">
+                  <label class="interest-card active" onclick="selectInterest(this)">
+                    <input
+                      type="radio"
+                      name="interest"
+                      value="institution"
+                      checked
+                    />
+                    <span class="interest-title">I want to use Fedena</span>
+                    <span class="interest-desc">Manage my institution</span>
+                  </label>
+                  <label class="interest-card" onclick="selectInterest(this)">
+                    <input type="radio" name="interest" value="partner" />
+                    <span class="interest-title">I want to resell Fedena</span>
+                    <span class="interest-desc">Become a partner</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label class="form-label" for="userMessage">Message</label>
+                <textarea
+                  id="userMessage"
+                  name="userMessage"
+                  class="form-control"
+                  placeholder="If you have any specific message about Fedena"
+                ></textarea>
+              </div>
+
+              <!-- Captcha -->
+              <div class="form-group">
+                <label class="form-label" for="captchaInput"
+                  >Enter Captcha:</label
+                >
+                <div class="captcha-row">
+                  <div class="captcha-box">
+                    <canvas
+                      id="captchaCanvas"
+                      class="captcha-canvas"
+                      width="140"
+                      height="40"
+                    ></canvas>
+                  </div>
+                  <button
+                    type="button"
+                    class="captcha-refresh"
+                    onclick="generateCaptcha()"
+                    title="Reload Captcha"
+                    aria-label="Reload Captcha"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/>
+                    </svg>
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="captchaInput"
+                  class="form-control"
+                  placeholder="Captcha"
+                  required
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-submit">Submit</button>
+
+              <div id="formAlert" class="form-alert"></div>
+            </form>
+          </div>
+
+          <!-- Right Column: Sidebar Info Card -->
+          <aside class="contact-sidebar">
+            <!-- Quick Contact -->
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">Quick Contact</h3>
+              <a href="tel:+918927656368" class="quick-contact-phone"
+                >+91-8927-6563-68</a
+              >
+              <a href="mailto:sales@fedena.com" class="quick-contact-email"
+                >sales@fedena.com</a
+              >
+            </div>
+
+            <!-- Key Contacts -->
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">Key Contacts</h3>
+              <div class="contact-person-list">
+                <!-- Person 1: Sharath Krishnan -->
+                <div class="contact-person">
+                  <div class="contact-avatar" style="background: #1b387e;">
+                    <svg viewBox="0 0 44 44" fill="none">
+                      <!-- Blue circular background with portrait illustration -->
+                      <circle cx="22" cy="22" r="22" fill="#1b387e" />
+                      <!-- Shoulders & dark suit -->
+                      <path d="M4 42c0-7.7 7.2-14 18-14s18 6.3 18 14" fill="#0f172a" />
+                      <!-- White collar shirt -->
+                      <polygon points="22,25 17,29 27,29" fill="#ffffff" />
+                      <!-- Red necktie -->
+                      <polygon points="22,27 20,40 22,43 24,40" fill="#dc2626" />
+                      <!-- Neck -->
+                      <rect x="19.5" y="21" width="5" height="6" fill="#e2b49a" />
+                      <!-- Head -->
+                      <ellipse cx="22" cy="16" rx="7.5" ry="9" fill="#f0c5ab" />
+                      <!-- Hair -->
+                      <path d="M14.5 14c0-5 3.5-8 7.5-8s7.5 3 7.5 8c0 1.5-.5 3-1.5 3.5-1.5-4-3-5.5-6-5.5s-4.5 1.5-6 5.5c-1-.5-1.5-2-1.5-3.5Z" fill="#1e1b18" />
+                    </svg>
+                  </div>
+                  <div class="person-info">
+                    <span class="person-name">Sharath Krishnan</span>
+                    <a href="mailto:sharath@foradian.com" class="person-email"
+                      >sharath@foradian.com</a
+                    >
+                    <a href="https://wa.me/918095671602" target="_blank" rel="noopener" class="person-wa">
+                      <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 17.97c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.2c0-4.43 3.61-8.04 8.05-8.04 2.15 0 4.17.84 5.69 2.36 1.52 1.52 2.36 3.54 2.36 5.69 0 4.44-3.62 8.05-8.08 8.05zm4.41-6.03c-.24-.12-1.43-.71-1.65-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/>
+                      </svg>
+                      +91-8095-6716-02
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Person 2: Arjun T.P -->
+                <div class="contact-person">
+                  <div class="contact-avatar" style="background: #a31d1d;">
+                    <svg viewBox="0 0 44 44" fill="none">
+                      <!-- Red circular background with portrait illustration -->
+                      <circle cx="22" cy="22" r="22" fill="#a31d1d" />
+                      <!-- Shoulders & maroon shirt -->
+                      <path d="M4 42c0-7.7 7.2-14 18-14s18 6.3 18 14" fill="#881337" />
+                      <!-- Collared neckline -->
+                      <polygon points="22,27 18,34 26,34" fill="#be123c" />
+                      <!-- Neck -->
+                      <rect x="19.5" y="21" width="5" height="6" fill="#e7b99d" />
+                      <!-- Head -->
+                      <ellipse cx="22" cy="16" rx="7.5" ry="9" fill="#f3c9b1" />
+                      <!-- Beard & mustache -->
+                      <path d="M17 17.5c0 3.5 2.5 6 5 6s5-2.5 5-6c-1 .8-2 1-5 1s-4-.2-5-1Z" fill="#2d221e" />
+                      <!-- Glasses -->
+                      <rect x="17" y="14" width="4" height="3" rx="1" stroke="#1f2937" stroke-width="1.2" fill="none" />
+                      <rect x="23" y="14" width="4" height="3" rx="1" stroke="#1f2937" stroke-width="1.2" fill="none" />
+                      <line x1="21" y1="15.5" x2="23" y2="15.5" stroke="#1f2937" stroke-width="1.2" />
+                      <!-- Hair -->
+                      <path d="M14.5 14c0-5 3.5-8 7.5-8s7.5 3 7.5 8c0 1.5-.5 3-1.5 3.5-1.5-4-3-5.5-6-5.5s-4.5 1.5-6 5.5c-1-.5-1.5-2-1.5-3.5Z" fill="#1e1b18" />
+                    </svg>
+                  </div>
+                  <div class="person-info">
+                    <span class="person-name">Arjun T.P</span>
+                    <a href="mailto:arjun@fedena.com" class="person-email"
+                      >arjun@fedena.com</a
+                    >
+                    <a href="https://wa.me/917349121333" target="_blank" rel="noopener" class="person-wa">
+                      <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 17.97c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.2c0-4.43 3.61-8.04 8.05-8.04 2.15 0 4.17.84 5.69 2.36 1.52 1.52 2.36 3.54 2.36 5.69 0 4.44-3.62 8.05-8.08 8.05zm4.41-6.03c-.24-.12-1.43-.71-1.65-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/>
+                      </svg>
+                      +91-7349-1213-33
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">Address</h3>
+              <p class="address-text">
+                Foradian Technologies Pvt Ltd.<br />
+                First Floor, Hustlehub Tech Park,<br />
+                Somasundarapalya Main Rd, Sector 2,<br />
+                HSR Layout, Bengaluru 560102,<br />
+                Karnataka, India
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Comprehensive Website Footer -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <!-- Col 1: Brand -->
+          <div class="footer-brand">
+            <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
+              fedena<sup>®</sup>
+            </a>
+          </div>
+
+          <!-- Col 2: Product -->
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="index.html#features">Feature Tour</a></li>
+                            <li><a href="./about-us.html">About Us</a></li>
+
+              <li><a href="index.html#modules">Student Information System</a></li>
+              <li><a href="index.html#benefits">Pricing &amp; Plans</a></li>
+              <li><a href="contact-us.html">Partner Program</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Why Fedena? -->
+          <div class="footer-col">
+            <h4>Why Fedena?</h4>
+            <ul>
+              <li><a href="index.html#benefits">101 Reasons</a></li>
+              <li><a href="index.html#benefits">Fedena Differences</a></li>
+              <li><a href="index.html#modules">Custom ERP</a></li>
+              <li><a href="index.html#testimonials">Our Customers</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Help -->
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="contact-us.html" class="active-link">Contact Us</a></li>
+              <li><a href="contact-us.html">Support</a></li>
+              <li><a href="index.html#features">Services</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+              <li><a href="index.html#features">API Playground</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Company & Apps -->
+          <div class="footer-col">
+            <div class="footer-company-info">
+              Foradian Technologies Pvt Ltd.<br />
+              First Floor, Hustlehub Tech Park,<br />
+              Somasundarapalya Main Rd, Sector 2,<br />
+              HSR Layout, Bengaluru-560102,<br />
+              Karnataka, India
+            </div>
+
+            <div class="footer-contact-highlight">
+              <strong>Contact us @</strong>
+              <a href="tel:+918927656368">+91- 8927 6563 68</a>
+            </div>
+
+            <div class="app-download-title">Download App</div>
+            <div class="app-buttons">
+              <!-- App Store -->
+              <a href="#" class="app-badge" aria-label="Download on Apple App Store">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z"/>
+                </svg>
+                <div class="app-badge-text">
+                  <span class="small">Download on the</span>
+                  <span class="big">App Store</span>
+                </div>
+              </a>
+              <!-- Google Play -->
+              <a href="#" class="app-badge" aria-label="Get it on Google Play">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                  <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z" fill="#00e5ff"/>
+                  <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z" fill="#ffc107"/>
+                  <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00"/>
+                  <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50"/>
+                </svg>
+                <div class="app-badge-text">
+                  <span class="small">GET IT ON</span>
+                  <span class="big">Google Play</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-links">
+            ©2026 Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp; <a href="#">Privacy</a>
+          </div>
+          <div class="social-links" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z"/>
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions" aria-label="Floating quick actions">
+      <a
+        href="tel:+918927656368"
+        class="float-btn phone"
+        title="Call +91-8927-6563-68"
+        aria-label="Call +91-8927-6563-68"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </a>
+      <a
+        href="mailto:sales@fedena.com"
+        class="float-btn mail"
+        title="Email sales@fedena.com"
+        aria-label="Email sales@fedena.com"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="float-btn scroll-top"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        title="Back to Top"
+        aria-label="Back to Top"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+      // Mobile Navigation
+      const menuButton = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#site-menu");
+      if (menuButton && menu) {
+        menuButton.addEventListener("click", () => {
+          const open = menu.classList.toggle("open");
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation"
+          );
+          menuButton.textContent = open ? "×" : "☰";
+        });
+        menu.querySelectorAll("a").forEach((link) =>
+          link.addEventListener("click", () => {
+            menu.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+            menuButton.textContent = "☰";
+          })
+        );
+        // Close menu when clicking outside on mobile
+        document.addEventListener("click", (e) => {
+          if (
+            menu &&
+            menu.classList.contains("open") &&
+            !menu.contains(e.target) &&
+            !menuButton.contains(e.target)
+          ) {
+            menu.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+            menuButton.textContent = "☰";
+          }
+        });
+      }
+
+      // Interest Radio Card Selection
+      function selectInterest(card) {
+        document.querySelectorAll(".interest-card").forEach((c) => {
+          c.classList.remove("active");
+          const radio = c.querySelector('input[type="radio"]');
+          if (radio) radio.checked = false;
+        });
+        card.classList.add("active");
+        const selectedRadio = card.querySelector('input[type="radio"]');
+        if (selectedRadio) selectedRadio.checked = true;
+      }
+
+      // Dynamic Authentic Captcha Generator
+      let currentCaptchaCode = "3hy71";
+
+      function generateCaptcha(initialCode) {
+        const canvas = document.getElementById("captchaCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const chars = "23456789abcdefghjkmnpqrstuvwxyz";
+        
+        let code = initialCode || "";
+        if (!code) {
+          for (let i = 0; i < 5; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+        }
+        currentCaptchaCode = code;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw distorted characters matching screenshot style
+        ctx.font = "bold 26px 'Georgia', 'Times New Roman', serif";
+        ctx.textBaseline = "middle";
+
+        const startX = 6;
+        const charSpacing = 24;
+
+        for (let i = 0; i < code.length; i++) {
+          ctx.save();
+          const char = code[i];
+          const x = startX + i * charSpacing;
+          const y = canvas.height / 2 + (Math.sin(i * 1.8) * 3);
+          const angle = ((i % 2 === 0 ? 1 : -1) * (0.08 + (i * 0.03)));
+
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.fillStyle = "#2d3748";
+          ctx.fillText(char, 0, 0);
+          ctx.restore();
+        }
+      }
+
+      // Initialize captcha on load with 3hy71
+      window.addEventListener("DOMContentLoaded", () => {
+        generateCaptcha("3hy71");
+      });
+
+      // Form Submit Handler
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        const alertBox = document.getElementById("formAlert");
+        const captchaVal = document.getElementById("captchaInput").value.trim();
+
+        if (captchaVal.toLowerCase() !== currentCaptchaCode.toLowerCase()) {
+          alertBox.className = "form-alert error";
+          alertBox.textContent = "The captcha code you entered is incorrect. Please try again.";
+          generateCaptcha();
+          document.getElementById("captchaInput").value = "";
+          document.getElementById("captchaInput").focus();
+          return;
+        }
+
+        // Success state
+        alertBox.className = "form-alert success";
+        alertBox.textContent = "Thank you! Your message has been sent successfully. Our team will contact you shortly.";
+        document.getElementById("contactForm").reset();
+        generateCaptcha();
+      }
+    </script>
+  </body>
+</html>
