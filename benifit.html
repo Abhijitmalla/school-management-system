@@ -40,6 +40,7 @@
 
         body {
             margin: 0;
+            padding-top: 68px;
             color: var(--ink);
             font: 15px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, Arial, sans-serif;
             background: #ffffff;
@@ -67,13 +68,24 @@
        HEADER & NAVIGATION (Identical to index.html)
        ========================================================= */
         .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
             height: 68px;
             background: #ffffffed;
             border-bottom: 1px solid #e7eef7;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            z-index: 950;
             backdrop-filter: blur(14px);
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+            will-change: transform, opacity;
+        }
+
+        .header.nav-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
         }
 
         .nav {
@@ -112,7 +124,7 @@
             font-weight: 700;
             padding: 9px 12px;
             border-radius: 8px;
-            color: var(--muted);
+            color: var(--ink);
             transition: all 0.2s ease;
         }
 
@@ -1406,188 +1418,233 @@
         }
 
         /* =========================================================
-       SECTION 8: FOOTER (Exact Match to index.html)
-       ========================================================= */
+           SECTION 8: COMPREHENSIVE FOOTER (Matching module.html identically)
+           ========================================================= */
+        .site-footer,
         .footer {
             background: #ffffff;
-            border-top: 1px solid #e7eef7;
-            padding: 56px 0 24px;
-            font-size: 13px;
-            color: #55657e;
+            border-top: 1px solid var(--border, #e2e8f0);
+            padding: 56px 0 28px;
+            color: #475569;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+            grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
             gap: 36px;
             margin-bottom: 48px;
         }
 
+        /* Col 1: Brand */
         .footer-brand {
             display: flex;
             flex-direction: column;
-            gap: 12px;
         }
 
-        .fedena-wordmark {
-            font-size: 27px;
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-weight: 850;
-            letter-spacing: -0.6px;
-            color: var(--navy);
+            color: var(--navy, #0f172a);
             text-decoration: none;
-            display: inline-block;
+            line-height: 1.15;
+            margin-bottom: 16px;
         }
 
-        .fedena-wordmark sup {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--blue);
+        .footer-logo svg {
+            width: 32px;
+            height: 32px;
+            color: var(--blue-primary, #0d6efd);
         }
 
+        .footer-logo-text {
+            font-size: 14.5px;
+        }
+
+        .footer-tagline {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--muted, #64748b);
+            margin-bottom: 22px;
+            max-width: 290px;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .social-btn.fb {
+            background: #1877f2;
+        }
+
+        .social-btn.ig {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+        }
+
+        .social-btn.yt {
+            background: #ff0000;
+        }
+
+        .social-btn.li {
+            background: #0a66c2;
+        }
+
+        .social-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        /* Footer Columns */
         .footer-col h4 {
             font-size: 15px;
-            font-weight: 800;
-            color: var(--navy);
-            margin: 0 0 14px;
+            font-weight: 750;
+            color: var(--navy, #0f172a);
+            margin-bottom: 18px;
+            letter-spacing: -0.2px;
         }
 
         .footer-col ul {
             list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
             padding: 0;
             margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
         }
 
-        .footer-col ul li a {
-            color: #55657e;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--blue);
-        }
-
-        .footer-company-info {
-            font-size: 12.5px;
-            line-height: 1.55;
-            color: #60718d;
-            margin-bottom: 14px;
-        }
-
-        .footer-contact-highlight {
+        .footer-col a {
             font-size: 13.5px;
-            margin-bottom: 16px;
-            color: var(--navy);
-        }
-
-        .footer-contact-highlight a {
-            color: var(--blue);
-            font-weight: 700;
+            color: var(--muted, #64748b);
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             text-decoration: none;
         }
 
-        .app-download-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--navy);
-            margin-bottom: 10px;
+        .footer-col a:hover {
+            color: var(--blue-primary, #0d6efd);
+            transform: translateX(2px);
         }
 
-        .app-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-width: 170px;
+        .footer-col a .chevron {
+            color: #94a3b8;
+            font-size: 14px;
         }
 
-        .app-badge {
+        /* Col 5: Newsletter */
+        .footer-newsletter p {
+            font-size: 13.5px;
+            color: var(--muted, #64748b);
+            line-height: 1.55;
+            margin-bottom: 16px;
+            max-width: 300px;
+        }
+
+        .newsletter-form {
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: #000000;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            max-width: 310px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: border-color 0.2s ease;
+        }
+
+        .newsletter-form:focus-within {
+            border-color: var(--blue-primary, #0d6efd);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+
+        .newsletter-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            color: var(--ink, #1e293b);
+            background: transparent;
+        }
+
+        .newsletter-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .newsletter-btn {
+            width: 44px;
+            height: 40px;
+            background: var(--blue-primary, #0d6efd);
             color: #ffffff;
-            padding: 6px 12px;
-            border-radius: 7px;
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-
-        .app-badge:hover {
-            opacity: 0.88;
-        }
-
-        .app-badge-text {
+            border: none;
             display: flex;
-            flex-direction: column;
-            line-height: 1.1;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            flex-shrink: 0;
+            cursor: pointer;
         }
 
-        .app-badge-text .small {
-            font-size: 8.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            color: #cccccc;
+        .newsletter-btn:hover {
+            background: #0b5ed7;
         }
 
-        .app-badge-text .big {
-            font-size: 13px;
-            font-weight: 700;
+        .newsletter-btn svg {
+            width: 18px;
+            height: 18px;
         }
 
+        /* Bottom Copyright Bar */
         .footer-bottom {
-            border-top: 1px solid #e7eef7;
+            border-top: 1px solid var(--border, #e2e8f0);
             padding-top: 24px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
-            color: #6c7d99;
-            flex-wrap: wrap;
+            justify-content: space-between;
             gap: 16px;
+            font-size: 13px;
+            color: var(--muted, #64748b);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
 
         .footer-bottom-links a {
-            color: #4f6385;
+            color: var(--muted, #64748b);
+            transition: color 0.2s ease;
             text-decoration: none;
         }
 
         .footer-bottom-links a:hover {
-            color: var(--blue);
-            text-decoration: underline;
+            color: var(--blue-primary, #0d6efd);
         }
 
-        .social-links {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .social-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            background: #f0f4f9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #4a5c7c;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-
-        .social-icon:hover {
-            background: var(--blue);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .social-icon svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
+        .footer-bottom-links span {
+            color: #cbd5e1;
         }
 
         /* Floating Action Buttons */
@@ -1653,6 +1710,11 @@
 
             .footer-grid {
                 grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+
+            .footer-newsletter {
+                grid-column: span 3;
             }
         }
 
@@ -1710,11 +1772,26 @@
 
         @media (max-width: 768px) {
             .footer-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-newsletter {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
             }
         }
 
         @media (max-width: 650px) {
+            body {
+                padding-top: 60px;
+            }
+
             .wrap {
                 width: calc(100% - 32px);
             }
@@ -1873,9 +1950,14 @@
                 gap: 24px;
             }
 
+            .footer-newsletter {
+                grid-column: auto;
+            }
+
             .footer-bottom {
                 flex-direction: column;
-                text-align: center;
+                align-items: flex-start;
+                gap: 12px;
             }
 
             .floating-actions {
@@ -1913,8 +1995,10 @@
                 <a href="about-us.html">About</a>
                 <a href="features.html">Features</a>
                 <a class="active" href="benifit.html">Benefits</a>
-                <a href="index.html#modules">Modules</a>
+                <a href="./module.html">Modules</a>
                 <a href="index.html#testimonials">Testimonials</a>
+                <a href="./pricing.html">Pricing</a>
+
                 <a href="contact-us.html">Contact</a>
             </nav>
 
@@ -2517,9 +2601,9 @@
         <!-- =========================================================
          SECTION 4: 98% USER SATISFACTION RATING & REVIEWS
          ========================================================= -->
-        <section class="satisfaction-section">
+        <section class="satisfaction-section" id="satisfaction">
             <div class="wrap">
-                <h2><span class="rating-blue">98%</span> User Satisfaction Rating</h2>
+                <h2 id="satisfaction-heading"><span class="rating-blue">98%</span> User Satisfaction Rating</h2>
                 <p class="sub-lead">
                     Over 40,000 institutions across 120+ countries rely on our platform daily to streamline
                     administrative
@@ -2767,38 +2851,78 @@
     </main>
 
     <!-- =========================================================
-       SECTION 8: FOOTER (Exact Match to index.html)
+       SECTION 8: COMPREHENSIVE FOOTER (Matching module.html identically)
        ========================================================= -->
-    <footer class="footer">
+    <footer class="site-footer footer">
         <div class="wrap">
             <div class="footer-grid">
-                <!-- Col 1: Brand -->
+
+                <!-- Col 1: Brand Info & Socials -->
                 <div class="footer-brand">
-                    <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
-                        fedena<sup>®</sup>
+                    <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+                            <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+                            <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+                            <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+                        </svg>
+                        <div class="footer-logo-text">
+                            <strong>School Management</strong><br />System
+                        </div>
                     </a>
+                    <p class="footer-tagline">
+                        A complete and modern school management solution to simplify administration, academics, communication, and more.
+                    </p>
+                    <div class="footer-socials" aria-label="Social media channels">
+                        <!-- Facebook -->
+                        <a href="#" class="social-btn fb" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="#" class="social-btn ig" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="#" class="social-btn yt" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" class="social-btn li" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Col 2: Product -->
                 <div class="footer-col">
                     <h4>Product</h4>
                     <ul>
-                        <li><a href="features.html">Feature Tour</a></li>
-                        <li><a href="about-us.html">About Us</a></li>
-                        <li><a href="features.html#student-lifecycle">Student Information System</a></li>
-                        <li><a href="benifit.html">Pricing &amp; Plans</a></li>
-                        <li><a href="contact-us.html">Partner Program</a></li>
+                        <li><a href="features.html"><span class="chevron">›</span> Feature Tour</a></li>
+                        <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+                        <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+                        <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+                        <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+                        <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 3: Why Fedena? -->
+                <!-- Col 3: Solutions -->
                 <div class="footer-col">
-                    <h4>Why Fedena?</h4>
+                    <h4>Solutions</h4>
                     <ul>
-                        <li><a href="benifit.html">101 Reasons</a></li>
-                        <li><a href="benifit.html">Fedena Differences</a></li>
-                        <li><a href="features.html">Custom ERP</a></li>
-                        <li><a href="index.html#testimonials">Our Customers</a></li>
+                        <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+                        <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+                        <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+                        <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+                        <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
                     </ul>
                 </div>
 
@@ -2806,96 +2930,41 @@
                 <div class="footer-col">
                     <h4>Help</h4>
                     <ul>
-                        <li><a href="contact-us.html">Contact Us</a></li>
-                        <li><a href="contact-us.html">Support</a></li>
-                        <li><a href="features.html">Services</a></li>
-                        <li><a href="index.html#faq">FAQ</a></li>
-                        <li><a href="features.html">API Playground</a></li>
+                        <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+                        <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+                        <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+                        <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+                        <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 5: Company & Apps -->
-                <div class="footer-col">
-                    <div class="footer-company-info">
-                        Foradian Technologies Pvt Ltd.<br />
-                        First Floor, Hustlehub Tech Park,<br />
-                        Somasundarapalya Main Rd, Sector 2,<br />
-                        HSR Layout, Bengaluru-560102,<br />
-                        Karnataka, India
-                    </div>
-
-                    <div class="footer-contact-highlight">
-                        <strong>Contact us @</strong>
-                        <a href="tel:+918927656368">+91 8927656368</a>
-                    </div>
-
-                    <div class="app-download-title">Download App</div>
-                    <div class="app-buttons">
-                        <!-- App Store -->
-                        <a href="#" class="app-badge" aria-label="Download on Apple App Store">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z" />
+                <!-- Col 5: Subscribe to Our Newsletter -->
+                <div class="footer-col footer-newsletter">
+                    <h4>Subscribe to Our Newsletter</h4>
+                    <p>Get the latest updates, features, and school management tips.</p>
+                    <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+                        <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                             </svg>
-                            <div class="app-badge-text">
-                                <span class="small">Download on the</span>
-                                <span class="big">App Store</span>
-                            </div>
-                        </a>
-                        <!-- Google Play -->
-                        <a href="#" class="app-badge" aria-label="Get it on Google Play">
-                            <svg width="22" height="22" viewBox="0 0 24 24">
-                                <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z"
-                                    fill="#00e5ff" />
-                                <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z"
-                                    fill="#ffc107" />
-                                <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00" />
-                                <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50" />
-                            </svg>
-                            <div class="app-badge-text">
-                                <span class="small">GET IT ON</span>
-                                <span class="big">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
+                        </button>
+                    </form>
                 </div>
+
             </div>
 
-            <!-- Footer Bottom Bar -->
+            <!-- Bottom Copyright Bar -->
             <div class="footer-bottom">
-                <div class="footer-bottom-links">
-                    ©<span id="year">2026</span> Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp;
-                    <a href="#">Privacy</a>
+                <div>
+                    &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
                 </div>
-                <div class="social-links" aria-label="Social media channels">
-                    <!-- Facebook -->
-                    <a href="#" class="social-icon" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
-                        </svg>
-                    </a>
-                    <!-- Twitter / X -->
-                    <a href="#" class="social-icon" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                        </svg>
-                    </a>
-                    <!-- LinkedIn -->
-                    <a href="#" class="social-icon" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z" />
-                        </svg>
-                    </a>
-                    <!-- YouTube -->
-                    <a href="#" class="social-icon" aria-label="YouTube">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z" />
-                        </svg>
-                    </a>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
                 </div>
             </div>
         </div>
@@ -2961,6 +3030,57 @@
                 }
             });
         }
+
+        // =========================================================
+        // STICKY NAVBAR VISIBILITY CONTROLLER
+        // Sticks firmly at top while scrolling, scrolls up / vanishes before
+        // "98% User Satisfaction Rating" text starts
+        // =========================================================
+        (function initHeaderVisibility() {
+            const header = document.querySelector(".header");
+            const targetEl = document.getElementById("satisfaction-heading") || document.querySelector(".satisfaction-section");
+            if (!header || !targetEl) return;
+
+            let ticking = false;
+
+            function updateHeader() {
+                const rect = targetEl.getBoundingClientRect();
+                // Vanish before "98% User Satisfaction Rating" text (when heading reaches <= 110px from top)
+                if (rect.top <= 110) {
+                    if (!header.classList.contains("nav-hidden")) {
+                        header.classList.add("nav-hidden");
+                        // Auto close mobile navigation menu if open
+                        const menu = document.querySelector("#site-menu");
+                        const menuBtn = document.querySelector(".menu-toggle");
+                        if (menu && menu.classList.contains("open")) {
+                            menu.classList.remove("open");
+                            if (menuBtn) {
+                                menuBtn.setAttribute("aria-expanded", "false");
+                                menuBtn.setAttribute("aria-label", "Open navigation");
+                                menuBtn.textContent = "☰";
+                            }
+                        }
+                    }
+                } else {
+                    if (header.classList.contains("nav-hidden")) {
+                        header.classList.remove("nav-hidden");
+                    }
+                }
+                ticking = false;
+            }
+
+            function onScroll() {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeader);
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            document.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", onScroll, { passive: true });
+            updateHeader();
+        })();
     </script>
 </body>
 

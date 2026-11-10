@@ -1,0 +1,3663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Plans — School Management System</title>
+  <meta name="description"
+    content="Flexible, transparent pricing for every school, college, and university. Configure your custom education ERP plan with zero user surcharges." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230862ce'><path d='M12 3L1 9l11 6 9-4.91V17h2V9L12 3z'/></svg>" />
+
+  <style>
+    :root {
+      --navy: #101b50;
+      --blue: #0862ce;
+      --blue2: #0c74dc;
+      --pale: #eef6ff;
+      --green: #13a34a;
+      --ink: #101a3b;
+      --muted: #4a5876;
+      --line: #dce8f5;
+      --shadow: 0 12px 32px #123d7714;
+      --card-border: #e2e8f0;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding-top: 68px;
+      color: var(--ink);
+      font:
+        15px/1.5 "Segoe UI",
+        Arial,
+        sans-serif;
+      background: #ffffff;
+      overflow-x: clip;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1360px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* =========================================================
+       HEADER NAVIGATION (Matching index.html)
+       ========================================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 68px;
+      background: #ffffffed;
+      border-bottom: 1px solid #e7eef7;
+      z-index: 950;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .header.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .links a:hover,
+    .links a.active {
+      background: #eaf3ff;
+      color: #075cc3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0968dc, #0452b4);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid #0860ce;
+      box-shadow: 0 8px 18px rgba(8, 98, 206, 0.24);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #0a73f5, #075cc3);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(8, 98, 206, 0.32);
+    }
+
+    .btn-primary,
+    .btn.primary {
+      background: linear-gradient(135deg, #0968dc, #0452b4);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(8, 98, 206, 0.24);
+    }
+
+    .btn-primary:hover,
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #0a73f5, #075cc3);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(8, 98, 206, 0.32);
+    }
+
+    .btn-outline,
+    .btn.outline {
+      background: #fff;
+      color: var(--navy);
+      border-color: #cfdeee;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover,
+    .btn.outline:hover {
+      background: #f4f8fe;
+      border-color: #bad3ed;
+      color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+      height: 40px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       HERO HEADER SECTION
+       ========================================================= */
+    .pricing-hero {
+      background: radial-gradient(ellipse at 50% -10%, #d8ecff 0%, #edf5ff 45%, #ffffff 85%);
+      padding: 44px 0 28px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid #e8f0fa;
+    }
+
+    .pricing-hero h1 {
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 850;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin: 0 0 12px;
+    }
+
+    .pricing-hero p {
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      color: #4b5a77;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       FLEXIBLE PRICING INTRO
+       ========================================================= */
+    .flexible-intro {
+      padding: 38px 0 32px;
+      text-align: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--blue);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .flexible-intro h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin: 0 0 12px;
+    }
+
+    .flexible-intro-desc {
+      max-width: 860px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+      color: #52637f;
+      line-height: 1.6;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: #334155;
+    }
+
+    .chip-check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    /* =========================================================
+       BUILD YOUR PLAN CONFIGURATOR (Split 2-Column Layout)
+       ========================================================= */
+    .configurator-section {
+      padding: 24px 0 60px;
+      background: #ffffff;
+    }
+
+    .configurator-layout {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr) 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Sidebar: Vertical Stepper */
+    .stepper-nav {
+      background: #fbfdff;
+      border: 1px solid #e6effa;
+      border-radius: 16px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: transparent;
+      border: 0;
+      color: #556682;
+      font-size: 14px;
+      font-weight: 650;
+      text-align: left;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .step-item:hover {
+      background: #f0f6ff;
+      color: var(--blue);
+    }
+
+    .step-item.active {
+      background: #e8f2fe;
+      color: var(--blue);
+      font-weight: 750;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2eaf4;
+      color: #4a5c78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 750;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .step-item.active .step-number {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .step-item.completed .step-number {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    /* Middle Main Step Content */
+    .configurator-main {
+      min-width: 0;
+    }
+
+    .step-header {
+      margin-bottom: 22px;
+    }
+
+    .step-header h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .step-header p {
+      font-size: 14px;
+      color: #5c6c87;
+      margin: 0;
+    }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeInStep 0.25s ease-out;
+    }
+
+    @keyframes fadeInStep {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Institution Grid */
+    .institution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .institution-card {
+      background: #ffffff;
+      border: 1.5px solid #e2eaf5;
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.4, 1);
+      text-align: left;
+    }
+
+    .institution-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 27, 80, 0.06);
+    }
+
+    .institution-card.selected {
+      border-color: var(--blue);
+      background: #f7faff;
+      box-shadow: 0 0 0 3px rgba(8, 98, 206, 0.12), 0 6px 18px rgba(8, 98, 206, 0.08);
+    }
+
+    .institution-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f0f6ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .card-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .card-badge.popular {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .card-badge.enterprise {
+      background: #ede9fe;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .institution-name {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .institution-meta {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .institution-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-top: 4px;
+    }
+
+    .institution-card.custom-card {
+      border-style: dashed;
+      background: #fafcff;
+    }
+
+    /* Unusual Question Box */
+    .unusual-question-box {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f1fe 100%);
+      border: 1px solid #cfe2fe;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .unusual-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .unusual-header h4 {
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .unusual-question-box p {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 14px;
+    }
+
+    .unusual-form {
+      display: flex;
+      gap: 10px;
+      max-width: 520px;
+      margin-bottom: 12px;
+    }
+
+    .unusual-input {
+      flex: 1;
+      height: 42px;
+      padding: 0 14px;
+      border: 1.5px solid #bcd7fb;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .unusual-input:focus {
+      border-color: var(--blue);
+    }
+
+    .unusual-btn {
+      height: 42px;
+      padding: 0 18px;
+      background: var(--blue);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .unusual-btn:hover {
+      background: var(--blue2);
+    }
+
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Step Navigation Actions */
+    .step-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 10px;
+    }
+
+    /* Common Form Elements in Step Panels */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .option-card {
+      background: #ffffff;
+      border: 1.5px solid #e2eaf5;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+      background: #fafdff;
+    }
+
+    .option-card.selected {
+      border-color: var(--blue);
+      background: #f4f8fe;
+      box-shadow: 0 0 0 2px rgba(8, 98, 206, 0.1);
+    }
+
+    .option-card input[type="checkbox"],
+    .option-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .option-content {
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 3px;
+    }
+
+    .option-desc {
+      font-size: 12.5px;
+      color: #556987;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .option-price {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--blue);
+      margin-top: 5px;
+    }
+
+    .slider-container {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .slider-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .slider-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      background: #eef6ff;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid #c7dffe;
+    }
+
+    .range-input {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #dbeafe;
+      outline: none;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    /* Right Sticky Summary Card */
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(16, 27, 80, 0.08);
+      position: sticky;
+      top: 86px;
+    }
+
+    .summary-header {
+      background: linear-gradient(135deg, #0b68cf 0%, #101b50 100%);
+      color: #ffffff;
+      padding: 18px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .currency-select {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .currency-select option {
+      background: #101b50;
+      color: #fff;
+    }
+
+    .summary-body {
+      padding: 20px;
+    }
+
+    .billing-toggle {
+      display: flex;
+      background: #f1f5fa;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .billing-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 7px 4px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4a5c78;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .billing-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      box-shadow: 0 2px 8px rgba(16, 27, 80, 0.08);
+    }
+
+    .billing-save-tag {
+      display: block;
+      font-size: 9.5px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .plan-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+    }
+
+    .breakdown-row strong {
+      color: var(--navy);
+    }
+
+    .discount-pill-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .summary-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 14px 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .total-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .total-amount {
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+    }
+
+    .summary-cta-btn {
+      width: 100%;
+      height: 46px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-cta-btn:hover {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+    }
+
+    .summary-notice {
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.45;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* =========================================================
+       PRICING THAT SCALES SECTION (4 Value Cards)
+       ========================================================= */
+    .scales-section {
+      background: #ffffff;
+      padding: 60px 0 54px;
+      border-top: 1px solid #edf2f7;
+      text-align: center;
+    }
+
+    .scales-section h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin: 0 0 10px;
+    }
+
+    .scales-subtitle {
+      max-width: 680px;
+      margin: 0 auto 38px;
+      font-size: 15px;
+      color: #55657e;
+      line-height: 1.5;
+    }
+
+    .scales-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: left;
+    }
+
+    .scale-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf5;
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .scale-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(16, 27, 80, 0.07);
+    }
+
+    .scale-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .scale-card h3 {
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .scale-card p {
+      font-size: 13.5px;
+      color: #556987;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* =========================================================
+       "OUR TRUSTED PARTNERS" SECTION (Matching index.html)
+       ========================================================= */
+    .trusted-partners-section {
+      position: relative;
+      background: #ffffff;
+      padding: 36px 0 28px;
+      overflow: hidden;
+      border-top: 1px solid #eef2f6;
+    }
+
+    /* Container & Carousel */
+    .partners-container {
+      position: relative;
+      z-index: 3;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 54px;
+    }
+
+    .partners-viewport {
+      overflow: hidden;
+      width: 100%;
+      padding: 4px 0 8px;
+    }
+
+    .partners-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 100%;
+    }
+
+    .partners-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Honeycomb Cluster Layout */
+    .honeycomb-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .honeycomb-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .honeycomb-row.mid-row {
+      margin: -16px 0;
+      z-index: 3;
+      gap: 28px;
+    }
+
+    .honeycomb-row.bottom-row {
+      z-index: 2;
+    }
+
+    /* Hexagon Card */
+    .partner-hex-card {
+      position: relative;
+      width: clamp(145px, 12.8vw, 190px);
+      height: clamp(122px, 10.8vw, 160px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.12));
+      flex-shrink: 0;
+    }
+
+    .partner-hex-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      filter: drop-shadow(0 12px 26px rgba(2, 132, 199, 0.28));
+      z-index: 10;
+    }
+
+    .partner-hex-card .hex-shape-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .partner-hex-card .hex-shape-svg path {
+      fill: #ffffff;
+      stroke: #93c5fd;
+      stroke-width: 2.4;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .partner-hex-card:hover .hex-shape-svg path {
+      stroke: #2563eb;
+      stroke-width: 2.8;
+    }
+
+    .partner-card-body {
+      position: relative;
+      z-index: 2;
+      width: 68%;
+      height: 64%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .partner-card-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: contrast(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .partner-hex-card:hover .partner-card-body img {
+      transform: scale(1.05);
+    }
+
+    /* Center Hexagon ("Our Trusted Partners") */
+    .partner-hex-card.center-hex {
+      width: clamp(235px, 19vw, 290px);
+      height: clamp(198px, 16vw, 244px);
+      filter: drop-shadow(0 10px 24px rgba(2, 132, 199, 0.22));
+    }
+
+    .partner-hex-card.center-hex:hover {
+      transform: translateY(-4px) scale(1.02);
+      filter: drop-shadow(0 14px 30px rgba(2, 132, 199, 0.32));
+    }
+
+    .partner-hex-card.center-hex .hex-shape-svg path {
+      fill: #ffffff;
+      stroke: #60a5fa;
+      stroke-width: 3.2;
+    }
+
+    .partner-hex-card.center-hex .center-hex-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 82%;
+      height: 80%;
+    }
+
+    .center-hex-handshake {
+      width: 52px;
+      height: 40px;
+      margin-bottom: 4px;
+      color: #0b2d64;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-hex-handshake svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .center-hex-tag {
+      font-size: clamp(16px, 1.45vw, 21px);
+      font-weight: 850;
+      color: #0e2a56;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .center-hex-heading {
+      font-size: clamp(26px, 2.5vw, 36px);
+      font-weight: 900;
+      color: #0284c7;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin: 2px 0 6px;
+    }
+
+    .center-hex-decor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .center-hex-decor .decor-line {
+      width: 34px;
+      height: 1.6px;
+      background: #0284c7;
+      border-radius: 1px;
+    }
+
+    .center-hex-decor .decor-cap {
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+    }
+
+    .center-hex-decor .decor-cap svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Nav Buttons on left & right */
+    .partners-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0b2d64;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(11, 45, 100, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .partners-nav-btn.prev {
+      left: 8px;
+    }
+
+    .partners-nav-btn.next {
+      right: 8px;
+    }
+
+    .partners-nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.45);
+    }
+
+    .partners-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Pagination Dots */
+    .partners-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .partners-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #bfdbfe;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .partners-dot.active {
+      background: #0b2d64;
+      transform: scale(1.25);
+    }
+
+    /* =========================================================
+       PRICING FAQ ACCORDION (Matching index.html)
+       ========================================================= */
+    .faq-section {
+      background: #ffffff;
+      padding: 56px 0 64px;
+      text-align: center;
+    }
+
+    .faq-section h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin: 0 0 8px;
+    }
+
+    .faq-subtitle {
+      font-size: 14.5px;
+      color: #64748b;
+      margin: 0 auto 36px;
+      max-width: 580px;
+    }
+
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #e2eaf5;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .faq-item:hover {
+      border-color: #bcd4f2;
+    }
+
+    .faq-item.active {
+      border-color: #93c5fd;
+      background: #fafcff;
+      box-shadow: 0 4px 16px rgba(16, 27, 80, 0.05);
+    }
+
+    .faq-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-title {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+      transition: color 0.2s;
+    }
+
+    .faq-item.active .faq-title {
+      color: var(--blue);
+    }
+
+    .faq-toggle-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5fa;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.2s;
+    }
+
+    .faq-item.active .faq-toggle-icon {
+      transform: rotate(45deg);
+      background: #e1effe;
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+      padding: 0 20px;
+    }
+
+    .faq-item.active .faq-body {
+      max-height: 400px;
+      padding: 0 20px 18px;
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      color: #4b5d78;
+      line-height: 1.6;
+      margin: 0;
+      border-top: 1px solid #edf3fc;
+      padding-top: 12px;
+    }
+
+    /* =========================================================
+       SECTION: COMPREHENSIVE FOOTER (Matching module.html identically)
+       ========================================================= */
+    .site-footer,
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding: 56px 0 28px;
+      color: #475569;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    /* Col 1: Brand */
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      color: var(--navy, #0f172a);
+      text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--blue-primary, #0d6efd);
+    }
+
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted, #64748b);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .social-btn.yt {
+      background: #ff0000;
+    }
+
+    .social-btn.li {
+      background: #0a66c2;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Footer Columns */
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy, #0f172a);
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--blue-primary, #0d6efd);
+      transform: translateX(2px);
+    }
+
+    .footer-col a .chevron {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Col 5: Newsletter */
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--blue-primary, #0d6efd);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--ink, #1e293b);
+      background: transparent;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--blue-primary, #0d6efd);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: #0b5ed7;
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Bottom Copyright Bar */
+    .footer-bottom {
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted, #64748b);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--blue-primary, #0d6efd);
+    }
+
+    .footer-bottom-links span {
+      color: #cbd5e1;
+    }
+
+    /* Floating Quick Actions */
+    .floating-actions {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 27, 80, 0.22);
+      border: 0;
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.4, 1);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 24px rgba(16, 27, 80, 0.32);
+    }
+
+    .float-btn.phone {
+      background: #0066cc;
+    }
+
+    .float-btn.mail {
+      background: #0080ff;
+    }
+
+    .float-btn.scroll-top {
+      background: #8b9bb4;
+    }
+
+    .float-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 1100px) {
+      .configurator-layout {
+        grid-template-columns: 180px minmax(0, 1fr) 300px;
+        gap: 20px;
+      }
+
+      .institution-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .scales-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trusted-partners-section {
+        padding: 28px 0 22px;
+      }
+
+      .partners-container {
+        padding: 0 40px;
+      }
+
+      .honeycomb-row {
+        gap: 12px;
+      }
+
+      .honeycomb-row.mid-row {
+        margin: -14px 0;
+        gap: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .footer-newsletter {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .links {
+        gap: 2px;
+      }
+
+      .links a {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+
+      .configurator-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stepper-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        position: static;
+        padding: 8px;
+        gap: 6px;
+      }
+
+      .step-item {
+        white-space: nowrap;
+        width: auto;
+        padding: 8px 12px;
+      }
+
+      .summary-card {
+        position: static;
+        max-width: 480px;
+        margin: 20px auto 0;
+      }
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding-top: 60px;
+      }
+
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .header {
+        height: 60px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: var(--navy);
+        font-size: 20px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 0 0 16px 16px;
+        gap: 8px;
+      }
+
+      .links.open {
+        display: flex;
+      }
+
+      .nav-actions .outline {
+        display: none;
+      }
+
+      .institution-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scales-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trusted-partners-section {
+        padding: 24px 0 18px;
+      }
+
+      .partners-container {
+        padding: 0 16px;
+      }
+
+      .partners-nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .partners-nav-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .partners-nav-btn.prev {
+        left: 2px;
+      }
+
+      .partners-nav-btn.next {
+        right: 2px;
+      }
+
+      .honeycomb-cluster {
+        gap: 14px;
+      }
+
+      .partner-hex-card.center-hex {
+        width: 220px;
+        height: 185px;
+        margin-bottom: 6px;
+      }
+
+      .honeycomb-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 !important;
+      }
+
+      .honeycomb-row.mid-row {
+        margin: 0 !important;
+        gap: 12px;
+      }
+
+      .partner-hex-card {
+        width: 135px;
+        height: 114px;
+      }
+
+      .partners-dots {
+        margin-top: 18px;
+      }
+
+      .unusual-form {
+        flex-direction: column;
+      }
+
+      /* Footer */
+      .site-footer,
+      .footer {
+        padding: 40px 0 22px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .footer-newsletter {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================
+       SITE HEADER
+       ========================================================= -->
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="School Management System home">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+          <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+          <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+          <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+        </svg>
+        <span>School Management<br />System</span>
+      </a>
+
+      <nav class="links" id="site-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="benifit.html">Benefits</a>
+        <a href="module.html">Modules</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a class="active" href="pricing.html">Pricing</a>
+        <a href="contact-us.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn outline" href="contact-us.html">♟ &nbsp;Login</a>
+        <a class="btn" href="contact-us.html">Get Started</a>
+      </div>
+
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+   
+    <!-- =========================================================
+         SECTION 2: FLEXIBLE PRICING INTRO
+         ========================================================= -->
+    <section class="flexible-intro">
+      <div class="wrap">
+        <div class="pill-badge">✨ Flexible, Transparent Institution Plans</div>
+        <h2>Flexible Pricing for Every Institution</h2>
+        <p class="flexible-intro-desc">
+          OpenEduCat lets you pay only for the features your institution actually needs: no unfair bundles. Start with
+          an annual plan, then add custom features, LMS, or multi-campus when you grow. Every plan can be cloud or
+          on-premise deployed, and all modules share a single database, so there are no duplicate data entry. Use the
+          configurator below to build your plan and get an instant quote.
+        </p>
+        <div class="feature-chips">
+          <div class="chip"><span class="chip-check">✓</span> No user limit for life/year</div>
+          <div class="chip"><span class="chip-check">✓</span> Cloud or on-premise</div>
+          <div class="chip"><span class="chip-check">✓</span> High student limits</div>
+          <div class="chip"><span class="chip-check">✓</span> 15-year enterprise tech</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: INTERACTIVE "BUILD YOUR PLAN" CONFIGURATOR
+         *(Explicitly omitting step 7 "Hosting Plan" as requested)*
+         ========================================================= -->
+    <section class="configurator-section" id="configurator">
+      <div class="wrap configurator-layout">
+        <!-- Col 1: Stepper (Steps 1 to 6 without Hosting Plan) -->
+        <aside class="stepper-nav" aria-label="Configuration steps">
+          <button type="button" class="step-item active" data-step="1">
+            <span class="step-number">1</span>
+            <span>Package</span>
+          </button>
+          <button type="button" class="step-item" data-step="2">
+            <span class="step-number">2</span>
+            <span>Users</span>
+          </button>
+          <button type="button" class="step-item" data-step="3">
+            <span class="step-number">3</span>
+            <span>Core Modules</span>
+          </button>
+          <button type="button" class="step-item" data-step="4">
+            <span class="step-number">4</span>
+            <span>Extra Options</span>
+          </button>
+          <button type="button" class="step-item" data-step="5">
+            <span class="step-number">5</span>
+            <span>Theme</span>
+          </button>
+          <button type="button" class="step-item" data-step="6">
+            <span class="step-number">6</span>
+            <span>Mobile</span>
+          </button>
+        </aside>
+
+        <!-- Col 2: Step Panels -->
+        <div class="configurator-main">
+          <!-- Step 1: Package (Select Institution Type) -->
+          <div class="step-panel active" id="step-1">
+            <div class="step-header">
+              <h3>Select Your Institution Type</h3>
+              <p>Choose your campus type to see recommended pricing, pre-built features, and valid student limits.</p>
+            </div>
+
+            <div class="institution-grid">
+              <!-- 1. Post-element School -->
+              <div class="institution-card" data-id="post-element" data-price="6599" data-name="Post-element School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🏫</div>
+                </div>
+                <h4 class="institution-name">Post-element School</h4>
+                <p class="institution-meta">Primary &amp; Middle</p>
+                <div class="institution-price">$6,599/yr</div>
+              </div>
+
+              <!-- 2. High School -->
+              <div class="institution-card" data-id="high-school" data-price="6469" data-name="High School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🎓</div>
+                </div>
+                <h4 class="institution-name">High School</h4>
+                <p class="institution-meta">Grades 9-12</p>
+                <div class="institution-price">$6,469/yr</div>
+              </div>
+
+              <!-- 3. K-12 School (Selected by default) -->
+              <div class="institution-card selected" data-id="k12-school" data-price="6499" data-name="K-12 School">
+                <div class="institution-card-top">
+                  <div class="card-icon">📚</div>
+                  <span class="card-badge popular">Popular</span>
+                </div>
+                <h4 class="institution-name">K-12 School</h4>
+                <p class="institution-meta">Comprehensive Campus</p>
+                <div class="institution-price">$6,499/yr</div>
+              </div>
+
+              <!-- 4. Language School -->
+              <div class="institution-card" data-id="language-school" data-price="6149" data-name="Language School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🌐</div>
+                </div>
+                <h4 class="institution-name">Language School</h4>
+                <p class="institution-meta">Academy &amp; ESL</p>
+                <div class="institution-price">$6,149/yr</div>
+              </div>
+
+              <!-- 5. Music School -->
+              <div class="institution-card" data-id="music-school" data-price="6449" data-name="Music School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🎵</div>
+                </div>
+                <h4 class="institution-name">Music School</h4>
+                <p class="institution-meta">Conservatory</p>
+                <div class="institution-price">$6,449/yr</div>
+              </div>
+
+              <!-- 6. Pre-School -->
+              <div class="institution-card" data-id="pre-school" data-price="4499" data-name="Pre-School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🧸</div>
+                </div>
+                <h4 class="institution-name">Pre-School</h4>
+                <p class="institution-meta">Early Learning &amp; Daycare</p>
+                <div class="institution-price">$4,499/yr</div>
+              </div>
+
+              <!-- 7. Art School -->
+              <div class="institution-card" data-id="art-school" data-price="5129" data-name="Art School">
+                <div class="institution-card-top">
+                  <div class="card-icon">🎨</div>
+                </div>
+                <h4 class="institution-name">Art School</h4>
+                <p class="institution-meta">Design &amp; Fine Arts</p>
+                <div class="institution-price">$5,129/yr</div>
+              </div>
+
+              <!-- 8. Business School -->
+              <div class="institution-card" data-id="business-school" data-price="6699" data-name="Business School">
+                <div class="institution-card-top">
+                  <div class="card-icon">💼</div>
+                </div>
+                <h4 class="institution-name">Business School</h4>
+                <p class="institution-meta">MBA &amp; Commerce</p>
+                <div class="institution-price">$6,699/yr</div>
+              </div>
+
+              <!-- 9. Vocational School -->
+              <div class="institution-card" data-id="vocational-school" data-price="6499" data-name="Vocational School">
+                <div class="institution-card-top">
+                  <div class="card-icon">⚙️</div>
+                </div>
+                <h4 class="institution-name">Vocational School</h4>
+                <p class="institution-meta">Polytechnic &amp; Trades</p>
+                <div class="institution-price">$6,499/yr</div>
+              </div>
+
+              <!-- 10. College -->
+              <div class="institution-card" data-id="college" data-price="8599" data-name="College">
+                <div class="institution-card-top">
+                  <div class="card-icon">🏛️</div>
+                </div>
+                <h4 class="institution-name">College</h4>
+                <p class="institution-meta">Undergraduate Degree</p>
+                <div class="institution-price">$8,599/yr</div>
+              </div>
+
+              <!-- 11. University -->
+              <div class="institution-card" data-id="university" data-price="9879" data-name="University">
+                <div class="institution-card-top">
+                  <div class="card-icon">🏛️</div>
+                  <span class="card-badge enterprise">Enterprise</span>
+                </div>
+                <h4 class="institution-name">University</h4>
+                <p class="institution-meta">Multi-Faculty Research</p>
+                <div class="institution-price">$9,879/yr</div>
+              </div>
+
+              <!-- 12. Complete -->
+              <div class="institution-card" data-id="complete" data-price="12999" data-name="Complete Multi-Campus">
+                <div class="institution-card-top">
+                  <div class="card-icon">🏢</div>
+                </div>
+                <h4 class="institution-name">Complete</h4>
+                <p class="institution-meta">Group of Institutions</p>
+                <div class="institution-price">$12,999/yr</div>
+              </div>
+
+              <!-- 13. Custom -->
+              <div class="institution-card custom-card" data-id="custom" data-price="5500" data-name="Custom Plan">
+                <div class="institution-card-top">
+                  <div class="card-icon">🛠️</div>
+                </div>
+                <h4 class="institution-name">Custom</h4>
+                <p class="institution-meta">Tell us your custom needs</p>
+                <div class="institution-price">Get Bespoke Quote</div>
+              </div>
+            </div>
+
+            <!-- Question box matching image -->
+            <div class="unusual-question-box">
+              <div class="unusual-header">
+                <span style="font-size: 20px;">💬</span>
+                <h4>Have an unusual question?</h4>
+              </div>
+              <p>Contact our sales team for custom plans, high-volume group discounts, or specialized ERP migrations.</p>
+              <form class="unusual-form" onsubmit="event.preventDefault(); alert('Inquiry received! Our education specialist will reach out shortly.');">
+                <input type="email" class="unusual-input" placeholder="youremail@school.edu" required />
+                <button type="submit" class="unusual-btn">Send &amp; Continue</button>
+              </form>
+              <div class="trust-badges">
+                <div class="trust-item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                  <span>256-Bit SSL Encrypted</span>
+                </div>
+                <div class="trust-item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                  <span>Stripe &amp; Multi-Gateway Verified</span>
+                </div>
+                <div class="trust-item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>30-Day Money Back Guarantee</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stepper Actions -->
+            <div class="step-actions">
+              <button type="button" class="btn outline" disabled style="opacity: 0.5;">Back</button>
+              <button type="button" class="btn primary next-step-btn" data-next="2">Next: Users &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Users -->
+          <div class="step-panel" id="step-2">
+            <div class="step-header">
+              <h3>Configure Student &amp; Staff Capacity</h3>
+              <p>Select your active student enrollment bracket. Unlimited teacher and staff accounts are always included.</p>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span class="slider-label">Active Student Enrollment Bracket</span>
+                <span class="slider-value" id="studentDisplay">500 Students</span>
+              </div>
+              <input type="range" class="range-input" id="studentRange" min="100" max="5000" step="50" value="500" />
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 8px;">
+                <span>100 Students</span>
+                <span>1,500</span>
+                <span>3,000</span>
+                <span>5,000+ Students</span>
+              </div>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card selected">
+                <input type="checkbox" checked disabled />
+                <div class="option-content">
+                  <h4 class="option-title">Teacher &amp; Staff Portals</h4>
+                  <p class="option-desc">Unlimited teacher logins, timetable viewing, and grade entry.</p>
+                  <div class="option-price">FREE &bull; Included</div>
+                </div>
+              </label>
+
+              <label class="option-card selected">
+                <input type="checkbox" checked disabled />
+                <div class="option-content">
+                  <h4 class="option-title">Parent Mobile Access</h4>
+                  <p class="option-desc">Free web portal &amp; app logins for both parents of enrolled students.</p>
+                  <div class="option-price">FREE &bull; Included</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn outline prev-step-btn" data-prev="1">&larr; Back</button>
+              <button type="button" class="btn primary next-step-btn" data-next="3">Next: Core Modules &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Core Modules -->
+          <div class="step-panel" id="step-3">
+            <div class="step-header">
+              <h3>Select Core Academic &amp; Admin Modules</h3>
+              <p>Tailor your suite by choosing the functional modules your administration requires.</p>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="0" checked disabled />
+                <div class="option-content">
+                  <h4 class="option-title">Student Information System (SIS)</h4>
+                  <p class="option-desc">Admissions, roll numbers, family records, demographic data.</p>
+                  <div class="option-price">Core Essential &bull; $0</div>
+                </div>
+              </label>
+
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="0" checked disabled />
+                <div class="option-content">
+                  <h4 class="option-title">Smart Attendance System</h4>
+                  <p class="option-desc">Daily roll call, subject-wise tracking, biometric sync &amp; alerts.</p>
+                  <div class="option-price">Core Essential &bull; $0</div>
+                </div>
+              </label>
+
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="350" checked />
+                <div class="option-content">
+                  <h4 class="option-title">Fee Collection &amp; Invoicing</h4>
+                  <p class="option-desc">Custom fee structures, partial payments, receipts, penalty auto-calc.</p>
+                  <div class="option-price">+$350/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="300" checked />
+                <div class="option-content">
+                  <h4 class="option-title">Examinations &amp; Report Cards</h4>
+                  <p class="option-desc">CBSE/ICSE/IB grading templates, report card generation with 1-click PDF.</p>
+                  <div class="option-price">+$300/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="module-addon" data-price="250" />
+                <div class="option-content">
+                  <h4 class="option-title">Timetable &amp; Teacher Substitution</h4>
+                  <p class="option-desc">Conflict-free algorithm, automated teacher leave replacement.</p>
+                  <div class="option-price">+$250/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="module-addon" data-price="280" />
+                <div class="option-content">
+                  <h4 class="option-title">HR &amp; Payroll Management</h4>
+                  <p class="option-desc">Staff leaves, biometric pay slip generation, deductions and allowances.</p>
+                  <div class="option-price">+$280/yr</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn outline prev-step-btn" data-prev="2">&larr; Back</button>
+              <button type="button" class="btn primary next-step-btn" data-next="4">Next: Extra Options &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Extra Options -->
+          <div class="step-panel" id="step-4">
+            <div class="step-header">
+              <h3>Extra Options &amp; Specialized Integrations</h3>
+              <p>Add specialized campus operations and automated communication bridges.</p>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="220" checked />
+                <div class="option-content">
+                  <h4 class="option-title">WhatsApp &amp; SMS Gateway</h4>
+                  <p class="option-desc">Instant absence notices, fee due reminders, emergency broadcasts.</p>
+                  <div class="option-price">+$220/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="module-addon" data-price="320" />
+                <div class="option-content">
+                  <h4 class="option-title">Transport &amp; GPS Vehicle Tracking</h4>
+                  <p class="option-desc">Route mapping, live school bus tracker for parent apps, driver logs.</p>
+                  <div class="option-price">+$320/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="module-addon" data-price="190" />
+                <div class="option-content">
+                  <h4 class="option-title">Library Barcode Cataloging</h4>
+                  <p class="option-desc">ISBN lookup, book checkout timers, fine tracking, digital archives.</p>
+                  <div class="option-price">+$190/yr</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" class="module-addon" data-price="260" />
+                <div class="option-content">
+                  <h4 class="option-title">Hostel &amp; Mess Management</h4>
+                  <p class="option-desc">Room allocation, warden reporting, meal attendance, visitor gatepass.</p>
+                  <div class="option-price">+$260/yr</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn outline prev-step-btn" data-prev="3">&larr; Back</button>
+              <button type="button" class="btn primary next-step-btn" data-next="5">Next: Theme &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 5: Theme & Custom Branding -->
+          <div class="step-panel" id="step-5">
+            <div class="step-header">
+              <h3>Theme &amp; White-Label Portal Customization</h3>
+              <p>Customize the portal appearance with your institution's colors, crest, and sub-domain.</p>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card selected">
+                <input type="radio" name="theme-choice" value="standard" checked />
+                <div class="option-content">
+                  <h4 class="option-title">Standard Modern Blue Theme</h4>
+                  <p class="option-desc">High-contrast accessibility, intuitive dashboard, campus crest logo.</p>
+                  <div class="option-price">FREE &bull; Included</div>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="theme-choice" value="whitelabel" />
+                <div class="option-content">
+                  <h4 class="option-title">Full White-Label Custom Theme</h4>
+                  <p class="option-desc">Custom domain (erp.yourschool.edu), institution color schemes, custom CSS.</p>
+                  <div class="option-price">+$250/yr</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn outline prev-step-btn" data-prev="4">&larr; Back</button>
+              <button type="button" class="btn primary next-step-btn" data-next="6">Next: Mobile Apps &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 6: Mobile Apps (No Hosting Plan step, completing configurator) -->
+          <div class="step-panel" id="step-6">
+            <div class="step-header">
+              <h3>Branded Mobile Applications</h3>
+              <p>Deploy native mobile apps for parents, teachers, and students on iOS and Google Play.</p>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="0" checked disabled />
+                <div class="option-content">
+                  <h4 class="option-title">Responsive PWA Mobile Portal</h4>
+                  <p class="option-desc">Fast, mobile-optimized experience across all mobile browsers.</p>
+                  <div class="option-price">FREE &bull; Included</div>
+                </div>
+              </label>
+
+              <label class="option-card selected">
+                <input type="checkbox" class="module-addon" data-price="450" checked />
+                <div class="option-content">
+                  <h4 class="option-title">White-Label Parent &amp; Teacher Apps</h4>
+                  <p class="option-desc">Your school name &amp; icon on Google Play &amp; Apple App Store with push alerts.</p>
+                  <div class="option-price">+$450/yr</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn outline prev-step-btn" data-prev="5">&larr; Back</button>
+              <button type="button" class="btn primary" onclick="document.querySelector('.summary-cta-btn').scrollIntoView({behavior:'smooth'}); document.querySelector('.summary-cta-btn').focus();">Review &amp; Get Quote &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Sticky Current Plan Summary Card -->
+        <aside class="summary-card" aria-label="Current plan cost calculator">
+          <div class="summary-header">
+            <h3 class="summary-title">
+              <span>Current Plan</span>
+            </h3>
+            <select class="currency-select" id="currencySelect" aria-label="Select pricing currency">
+              <option value="USD">🇺🇸 USD ($)</option>
+              <option value="INR">🇮🇳 INR (₹)</option>
+              <option value="EUR">🇪🇺 EUR (€)</option>
+              <option value="GBP">🇬🇧 GBP (£)</option>
+            </select>
+          </div>
+
+          <div class="summary-body">
+            <!-- Billing Frequency Toggle -->
+            <div class="billing-toggle" role="group" aria-label="Billing frequency toggle">
+              <button type="button" class="billing-btn active" data-cycle="annual">
+                Annual (1 Y)
+                <span class="billing-save-tag">Save 20%</span>
+              </button>
+              <button type="button" class="billing-btn" data-cycle="biannual">
+                Bi-Annual
+                <span class="billing-save-tag">Save 10%</span>
+              </button>
+              <button type="button" class="billing-btn" data-cycle="monthly">
+                Monthly
+              </button>
+            </div>
+
+            <!-- Plan breakdown lines -->
+            <div class="plan-breakdown">
+              <div class="breakdown-row">
+                <span>Selected Type:</span>
+                <strong id="summaryTypeName">K-12 School</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Capacity:</span>
+                <strong id="summaryStudents">500 Students</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Base Platform:</span>
+                <strong id="summaryBasePrice">$6,499</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Addon Modules:</span>
+                <strong id="summaryAddonPrice">+$1,320</strong>
+              </div>
+            </div>
+
+            <!-- Discount pill box -->
+            <div class="discount-pill-box" id="discountBox">
+              <span>✨</span>
+              <span id="discountText">Best Discount Applied: You Save $1,563/yr (20% off annual)</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Total Row -->
+            <div class="total-row">
+              <span class="total-label" id="totalLabel">Total / year</span>
+              <span class="total-amount" id="summaryTotal">$6,256</span>
+            </div>
+
+            <!-- CTA Button -->
+            <button type="button" class="summary-cta-btn" onclick="openQuoteModal()">
+              <span>Get Quote</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+
+            <p class="summary-notice">
+              * All plans include 24/7 dedicated support, automatic quarterly security updates, and SLA uptime guarantee.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: PRICING THAT SCALES WITH YOUR INSTITUTION
+         ========================================================= -->
+    <section class="scales-section" id="pricing-scales">
+      <div class="wrap">
+        <h2>Pricing That Scales With Your Institution</h2>
+        <p class="scales-subtitle">
+          Pay only for the exact modules your school actually needs, and add as you grow — no user surcharges or hidden
+          per-seat licensing.
+        </p>
+
+        <div class="scales-grid">
+          <!-- Card 1 -->
+          <div class="scale-card">
+            <div class="scale-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Predictable Budget</h3>
+            <p>
+              Zero surprises: pay an affordable annual or monthly fee based on your campus size, not on user headcount or daily activity spikes.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="scale-card">
+            <div class="scale-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <h3>Custom ERP Tailoring</h3>
+            <p>
+              Select only what you need — ignore the rest. Add modules anytime: fee collection, bus tracking, examination, hosteling, and gradebooks.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="scale-card">
+            <div class="scale-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+            </div>
+            <h3>No Hidden Fees</h3>
+            <p>
+              Every plan includes all core updates, backups, disaster recovery, and standard cloud hosting. Cloud or on-premise installation included.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="scale-card">
+            <div class="scale-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            </div>
+            <h3>Scale With Years</h3>
+            <p>
+              Upgrade gracefully as student enrollment multiplies. Retain historical data, records, grades, and parent accounts without re-implementation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: TRUSTED BY INSTITUTIONS WORLDWIDE (Honeycomb Carousel matching index.html)
+         ========================================================= -->
+    <section class="trusted-partners-section" id="partners">
+      <div style="text-align: center; margin-bottom: 24px; position: relative; z-index: 4;">
+        <h2 id="trusted-institutions" style="font-size: clamp(23px, 3vw, 30px); font-weight: 850; color: var(--navy); margin: 0 0 6px;">Trusted by Institutions Worldwide</h2>
+        <p style="font-size: 14.5px; color: #64748b; margin: 0 auto; max-width: 640px;">Over 10,000+ educators, administrators, and 2M+ learners rely on our open education architecture every single day.</p>
+      </div>
+
+      <div class="partners-container">
+        <!-- Prev & Next Arrow Buttons -->
+        <button class="partners-nav-btn prev" id="partnersPrev" aria-label="Previous partners slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="partners-viewport" id="partnersViewport">
+          <div class="partners-track" id="partnersTrack">
+            <!-- Slide 1 -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/school_of_india.png" alt="School of India Bangalore" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_progressive_school.png" alt="Delhi Progressive School Bhubaneswar" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ssvm_kids_casa.png" alt="SSVM Kids Casa" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School Bengaluru South" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy for Excellence" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ruh_continuum_school.png" alt="RUH Continuum School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_west.png" alt="Delhi Public School Bengaluru West" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/school_of_india.png" alt="School of India" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Arrow Button -->
+        <button class="partners-nav-btn next" id="partnersNext" aria-label="Next partners slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="partners-dots" id="partnersDots"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: PRICING FAQ ACCORDION
+         ========================================================= -->
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <h2>Pricing FAQ</h2>
+        <p class="faq-subtitle">Everything you need to know about School Management System pricing, upgrades, and support.</p>
+
+        <div class="faq-container">
+          <!-- FAQ 1 (Active by default matching image) -->
+          <div class="faq-item active">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">Is the Free edition really free?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes, the community edition is completely free and open-source under the LGPL license. You can download and install it on your own server. You only pay if you decide to upgrade to our enterprise modules, cloud-managed hosting, or priority implementation services.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">What is the difference between Free and Enterprise?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Free includes standard admissions, basic attendance, and student record keeping. Enterprise adds online multi-gateway fee collection, dynamic CBSE/ICSE report cards, live GPS vehicle tracking, automated teacher leave substitution, WhatsApp communication, and custom branded mobile apps.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">How is Enterprise pricing calculated?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Enterprise pricing is calculated purely based on your institution type and student enrollment tier. We do not charge per teacher, administrator, parent, or staff user.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">Can I upgrade from Free to Enterprise?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes, smoothly with zero data loss! All of your existing student master records, parent accounts, and course registrations seamlessly migrate to the Enterprise cloud in under 2 hours.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">Do you offer educational discounts?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes! We offer up to 25% institutional grants for government-recognized non-profit schools, rural academies, and charitable educational trusts. Contact our admissions team for immediate verification.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">What payment methods do you accept?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                We accept all major credit/debit cards (Visa, MasterCard, Amex via Stripe), UPI, NEFT/RTGS bank transfers, net banking, and official institutional purchase orders.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">Is there a free trial for Enterprise?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                Yes, we offer an interactive 14-day fully-featured sandbox trial populated with demo students, grades, and fee transactions so your committee can evaluate every feature risk-free.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 8 -->
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this.parentElement)">
+              <h3 class="faq-title">What kind of support is included?</h3>
+              <span class="faq-toggle-icon">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="faq-answer">
+                All plans include 24/7 technical ticketing, telephone assistance during school operating hours, live remote screen sharing, and a dedicated onboarding account manager.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION: COMPREHENSIVE FOOTER (Matching module.html identically)
+       ========================================================= -->
+  <footer class="site-footer footer">
+    <div class="wrap">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand Info & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+        
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html"><span class="chevron">›</span> Feature Tour</a></li>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Actions -->
+  <div class="floating-actions" aria-label="Floating quick actions">
+    <a href="tel:+918927656368" class="float-btn phone" title="Call +91-8927-6563-68" aria-label="Call +91-8927-6563-68">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z" /></svg>
+    </a>
+    <a href="mailto:sales@fedena.com" class="float-btn mail" title="Email sales@fedena.com" aria-label="Email sales@fedena.com">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" /></svg>
+    </a>
+    <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top" title="Back to top">
+      <svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+    </button>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile navigation drawer toggle
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        menuButton.textContent = open ? "×" : "☰";
+      });
+      menu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        })
+      );
+      document.addEventListener("click", (e) => {
+        if (
+          menu &&
+          menu.classList.contains("open") &&
+          !menu.contains(e.target) &&
+          !menuButton.contains(e.target)
+        ) {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }
+      });
+    }
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    // FAQ Accordion Toggle
+    function toggleFaq(item) {
+      const wasActive = item.classList.contains("active");
+      document.querySelectorAll(".faq-item").forEach((el) => {
+        el.classList.remove("active");
+      });
+      if (!wasActive) {
+        item.classList.add("active");
+      }
+    }
+
+    // =========================================================
+    // CONFIGURATOR ENGINE & LIVE CALCULATION
+    // =========================================================
+    (function initConfigurator() {
+      // Currency conversion rates
+      const currencyRates = {
+        USD: { symbol: "$", rate: 1, prefix: true },
+        INR: { symbol: "₹", rate: 84, prefix: true },
+        EUR: { symbol: "€", rate: 0.92, prefix: false },
+        GBP: { symbol: "£", rate: 0.79, prefix: true }
+      };
+
+      let currentCurrency = "USD";
+      let billingCycle = "annual"; // "annual", "biannual", "monthly"
+      let baseAnnualPrice = 6499;
+      let selectedTypeName = "K-12 School";
+      let studentCount = 500;
+      let addonTotal = 1320; // Default selected addons: 350 + 300 + 220 + 450 = 1320
+
+      // Stepper Tab Switching
+      const stepButtons = document.querySelectorAll(".step-item");
+      const stepPanels = document.querySelectorAll(".step-panel");
+
+      function goToStep(stepNum) {
+        stepButtons.forEach((btn) => {
+          const s = parseInt(btn.dataset.step, 10);
+          btn.classList.toggle("active", s === stepNum);
+          btn.classList.toggle("completed", s < stepNum);
+        });
+
+        stepPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `step-${stepNum}`);
+        });
+
+        const mainSection = document.getElementById("configurator");
+        if (mainSection && window.innerWidth <= 900) {
+          mainSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      stepButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stepNum = parseInt(btn.dataset.step, 10);
+          goToStep(stepNum);
+        });
+      });
+
+      document.querySelectorAll(".next-step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = parseInt(btn.dataset.next, 10);
+          goToStep(next);
+        });
+      });
+
+      document.querySelectorAll(".prev-step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prev = parseInt(btn.dataset.prev, 10);
+          goToStep(prev);
+        });
+      });
+
+      // Institution Cards Selection
+      const instCards = document.querySelectorAll(".institution-card");
+      instCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          instCards.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+
+          baseAnnualPrice = parseInt(card.dataset.price, 10) || 5500;
+          selectedTypeName = card.dataset.name || "Custom Plan";
+          calculateTotal();
+        });
+      });
+
+      // Student Slider
+      const range = document.getElementById("studentRange");
+      const display = document.getElementById("studentDisplay");
+      if (range && display) {
+        range.addEventListener("input", (e) => {
+          studentCount = parseInt(e.target.value, 10);
+          display.textContent = `${studentCount.toLocaleString()} Students`;
+          calculateTotal();
+        });
+      }
+
+      // Addon Checkbox Options
+      const addonCheckboxes = document.querySelectorAll(".module-addon");
+      addonCheckboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const parentCard = cb.closest(".option-card");
+          if (parentCard) {
+            parentCard.classList.toggle("selected", cb.checked);
+          }
+          recalcAddons();
+        });
+      });
+
+      function recalcAddons() {
+        let sum = 0;
+        addonCheckboxes.forEach((cb) => {
+          if (cb.checked) {
+            sum += parseInt(cb.dataset.price, 10) || 0;
+          }
+        });
+        addonTotal = sum;
+        calculateTotal();
+      }
+
+      // Theme radio buttons
+      const themeRadios = document.querySelectorAll('input[name="theme-choice"]');
+      themeRadios.forEach((r) => {
+        r.addEventListener("change", () => {
+          themeRadios.forEach((rb) => {
+            const card = rb.closest(".option-card");
+            if (card) card.classList.toggle("selected", rb.checked);
+          });
+          calculateTotal();
+        });
+      });
+
+      // Billing Cycle Buttons
+      const billingButtons = document.querySelectorAll(".billing-btn");
+      billingButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          billingButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          billingCycle = btn.dataset.cycle;
+          calculateTotal();
+        });
+      });
+
+      // Currency Select
+      const currencySelect = document.getElementById("currencySelect");
+      if (currencySelect) {
+        currencySelect.addEventListener("change", (e) => {
+          currentCurrency = e.target.value;
+          calculateTotal();
+        });
+      }
+
+      // Format Money
+      function formatMoney(amountUSD) {
+        const c = currencyRates[currentCurrency] || currencyRates.USD;
+        const converted = Math.round(amountUSD * c.rate);
+        const formattedNum = converted.toLocaleString();
+        return c.prefix ? `${c.symbol}${formattedNum}` : `${formattedNum} ${c.symbol}`;
+      }
+
+      // Main Calculation Function
+      function calculateTotal() {
+        // Capacity factor: scale slightly if > 500 students
+        let capacityMultiplier = 1;
+        if (studentCount > 500) {
+          capacityMultiplier = 1 + ((studentCount - 500) / 1000) * 0.15;
+        }
+
+        let effectiveBase = Math.round(baseAnnualPrice * capacityMultiplier);
+        let effectiveAddons = addonTotal;
+
+        // Theme addon
+        const selectedTheme = document.querySelector('input[name="theme-choice"]:checked');
+        if (selectedTheme && selectedTheme.value === "whitelabel") {
+          effectiveAddons += 250;
+        }
+
+        let rawAnnualSubtotal = effectiveBase + effectiveAddons;
+        let finalAmount = rawAnnualSubtotal;
+        let discountSaved = 0;
+
+        const discountBox = document.getElementById("discountBox");
+        const discountText = document.getElementById("discountText");
+        const totalLabel = document.getElementById("totalLabel");
+
+        if (billingCycle === "annual") {
+          // 20% discount on annual
+          discountSaved = Math.round(rawAnnualSubtotal * 0.20);
+          finalAmount = rawAnnualSubtotal - discountSaved;
+          totalLabel.textContent = "Total / year";
+          if (discountBox && discountText) {
+            discountBox.style.display = "flex";
+            discountText.textContent = `Best Discount Applied: You Save ${formatMoney(discountSaved)}/yr (20% off annual)`;
+          }
+        } else if (billingCycle === "biannual") {
+          // 10% discount
+          discountSaved = Math.round(rawAnnualSubtotal * 0.10);
+          finalAmount = Math.round((rawAnnualSubtotal - discountSaved) / 2);
+          totalLabel.textContent = "Total / 6 months";
+          if (discountBox && discountText) {
+            discountBox.style.display = "flex";
+            discountText.textContent = `Bi-Annual Discount: You Save ${formatMoney(discountSaved)}/yr (10% off)`;
+          }
+        } else {
+          // Monthly
+          finalAmount = Math.round((rawAnnualSubtotal * 1.1) / 12);
+          totalLabel.textContent = "Total / month";
+          if (discountBox) {
+            discountBox.style.display = "none";
+          }
+        }
+
+        // Update DOM elements
+        document.getElementById("summaryTypeName").textContent = selectedTypeName;
+        document.getElementById("summaryStudents").textContent = `${studentCount.toLocaleString()} Students`;
+        document.getElementById("summaryBasePrice").textContent = formatMoney(effectiveBase);
+        document.getElementById("summaryAddonPrice").textContent = `+${formatMoney(effectiveAddons)}`;
+        document.getElementById("summaryTotal").textContent = formatMoney(finalAmount);
+      }
+
+      // Initial calculation
+      calculateTotal();
+    })();
+
+    // Our Trusted Partners Carousel Controller (Seamless Infinite Loop & 5s Auto-Scroll)
+    (function initPartnersCarousel() {
+      const track = document.getElementById("partnersTrack");
+      const prevBtn = document.getElementById("partnersPrev");
+      const nextBtn = document.getElementById("partnersNext");
+      const dotsContainer = document.getElementById("partnersDots");
+      if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+      const originalSlides = Array.from(track.querySelectorAll(".partners-slide"));
+      const totalSlides = originalSlides.length;
+      if (!totalSlides) return;
+
+      // Clone first slide to the end for seamless infinite forward looping
+      const firstSlideClone = originalSlides[0].cloneNode(true);
+      firstSlideClone.setAttribute("aria-hidden", "true");
+      track.appendChild(firstSlideClone);
+
+      let currentSlide = 0;
+      let autoplayTimer = null;
+      const AUTOPLAY_DELAY = 5000; // 5 second loop
+      let isDragging = false;
+      let startX = 0;
+      let currentX = 0;
+
+      function createDots() {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "partners-dot" + (i === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "Go to partners slide " + (i + 1));
+          dot.addEventListener("click", () => {
+            onDotClick(i);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        const activeIdx = ((currentSlide % totalSlides) + totalSlides) % totalSlides;
+        const dots = dotsContainer.querySelectorAll(".partners-dot");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === activeIdx);
+        });
+      }
+
+      function goToSlide(index, animate = true) {
+        currentSlide = index;
+
+        if (!animate) {
+          track.style.transition = "none";
+        } else {
+          track.style.transition = "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)";
+        }
+
+        track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+        updateDots();
+      }
+
+      function nextSlide() {
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentSlide + 1, true);
+        resetAutoplay();
+      }
+
+      function prevSlide() {
+        if (currentSlide <= 0) {
+          track.style.transition = "none";
+          currentSlide = totalSlides;
+          track.style.transform = "translateX(-" + (totalSlides * 100) + "%)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentSlide - 1, true);
+        resetAutoplay();
+      }
+
+      function onDotClick(targetIndex) {
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+        goToSlide(targetIndex, true);
+        resetAutoplay();
+      }
+
+      // Snap seamless loop on transition completion
+      track.addEventListener("transitionend", (e) => {
+        if (e.target !== track) return;
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+      });
+
+      prevBtn.addEventListener("click", prevSlide);
+      nextBtn.addEventListener("click", nextSlide);
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(nextSlide, AUTOPLAY_DELAY);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+      }
+
+      // Pause loop on mouse hover
+      const section = track.closest(".trusted-partners-section");
+      if (section) {
+        section.addEventListener("mouseenter", stopAutoplay);
+        section.addEventListener("mouseleave", startAutoplay);
+      }
+
+      // Touch / swipe support on mobile
+      track.addEventListener("touchstart", (e) => {
+        stopAutoplay();
+        startX = e.touches[0].clientX;
+        currentX = startX;
+        isDragging = true;
+      }, { passive: true });
+
+      track.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        currentX = e.touches[0].clientX;
+      }, { passive: true });
+
+      track.addEventListener("touchend", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = currentX - startX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+        startAutoplay();
+      });
+
+      // Pause loop when browser tab is inactive
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      // Initialize
+      createDots();
+      goToSlide(0, false);
+      startAutoplay();
+    })();
+
+    // Sticky Navbar Visibility Controller
+    // Sticks at top while scrolling, vanishes before "Trusted by Institutions Worldwide" text starts
+    (function initHeaderVisibility() {
+      const header = document.querySelector(".header");
+      const targetEl = document.getElementById("trusted-institutions") || document.getElementById("partners");
+      if (!header || !targetEl) return;
+
+      let ticking = false;
+
+      function updateHeader() {
+        const rect = targetEl.getBoundingClientRect();
+        // Vanish before "Trusted by Institutions Worldwide" text reaches top (rect.top <= 110)
+        if (rect.top <= 110) {
+          if (!header.classList.contains("nav-hidden")) {
+            header.classList.add("nav-hidden");
+            // Auto close mobile navigation menu if open
+            const menu = document.querySelector("#site-menu");
+            const menuBtn = document.querySelector(".menu-toggle");
+            if (menu && menu.classList.contains("open")) {
+              menu.classList.remove("open");
+              if (menuBtn) {
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Open navigation");
+                menuBtn.textContent = "☰";
+              }
+            }
+          }
+        } else {
+          if (header.classList.contains("nav-hidden")) {
+            header.classList.remove("nav-hidden");
+          }
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateHeader();
+    })();
+
+    // Quote Modal / Action
+    function openQuoteModal() {
+      const type = document.getElementById("summaryTypeName").textContent;
+      const total = document.getElementById("summaryTotal").textContent;
+      const students = document.getElementById("summaryStudents").textContent;
+      alert(`Quote Generated!\n\nPlan: ${type}\nCapacity: ${students}\nEstimated Cost: ${total}\n\nOur institutional advisor will email your official itemized proposal.`);
+    }
+  </script>
+</body>
+
+</html>

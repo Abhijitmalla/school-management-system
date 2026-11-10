@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description"
+    content="Privacy Policy for School Management System. We value your privacy and are committed to protecting your personal information." />
+  <title>Privacy Policy | School Management System</title>
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-dark: #09101f;
+      --blue: #0862ce;
+      --blue-accent: #0284c7;
+      --blue-primary: #0d6efd;
+      --blue-hover: #0b5ed7;
+      --pale-blue: #f0f7ff;
+      --ice-blue: #eef6ff;
+      --green: #10b981;
+      --ink: #1e293b;
+      --muted: #475569;
+      --light-muted: #64748b;
+      --border: #e2e8f0;
+      --border-light: #eef2f6;
+      --card-bg: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background-color: #fcfdfe;
+      padding-top: 72px;
+      line-height: 1.5;
+      overflow-x: clip;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       HEADER / NAVBAR (Matching Site Standard)
+       ========================================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .header.scrolled {
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* Brand Logo */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-primary);
+    }
+
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-text {
+      font-size: 15px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-weight: 850;
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--blue-primary);
+      background: #f1f5f9;
+    }
+
+    /* Nav CTA Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn-login:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .nav-btn-login svg {
+      color: #3b82f6;
+    }
+
+    .nav-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--blue-primary);
+      box-shadow: 0 2px 6px rgba(13, 110, 253, 0.25);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.32);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       BREADCRUMB & HERO HEADER
+       ========================================================= */
+    .privacy-hero-wrapper {
+      position: relative;
+      background: radial-gradient(circle at 50% -20%, #dbeafe 0%, #edf6fe 45%, #fcfdfe 75%);
+      padding-bottom: 30px;
+    }
+
+    .breadcrumb-nav {
+      padding: 22px 0 10px;
+    }
+
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      font-size: 13.5px;
+    }
+
+    .breadcrumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb-link:hover {
+      color: var(--blue-primary);
+    }
+
+    .breadcrumb-link svg {
+      width: 14px;
+      height: 14px;
+      color: var(--blue-primary);
+    }
+
+    .breadcrumb-separator {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .breadcrumb-current {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* Hero Header */
+    .privacy-hero-content {
+      text-align: center;
+      padding: 16px 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-shield-icon {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 18px rgba(13, 110, 253, 0.22));
+    }
+
+    .hero-shield-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 4vw, 44px);
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--blue-primary);
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      font-size: 15.5px;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       MAIN TWO-COLUMN LAYOUT
+       ========================================================= */
+    .privacy-main-section {
+      padding: 10px 0 50px;
+    }
+
+    .privacy-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    /* Left Sidebar: "On This Page" */
+    .on-this-page-card {
+      position: sticky;
+      top: 92px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 16px 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    }
+
+    .sidebar-title {
+      font-size: 18px;
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      padding: 0 8px;
+    }
+
+    .toc-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-item a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .toc-item a:hover {
+      background: #f1f5f9;
+      color: var(--blue-primary);
+    }
+
+    .toc-item a.active {
+      background: #e0f2fe;
+      color: var(--blue-primary);
+      font-weight: 700;
+    }
+
+    .toc-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .toc-item a:hover .toc-icon,
+    .toc-item a.active .toc-icon {
+      opacity: 1;
+      color: var(--blue-primary);
+    }
+
+    .toc-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Right Main Content Card */
+    .policy-content-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 34px 38px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .last-updated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 30px;
+    }
+
+    .last-updated-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--blue-primary);
+    }
+
+    /* Policy Items List */
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .policy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      scroll-margin-top: 100px;
+      transition: background-color 0.2s ease;
+      border-radius: 10px;
+    }
+
+    /* Left Colored Icon Square */
+    .policy-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .policy-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Category Icon Box Colors (Matching Image) */
+    .icon-overview {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .icon-collect {
+      background: #ede9fe;
+      color: #7c3aed;
+    }
+
+    .icon-use {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .icon-sharing {
+      background: #ffedd5;
+      color: #ea580c;
+    }
+
+    .icon-security {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .icon-retention {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .icon-cookies {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .icon-rights {
+      background: #dcfce7;
+      color: #10b981;
+    }
+
+    .icon-updates {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .icon-contact {
+      background: #ede9fe;
+      color: #8b5cf6;
+    }
+
+    /* Policy Text */
+    .policy-text {
+      flex: 1;
+    }
+
+    .policy-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .policy-desc {
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.58;
+    }
+
+    .policy-desc a {
+      color: var(--blue-primary);
+      font-weight: 700;
+      transition: color 0.2s ease, text-decoration 0.2s ease;
+    }
+
+    .policy-desc a:hover {
+      color: var(--blue-hover);
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       CTA BANNER (Have Questions About Your Privacy?)
+       ========================================================= */
+    .privacy-cta-banner {
+      background: linear-gradient(100deg, #0959ca 0%, #0d6efd 60%, #1e70e9 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: #ffffff;
+      margin-bottom: 56px;
+      box-shadow: 0 12px 28px rgba(13, 110, 253, 0.24);
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cta-icon-shield {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .cta-icon-shield svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .cta-text h3 {
+      font-size: clamp(19px, 2.2vw, 22px);
+      font-weight: 850;
+      letter-spacing: -0.3px;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .cta-text p {
+      font-size: 13.5px;
+      opacity: 0.9;
+      color: #ffffff;
+    }
+
+    .cta-right {
+      flex-shrink: 0;
+    }
+
+    .cta-btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--blue-primary);
+      padding: 11px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta-btn-white:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    /* =========================================================
+       FOOTER (Matching module.html identically)
+       ========================================================= */
+    .site-footer,
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 56px 0 28px;
+      color: #475569;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    /* Col 1: Brand */
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--blue-primary);
+    }
+
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .social-btn.yt {
+      background: #ff0000;
+    }
+
+    .social-btn.li {
+      background: #0a66c2;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Footer Columns */
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy);
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--blue-primary);
+      transform: translateX(2px);
+    }
+
+    .footer-col a .chevron {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Col 5: Newsletter */
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--blue-primary);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Bottom Copyright Bar */
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--blue-primary);
+    }
+
+    .footer-bottom-links span {
+      color: #cbd5e1;
+    }
+
+    /* Floating Quick Actions */
+    .floating-actions {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      outline: none;
+      color: #ffffff;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .float-btn.phone {
+      background: var(--blue-primary);
+    }
+
+    .float-btn.mail {
+      background: var(--blue-accent);
+    }
+
+    .float-btn.scroll-top {
+      background: #64748b;
+      opacity: 0.92;
+    }
+
+    .float-btn.scroll-top:hover {
+      background: var(--navy);
+      opacity: 1;
+    }
+
+    .float-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 1100px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .footer-newsletter {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .privacy-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .on-this-page-card {
+        position: static;
+        top: 0;
+      }
+
+      .toc-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px 24px;
+        gap: 8px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .privacy-cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+      }
+
+      .cta-right {
+        width: 100%;
+      }
+
+      .cta-btn-white {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .toc-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-content-card {
+        padding: 24px 20px 20px;
+      }
+
+      .policy-item {
+        gap: 14px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-newsletter {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SITE HEADER
+       ========================================================= -->
+  <header class="header" id="siteHeader">
+    <div class="wrap header-nav">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand" aria-label="School Management System Home">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+            <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+            <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+            <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>School Management</span>
+          System
+        </div>
+      </a>
+
+      <!-- Primary Navigation -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about-us.html" class="nav-link">About</a></li>
+        <li><a href="module.html" class="nav-link">Modules</a></li>
+        <li><a href="benifit.html" class="nav-link">Benefits</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+        <li><a href="contact-us.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- CTA Actions -->
+      <div class="nav-actions">
+        <a href="contact-us.html" class="nav-btn-login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+          </svg>
+          Login
+        </a>
+        <a href="contact-us.html" class="nav-btn-primary">Get Started</a>
+      </div>
+
+      <!-- Hamburger for mobile -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO & BREADCRUMB
+       ========================================================= -->
+  <div class="privacy-hero-wrapper">
+    <div class="breadcrumb-nav">
+      <div class="wrap">
+        <ul class="breadcrumb-list">
+          <li>
+            <a href="index.html" class="breadcrumb-link">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+              </svg>
+              Home
+            </a>
+          </li>
+          <li class="breadcrumb-separator">›</li>
+          <li class="breadcrumb-current">Privacy Policy</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Centered Hero Title with Shield Icon -->
+    <div class="wrap privacy-hero-content">
+      <div class="hero-shield-icon">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <!-- Outer Vibrant Blue Shield -->
+          <path d="M24 3.5L6.5 11.2v12.5c0 13 7.8 25.2 17.5 27.8 9.7-2.6 17.5-14.8 17.5-27.8V11.2L24 3.5z" fill="#0d6efd" />
+          <path d="M24 3.5L6.5 11.2v12.5c0 13 7.8 25.2 17.5 27.8V3.5z" fill="#0b5ed7" opacity="0.35" />
+          <!-- White Padlock -->
+          <rect x="17" y="24" width="14" height="11" rx="2" fill="#ffffff" />
+          <path d="M20 24v-4.5a4 4 0 0 1 8 0V24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <!-- Keyhole -->
+          <circle cx="24" cy="28.5" r="1.5" fill="#0d6efd" />
+          <path d="M24 29.5v2" stroke="#0d6efd" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h1 class="hero-title">Privacy <span>Policy</span></h1>
+      <p class="hero-subtitle">
+        We value your privacy and are committed to protecting your personal information.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN POLICY CONTENT SECTION
+       ========================================================= -->
+  <main class="privacy-main-section">
+    <div class="wrap">
+      <div class="privacy-layout">
+
+        <!-- Left Sidebar: On This Page (Sticky TOC) -->
+        <aside class="on-this-page-card" aria-label="Table of Contents">
+          <h2 class="sidebar-title">On This Page</h2>
+          <ul class="toc-menu" id="tocMenu">
+            <li class="toc-item">
+              <a href="#overview" class="active">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                </span>
+                Overview
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#collect">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                </span>
+                Information We Collect
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#use">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </span>
+                How We Use Information
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#sharing">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                </span>
+                Information Sharing
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#security">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+                Data Security
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#retention">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+                Data Retention
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#cookies">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5zm-3.5 6.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-1.5 5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm4.5 2a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm4-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-3.5-1a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+                  </svg>
+                </span>
+                Cookies
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#rights">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                Your Rights
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#updates">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                </span>
+                Policy Updates
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="#contact">
+                <span class="toc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Right Main Content: 10 Privacy Sections -->
+        <article class="policy-content-card">
+
+          <!-- Last Updated Badge -->
+          <div class="last-updated-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Last Updated: November 10, 2026
+          </div>
+
+          <!-- Section Items -->
+          <div class="policy-list">
+
+            <!-- 1. Overview -->
+            <section class="policy-item" id="overview">
+              <div class="policy-icon-box icon-overview" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">1. Overview</h2>
+                <p class="policy-desc">
+                  This Privacy Policy explains how we collect, use, store, and protect your information when you use our School Management System website and services.
+                </p>
+              </div>
+            </section>
+
+            <!-- 2. Information We Collect -->
+            <section class="policy-item" id="collect">
+              <div class="policy-icon-box icon-collect" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">2. Information We Collect</h2>
+                <p class="policy-desc">
+                  We may collect information such as your name, email address, phone number, school details, login credentials, usage data, and other information you provide while using our services.
+                </p>
+              </div>
+            </section>
+
+            <!-- 3. How We Use Information -->
+            <section class="policy-item" id="use">
+              <div class="policy-icon-box icon-use" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">3. How We Use Information</h2>
+                <p class="policy-desc">
+                  We use the collected information to provide and improve our services, manage your account, process requests, offer customer support, send important updates, and ensure system security.
+                </p>
+              </div>
+            </section>
+
+            <!-- 4. Information Sharing -->
+            <section class="policy-item" id="sharing">
+              <div class="policy-icon-box icon-sharing" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">4. Information Sharing</h2>
+                <p class="policy-desc">
+                  We do not sell your personal information. We may share information only with trusted service providers who help us operate our platform, and only as necessary to deliver our services.
+                </p>
+              </div>
+            </section>
+
+            <!-- 5. Data Security -->
+            <section class="policy-item" id="security">
+              <div class="policy-icon-box icon-security" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">5. Data Security</h2>
+                <p class="policy-desc">
+                  We implement appropriate technical and organizational measures to protect your data from unauthorized access, alteration, disclosure, or loss.
+                </p>
+              </div>
+            </section>
+
+            <!-- 6. Data Retention -->
+            <section class="policy-item" id="retention">
+              <div class="policy-icon-box icon-retention" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">6. Data Retention</h2>
+                <p class="policy-desc">
+                  We retain your information only for as long as necessary to fulfill the purposes outlined in this policy or as required by law.
+                </p>
+              </div>
+            </section>
+
+            <!-- 7. Cookies -->
+            <section class="policy-item" id="cookies">
+              <div class="policy-icon-box icon-cookies" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5zm-3.5 6.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-1.5 5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm4.5 2a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm4-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-3.5-1a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">7. Cookies</h2>
+                <p class="policy-desc">
+                  Our website uses cookies to enhance your browsing experience, remember your preferences, and analyze website usage. You can manage or disable cookies through your browser settings.
+                </p>
+              </div>
+            </section>
+
+            <!-- 8. Your Rights -->
+            <section class="policy-item" id="rights">
+              <div class="policy-icon-box icon-rights" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">8. Your Rights</h2>
+                <p class="policy-desc">
+                  You have the right to access, update, or delete your personal information, and to withdraw your consent at any time, subject to applicable laws.
+                </p>
+              </div>
+            </section>
+
+            <!-- 9. Policy Updates -->
+            <section class="policy-item" id="updates">
+              <div class="policy-icon-box icon-updates" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">9. Policy Updates</h2>
+                <p class="policy-desc">
+                  We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised &ldquo;Last Updated&rdquo; date.
+                </p>
+              </div>
+            </section>
+
+            <!-- 10. Contact Us -->
+            <section class="policy-item" id="contact">
+              <div class="policy-icon-box icon-contact" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="policy-text">
+                <h2 class="policy-heading">10. Contact Us</h2>
+                <p class="policy-desc">
+                  If you have any questions or concerns about this Privacy Policy, please contact us at
+                  <a href="mailto:support@fedena.in">support@fedena.in</a> or call us at
+                  <a href="tel:+918927656368">+91 8927656368</a>.
+                </p>
+              </div>
+            </section>
+
+          </div>
+        </article>
+
+      </div>
+
+      <!-- =========================================================
+           CTA BANNER (Have Questions About Your Privacy?)
+           ========================================================= -->
+      <div class="privacy-cta-banner">
+        <div class="cta-left">
+          <div class="cta-icon-shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="cta-text">
+            <h3>Have Questions About Your Privacy?</h3>
+            <p>Our support team is here to help you.</p>
+          </div>
+        </div>
+        <div class="cta-right">
+          <a href="contact-us.html" class="cta-btn-white">Contact Support &nbsp; &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Matching module.html identically)
+       ========================================================= -->
+  <footer class="site-footer footer">
+    <div class="wrap">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand Info & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html"><span class="chevron">›</span> Feature Tour</a></li>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Actions -->
+  <div class="floating-actions" aria-label="Floating quick actions">
+    <a href="tel:+918927656368" class="float-btn phone" title="Call +91-8927-6563-68" aria-label="Call +91-8927-6563-68">
+      <svg viewBox="0 0 24 24">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      </svg>
+    </a>
+    <a href="mailto:sales@fedena.com" class="float-btn mail" title="Email sales@fedena.com" aria-label="Email sales@fedena.com">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+      </svg>
+    </a>
+    <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top" title="Back to top">
+      <svg viewBox="0 0 24 24">
+        <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Header shadow on scroll
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("siteHeader");
+      if (header) {
+        if (window.scrollY > 20) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      }
+    });
+
+    // Mobile nav toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Scrollspy for "On This Page" Table of Contents
+    const tocLinks = document.querySelectorAll("#tocMenu a");
+    const sections = Array.from(tocLinks).map(link => {
+      const targetId = link.getAttribute("href").substring(1);
+      return document.getElementById(targetId);
+    }).filter(Boolean);
+
+    function updateActiveToc() {
+      const scrollPos = window.scrollY + 120;
+      let currentSectionId = sections[0] ? sections[0].id : "";
+
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        if (section.offsetTop <= scrollPos) {
+          currentSectionId = section.id;
+        } else {
+          break;
+        }
+      }
+
+      tocLinks.forEach(link => {
+        if (link.getAttribute("href") === "#" + currentSectionId) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveToc);
+    window.addEventListener("load", updateActiveToc);
+
+    // Current dynamic year in footer
+    const yearSpan = document.getElementById("year");
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+
+</html>

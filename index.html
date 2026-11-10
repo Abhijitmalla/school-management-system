@@ -27,19 +27,20 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 82px;
-      overflow-x: hidden;
+      scroll-padding-top: 72px;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
+      padding-top: 68px;
       color: var(--ink);
       font:
         15px/1.5 "Segoe UI",
         Arial,
         sans-serif;
       background: #fff;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -60,13 +61,24 @@
     }
 
     .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
       height: 68px;
       background: #ffffffed;
       border-bottom: 1px solid #e7eef7;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      z-index: 950;
       backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .header.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .nav {
@@ -493,79 +505,544 @@
       color: #e84c62;
     }
 
+    /* =========================================================
+       "WHAT SCHOOLS SAY ABOUT US" TESTIMONIALS SECTION
+       ========================================================= */
     .testimonials {
-      background: linear-gradient(110deg, #eff7ff, #f9fbff);
-      padding: 5px 0 16px;
+      background: linear-gradient(180deg, #f6faff 0%, #edf5fe 100%);
+      padding: 68px 0 60px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-bg-blob {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(60px);
+      z-index: 1;
+    }
+
+    .testimonials-bg-blob.top-left {
+      top: -120px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(191, 219, 254, 0.55) 0%, transparent 70%);
+    }
+
+    .testimonials-bg-blob.bottom-right {
+      bottom: -140px;
+      right: -140px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.5) 0%, transparent 70%);
+    }
+
+    .testimonials-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonial-header-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .badge-line {
+      width: 55px;
+      height: 2.5px;
+      background: #2563eb;
+      border-radius: 2px;
+    }
+
+    .badge-quote-icon {
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-quote-icon svg {
+      width: 32px;
+      height: 32px;
     }
 
     .testimonials h2 {
-      font-size: 21px;
-      color: var(--navy);
-      margin: 0 0 5px;
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 850;
+      color: #101b50;
+      letter-spacing: -0.6px;
+      margin: 0 0 10px;
+      line-height: 1.2;
     }
 
-    .testimonial-row {
+    .testimonials h2 .highlight {
+      color: #1d4ed8;
+    }
+
+    .testimonials-subtitle {
+      font-size: 15px;
+      color: #55657e;
+      margin: 0 auto 44px;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .testimonials-carousel-container {
       display: flex;
       align-items: center;
-      gap: 15px;
-      max-width: 870px;
-      margin: auto;
+      gap: 16px;
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
     }
 
-    .round-btn {
-      border: 0;
-      background: white;
-      color: #075cc3;
+    .carousel-arrow {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      box-shadow: 0 4px 12px #163b6817;
-      font-size: 24px;
+      background: #ffffff;
+      border: 1px solid #d4e4f7;
+      color: #0862ce;
+      box-shadow: 0 4px 14px rgba(16, 27, 80, 0.08);
       cursor: pointer;
-      flex: none;
-    }
-
-    .quote {
-      background: white;
-      box-shadow: 0 5px 18px #204c7812;
-      border-radius: 17px;
-      min-height: 88px;
-      flex: 1;
       display: flex;
       align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+
+    .carousel-arrow:hover {
+      background: #eef6ff;
+      border-color: #2563eb;
+      color: #2563eb;
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(8, 98, 206, 0.18);
+    }
+
+    .carousel-arrow:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .carousel-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .testimonials-viewport {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 4px 16px;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 22px;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+
+    .testimonial-card {
+      flex: 0 0 calc((100% - 44px) / 3);
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 22px;
+      padding: 30px 24px 24px;
+      display: flex;
+      flex-direction: column;
       text-align: left;
-      padding: 10px 25px;
-      gap: 25px;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(18, 61, 119, 0.05);
+      background-image: radial-gradient(circle at 100% 100%, #e0effe 0%, rgba(224, 239, 254, 0.45) 35%, transparent 65%);
+      transition: all 0.25s ease;
     }
 
-    .quote img {
-      width: 65px;
-      height: 65px;
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(8, 98, 206, 0.12);
+      border-color: #b9d8fc;
+    }
+
+    .card-quote-icon {
+      color: #2563eb;
+      margin-bottom: 16px;
+      display: flex;
+    }
+
+    .card-quote-icon svg {
+      width: 28px;
+      height: 24px;
+    }
+
+    .card-quote-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #1e293b;
+      margin: 0 0 24px;
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .card-school-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid #edf4fc;
+    }
+
+    .school-logo-badge {
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
-    .quote blockquote {
-      font-size: 13px;
-      font-style: italic;
-      line-height: 1.35;
+    .school-logo-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .school-info strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #101b50;
+      letter-spacing: -0.2px;
+    }
+
+    .school-info span {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .testimonials-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .dot-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bfdbfe;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot-indicator.active {
+      width: 22px;
+      border-radius: 12px;
+      background: #2563eb;
+    }
+
+    /* =========================================================
+       "OUR TRUSTED PARTNERS" SECTION
+       ========================================================= */
+    .trusted-partners-section {
+      position: relative;
+      background: #ffffff;
+      padding: 36px 0 28px;
+      overflow: hidden;
+      border-top: 1px solid #eef2f6;
+    }
+
+    /* Container & Carousel */
+    .partners-container {
+      position: relative;
+      z-index: 3;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 54px;
+    }
+
+    .partners-viewport {
+      overflow: hidden;
+      width: 100%;
+      padding: 4px 0 8px;
+    }
+
+    .partners-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 100%;
+    }
+
+    .partners-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Honeycomb Cluster Layout */
+    .honeycomb-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .honeycomb-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .honeycomb-row.mid-row {
+      margin: -16px 0;
+      z-index: 3;
+      gap: 28px;
+    }
+
+    .honeycomb-row.bottom-row {
+      z-index: 2;
+    }
+
+    /* Hexagon Card */
+    .partner-hex-card {
+      position: relative;
+      width: clamp(145px, 12.8vw, 190px);
+      height: clamp(122px, 10.8vw, 160px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.12));
+      flex-shrink: 0;
+    }
+
+    .partner-hex-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      filter: drop-shadow(0 12px 26px rgba(2, 132, 199, 0.28));
+      z-index: 10;
+    }
+
+    .partner-hex-card .hex-shape-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .partner-hex-card .hex-shape-svg path {
+      fill: #ffffff;
+      stroke: #93c5fd;
+      stroke-width: 2.4;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .partner-hex-card:hover .hex-shape-svg path {
+      stroke: #2563eb;
+      stroke-width: 2.8;
+    }
+
+    .partner-card-body {
+      position: relative;
+      z-index: 2;
+      width: 68%;
+      height: 64%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .partner-card-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: contrast(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .partner-hex-card:hover .partner-card-body img {
+      transform: scale(1.05);
+    }
+
+    /* Center Hexagon ("Our Trusted Partners") */
+    .partner-hex-card.center-hex {
+      width: clamp(235px, 19vw, 290px);
+      height: clamp(198px, 16vw, 244px);
+      filter: drop-shadow(0 10px 24px rgba(2, 132, 199, 0.22));
+    }
+
+    .partner-hex-card.center-hex:hover {
+      transform: translateY(-4px) scale(1.02);
+      filter: drop-shadow(0 14px 30px rgba(2, 132, 199, 0.32));
+    }
+
+    .partner-hex-card.center-hex .hex-shape-svg path {
+      fill: #ffffff;
+      stroke: #60a5fa;
+      stroke-width: 3.2;
+    }
+
+    .partner-hex-card.center-hex .center-hex-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 82%;
+      height: 80%;
+    }
+
+    .center-hex-handshake {
+      width: 52px;
+      height: 40px;
+      margin-bottom: 4px;
+      color: #0b2d64;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-hex-handshake svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .center-hex-tag {
+      font-size: clamp(16px, 1.45vw, 21px);
+      font-weight: 850;
+      color: #0e2a56;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
       margin: 0;
     }
 
-    .quote cite {
-      display: block;
-      color: #075cc3;
-      font-style: normal;
-      font-weight: 750;
-      margin-top: 4px;
+    .center-hex-heading {
+      font-size: clamp(26px, 2.5vw, 36px);
+      font-weight: 900;
+      color: #0284c7;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin: 2px 0 6px;
     }
 
-    .stars {
-      margin-left: auto;
-      color: #f7ae00;
-      white-space: nowrap;
-      font-size: 17px;
+    .center-hex-decor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .center-hex-decor .decor-line {
+      width: 34px;
+      height: 1.6px;
+      background: #0284c7;
+      border-radius: 1px;
+    }
+
+    .center-hex-decor .decor-cap {
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+    }
+
+    .center-hex-decor .decor-cap svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Nav Buttons on left & right */
+    .partners-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0b2d64;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(11, 45, 100, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .partners-nav-btn.prev {
+      left: 8px;
+    }
+
+    .partners-nav-btn.next {
+      right: 8px;
+    }
+
+    .partners-nav-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.45);
+    }
+
+    .partners-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Pagination Dots */
+    .partners-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .partners-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #bfdbfe;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .partners-dot.active {
+      background: #0b2d64;
+      transform: scale(1.25);
     }
 
     /* Frequently Asked Questions Section */
@@ -782,206 +1259,232 @@
       flex: none;
     }
 
-    /* Comprehensive Footer */
+    /* =========================================================
+       FOOTER (Matching module.html identically)
+       ========================================================= */
+    .site-footer,
     .footer {
       background: #ffffff;
-      border-top: 1px solid #e7eef7;
-      padding: 56px 0 24px;
-      font-size: 13px;
-      color: #55657e;
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding: 56px 0 28px;
+      color: #475569;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr 1fr 1.6fr;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
       gap: 36px;
       margin-bottom: 48px;
     }
 
+    /* Col 1: Brand */
     .footer-brand {
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
 
-    .fedena-wordmark {
-      font-size: 27px;
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 850;
-      letter-spacing: -0.6px;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: baseline;
+      color: var(--navy, #0f172a);
       text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
 
-    .fedena-wordmark sup {
-      font-size: 11px;
-      margin-left: 2px;
-      font-weight: 600;
-      color: var(--blue);
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--blue-primary, #0d6efd);
     }
 
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted, #64748b);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .social-btn.yt {
+      background: #ff0000;
+    }
+
+    .social-btn.li {
+      background: #0a66c2;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Footer Columns */
     .footer-col h4 {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 750;
-      color: var(--navy);
-      margin: 0 0 16px;
+      color: var(--navy, #0f172a);
+      margin-bottom: 18px;
       letter-spacing: -0.2px;
     }
 
     .footer-col ul {
       list-style: none;
-      padding: 0;
-      margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
     }
 
-    .footer-col ul li a {
-      color: #50617a;
-      font-size: 13px;
-      transition: color 0.2s;
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .footer-col ul li a:hover {
-      color: var(--blue);
+    .footer-col a:hover {
+      color: var(--blue-primary, #0d6efd);
+      transform: translateX(2px);
     }
 
-    .footer-col ul li a.active-link {
-      color: var(--blue);
-      font-weight: 700;
-    }
-
-    .footer-company-info {
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: #50617a;
-      margin-bottom: 14px;
-    }
-
-    .footer-contact-highlight {
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .footer-contact-highlight strong {
-      display: block;
-      color: var(--navy);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .footer-contact-highlight a {
-      color: var(--navy);
-      font-weight: 800;
+    .footer-col a .chevron {
+      color: #94a3b8;
       font-size: 14px;
     }
 
-    .footer-contact-highlight a:hover {
-      color: var(--blue);
+    /* Col 5: Newsletter */
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
     }
 
-    .app-download-title {
-      font-size: 13px;
-      font-weight: 750;
-      color: var(--navy);
-      margin: 0 0 10px;
-    }
-
-    .app-buttons {
+    .newsletter-form {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 170px;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
     }
 
-    .app-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #000000;
+    .newsletter-form:focus-within {
+      border-color: var(--blue-primary, #0d6efd);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--ink, #1e293b);
+      background: transparent;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--blue-primary, #0d6efd);
       color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 7px;
-      text-decoration: none;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .app-badge:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
-    }
-
-    .app-badge svg {
-      flex-shrink: 0;
-    }
-
-    .app-badge-text {
+      border: none;
       display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .app-badge-text .small {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      color: #d1d5db;
-    }
-
-    .app-badge-text .big {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    /* Footer Bottom */
-    .footer-bottom {
-      border-top: 1px solid #edf2f7;
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: #64748b;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: #0b5ed7;
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Bottom Copyright Bar */
+    .footer-bottom {
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted, #64748b);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
 
     .footer-bottom-links a {
-      color: #64748b;
-      transition: color 0.2s;
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease;
     }
 
     .footer-bottom-links a:hover {
-      color: var(--blue);
+      color: var(--blue-primary, #0d6efd);
     }
 
-    .social-links {
-      display: flex;
-      gap: 8px;
-    }
-
-    .social-icon {
-      width: 32px;
-      height: 32px;
-      background: #2b3956;
-      color: #ffffff;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .social-icon:hover {
-      background: var(--blue);
-      transform: translateY(-2px);
-    }
-
-    .social-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
+    .footer-bottom-links span {
+      color: #cbd5e1;
     }
 
     /* Floating Action Buttons (Bottom Right) */
@@ -1100,9 +1603,34 @@
     }
 
     @media (max-width: 1024px) {
+      .testimonial-card {
+        flex: 0 0 calc((100% - 22px) / 2);
+      }
+
+      .trusted-partners-section {
+        padding: 28px 0 22px;
+      }
+
+      .partners-container {
+        padding: 0 40px;
+      }
+
+      .honeycomb-row {
+        gap: 12px;
+      }
+
+      .honeycomb-row.mid-row {
+        margin: -14px 0;
+        gap: 16px;
+      }
+
       .footer-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 32px;
+      }
+
+      .footer-newsletter {
+        grid-column: span 3;
       }
     }
 
@@ -1126,12 +1654,22 @@
       }
 
       .hero-inner {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         text-align: left;
       }
 
+      .hero-visual {
+        order: -1;
+        height: 320px;
+        margin: 16px auto 0;
+        max-width: 440px;
+        width: 100%;
+      }
+
       .hero-copy {
-        padding: 36px 0 24px;
+        order: 2;
+        padding: 24px 0 24px;
       }
 
       .hero h1 {
@@ -1142,13 +1680,6 @@
 
       .hero-copy>p {
         max-width: 100%;
-      }
-
-      .hero-visual {
-        height: 320px;
-        margin: 0 auto;
-        max-width: 440px;
-        width: 100%;
       }
 
       .why {
@@ -1173,6 +1704,68 @@
     }
 
     @media (max-width: 768px) {
+      .testimonial-card {
+        flex: 0 0 100%;
+      }
+
+      .trusted-partners-section {
+        padding: 24px 0 18px;
+      }
+
+      .partners-container {
+        padding: 0 16px;
+      }
+
+      .partners-nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .partners-nav-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .partners-nav-btn.prev {
+        left: 2px;
+      }
+
+      .partners-nav-btn.next {
+        right: 2px;
+      }
+
+      .honeycomb-cluster {
+        gap: 14px;
+      }
+
+      .partner-hex-card.center-hex {
+        width: 220px;
+        height: 185px;
+        margin-bottom: 6px;
+      }
+
+      .honeycomb-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 !important;
+      }
+
+      .honeycomb-row.mid-row {
+        margin: 0 !important;
+        gap: 12px;
+      }
+
+      .partner-hex-card {
+        width: 135px;
+        height: 114px;
+      }
+
+      .partners-dots {
+        margin-top: 18px;
+      }
+
       .footer-grid {
         grid-template-columns: 1fr 1fr;
         gap: 28px;
@@ -1186,6 +1779,10 @@
     }
 
     @media (max-width: 650px) {
+      body {
+        padding-top: 60px;
+      }
+
       .wrap {
         width: calc(100% - 32px);
         max-width: 100%;
@@ -1290,7 +1887,7 @@
 
       /* Hero Section */
       .hero {
-        padding: 0 0 12px;
+        padding: 8px 0 16px;
       }
 
       .hero-inner {
@@ -1300,8 +1897,41 @@
         min-height: 0;
       }
 
+      .hero-visual {
+        order: -1;
+        height: 250px;
+        margin: 6px auto 14px;
+        width: 100%;
+        max-width: 320px;
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+      }
+
+      .hero-visual:before {
+        width: 270px;
+        height: 270px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+      }
+
+      .hero-visual:after {
+        width: 255px;
+        height: 255px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 8px;
+      }
+
+      .hero-visual img {
+        clip-path: ellipse(68% 76% at 50% 50%);
+        object-position: center 25%;
+      }
+
       .hero-copy {
-        padding: 28px 0 20px;
+        order: 2;
+        padding: 4px 0 18px;
       }
 
       .eyebrow {
@@ -1352,37 +1982,6 @@
         color: #102652;
         font-weight: 600;
         gap: 6px;
-      }
-
-      .hero-visual {
-        height: 250px;
-        margin: 0 auto;
-        width: 100%;
-        max-width: 320px;
-        overflow: hidden;
-        border-radius: 16px 16px 0 0;
-        position: relative;
-      }
-
-      .hero-visual:before {
-        width: 270px;
-        height: 270px;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 0;
-      }
-
-      .hero-visual:after {
-        width: 255px;
-        height: 255px;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 8px;
-      }
-
-      .hero-visual img {
-        clip-path: ellipse(68% 76% at 50% 50%);
-        object-position: center 25%;
       }
 
       /* Quick Features Bar */
@@ -1535,69 +2134,111 @@
 
       /* Testimonials Section */
       .testimonials {
-        padding: 24px 0 30px;
+        padding: 42px 0 36px;
       }
 
       .testimonials h2 {
-        font-size: 19px;
-        margin-bottom: 14px;
+        font-size: 23px;
+        margin-bottom: 8px;
       }
 
-      .testimonial-row {
-        position: relative;
-        padding-bottom: 50px;
-        gap: 0;
+      .testimonials-subtitle {
+        font-size: 13.5px;
+        margin-bottom: 24px;
+        padding: 0 10px;
       }
 
-      .quote {
-        width: 100%;
-        flex-direction: column;
-        text-align: center;
-        padding: 18px 14px;
-        gap: 8px;
-        border-radius: 16px;
-        min-height: 110px;
+      .testimonial-header-badge {
+        gap: 10px;
+        margin-bottom: 8px;
       }
 
-      .quote img {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto;
-      }
-
-      .quote blockquote {
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .quote cite {
-        font-size: 12px;
-        margin-top: 5px;
-      }
-
-      .stars {
-        display: block;
-        margin: 2px auto 0;
-        font-size: 16px;
-      }
-
-      .round-btn {
-        position: absolute;
-        bottom: 0;
+      .badge-line {
         width: 38px;
-        height: 38px;
-        font-size: 22px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        height: 2px;
       }
 
-      .round-btn.prev {
-        left: calc(50% - 46px);
+      .badge-quote-icon svg {
+        width: 26px;
+        height: 26px;
       }
 
-      .round-btn.next {
-        right: calc(50% - 46px);
+      .testimonials-carousel-container {
+        position: relative;
+        gap: 0;
+        padding: 0 4px;
+      }
+
+      .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 4px 12px rgba(16, 27, 80, 0.14);
+        z-index: 10;
+      }
+
+      .carousel-arrow.prev {
+        left: -6px;
+      }
+
+      .carousel-arrow.next {
+        right: -6px;
+      }
+
+      .carousel-arrow:hover {
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      .carousel-arrow svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .testimonial-card {
+        flex: 0 0 100%;
+        padding: 24px 18px 20px;
+        border-radius: 18px;
+      }
+
+      .card-quote-icon {
+        margin-bottom: 12px;
+      }
+
+      .card-quote-icon svg {
+        width: 24px;
+        height: 20px;
+      }
+
+      .card-quote-text {
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-bottom: 18px;
+      }
+
+      .card-school-meta {
+        padding-top: 14px;
+        gap: 12px;
+      }
+
+      .school-logo-badge {
+        width: 40px;
+        height: 40px;
+      }
+
+      .school-info strong {
+        font-size: 13.5px;
+      }
+
+      .school-info span {
+        font-size: 11.5px;
+      }
+
+      .testimonials-dots {
+        margin-top: 20px;
+        gap: 6px;
       }
 
       /* Closing Section */
@@ -1705,57 +2346,25 @@
       }
 
       /* Footer */
+      .site-footer,
       .footer {
         padding: 40px 0 22px;
       }
 
       .footer-grid {
         grid-template-columns: 1fr;
-        gap: 26px;
+        gap: 28px;
       }
 
-      .fedena-wordmark {
-        font-size: 25px;
-      }
-
-      .footer-col h4 {
-        font-size: 14px;
-        margin-bottom: 10px;
-      }
-
-      .footer-col ul {
-        gap: 9px;
-      }
-
-      .footer-col ul li a {
-        font-size: 13.5px;
-        display: inline-block;
-        padding: 2px 0;
-      }
-
-      .app-buttons {
-        flex-direction: row;
-        flex-wrap: wrap;
-        max-width: 100%;
-        gap: 10px;
-      }
-
-      .app-badge {
-        flex: 1;
-        min-width: 135px;
-        justify-content: center;
+      .footer-newsletter {
+        grid-column: auto;
       }
 
       .footer-bottom {
         flex-direction: column;
-        gap: 14px;
-        text-align: center;
-        align-items: center;
+        align-items: flex-start;
+        gap: 12px;
         padding-top: 18px;
-      }
-
-      .social-links {
-        justify-content: center;
       }
 
       /* Floating Actions */
@@ -1826,6 +2435,21 @@
         width: calc(100% - 22px);
       }
 
+      .hero-visual {
+        height: 220px;
+        max-width: 270px;
+      }
+
+      .hero-visual:before {
+        width: 235px;
+        height: 235px;
+      }
+
+      .hero-visual:after {
+        width: 220px;
+        height: 220px;
+      }
+
       .brand span {
         font-size: 11.5px;
       }
@@ -1884,7 +2508,10 @@
         </svg><span>School Management<br />System</span></a>
       <nav class="links" id="site-menu" aria-label="Main navigation">
         <a class="active" href="#home">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
-          href="benifit.html">Benefits</a><a href="#modules">Modules</a><a href="#testimonials">Testimonials</a><a
+          href="benifit.html">Benefits</a>
+          <a href="./module.html">Modules</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="./pricing.html">Pricing</a><a
           href="contact-us.html">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -2024,25 +2651,586 @@
       </div>
     </section>
     <section class="testimonials" id="testimonials">
-      <div class="wrap">
-        <h2>What Schools Say About Us</h2>
-        <div class="testimonial-row">
-          <button class="round-btn prev" aria-label="Previous testimonial">
-            ‹
+      <div class="testimonials-bg-blob top-left"></div>
+      <div class="testimonials-bg-blob bottom-right"></div>
+      <div class="wrap testimonials-wrap">
+        <!-- Header Badge with Lines -->
+        <div class="testimonial-header-badge">
+          <span class="badge-line"></span>
+          <span class="badge-quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+            </svg>
+          </span>
+          <span class="badge-line"></span>
+        </div>
+
+        <h2>What Schools Say <span class="highlight">About Us</span></h2>
+        <p class="testimonials-subtitle">Trusted by schools for our dedication, quality and support.</p>
+
+        <!-- Carousel -->
+        <div class="testimonials-carousel-container">
+          <button class="carousel-arrow prev" id="testimonialsPrev" aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
           </button>
-          <div class="quote">
-            <img src="assets/school_students_hero.jpg" alt="Sunrise Public School" />
-            <blockquote>
-              “This School Management System has made our administration
-              faster, simpler and more efficient. It’s a complete solution for
-              modern schools.”<cite>— Sunrise Public School</cite>
-            </blockquote>
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+          <div class="testimonials-viewport" id="testimonialsViewport">
+            <div class="testimonials-track" id="testimonialsTrack">
+              <!-- Card 1 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“Honestly I was scared AI will change something wrong. But it asks first
+                  every time. Now even my work uses it without fear.”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+                      <path d="M14 28c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v-12c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1v12z"
+                        fill="#1d4ed8" />
+                      <line x1="23" y1="17" x2="23" y2="29" stroke="#ffffff" stroke-width="1.5" />
+                      <path d="M19 13.5l4-2.5 4 2.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>Uday Public School</strong>
+                    <span>School Owner</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“Result day pe raat 2 baje tak report cards banate the. This year? Done by
+                  evening. Teachers were shocked 😍”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8" />
+                      <!-- Sunburst rays -->
+                      <circle cx="23" cy="18" r="4.5" fill="#38bdf8" />
+                      <path
+                        d="M23 10v2.5M23 23.5v2.5M16 18h2.5M27.5 18H30M17.5 12.5l1.8 1.8M26.7 21.7l1.8 1.8M17.5 23.5l1.8-1.8M26.7 14.3l1.8-1.8"
+                        stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" />
+                      <!-- Open book -->
+                      <path d="M14 30c3-1.4 6-1.4 9 0.8 3-2.2 6-2.2 9-0.8v-8.5c-3-1.4-6-1.4-9 0.8-3-2.2-6-2.2-9-0.8V30z"
+                        fill="#0f172a" />
+                      <line x1="23" y1="22.5" x2="23" y2="30.5" stroke="#ffffff" stroke-width="1.2" />
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>Modern Public School</strong>
+                    <span>Exam Coordinator</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“Parents used to call the office ‘bachha school pahuncha ki nahi?’ Now they
+                  get a message before they even think to call.”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#fffdfa" stroke="#f59e0b" stroke-width="1.8" />
+                      <!-- Sun half circle with rays -->
+                      <path d="M17 19a6 6 0 0112 0" fill="#f59e0b" />
+                      <path d="M23 10v2M14.5 13.5l1.4 1.4M31.5 13.5l-1.4 1.4M12 19h2M32 19h2" stroke="#f59e0b"
+                        stroke-width="1.4" stroke-linecap="round" />
+                      <!-- Book with ribbon banner -->
+                      <path d="M14 27c3-1.4 6-1.4 9 0.8 3-2.2 6-2.2 9-0.8v-7c-3-1.4-6-1.4-9 0.8-3-2.2-6-2.2-9-0.8v7z"
+                        fill="#1e3a8a" />
+                      <!-- School text ribbon -->
+                      <rect x="13" y="28.5" width="20" height="4" rx="2" fill="#0284c7" />
+                      <text x="23" y="31.4" text-anchor="middle" font-size="2.6" font-weight="bold" fill="#ffffff"
+                        font-family="sans-serif">SUNRISE</text>
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>Sunrise Public School</strong>
+                    <span>Principal</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“Fee collection used to take weeks of manual follow-ups. With automated
+                  WhatsApp reminders and online gateway, 92% fees are collected on time.”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8" />
+                      <path d="M23 12l8 3.5v5.5c0 5.2-3.4 10.1-8 11.5-4.6-1.4-8-6.3-8-11.5v-5.5l8-3.5z"
+                        fill="#059669" />
+                      <path d="M19 22.5l3 3 5-5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>Cambridge International</strong>
+                    <span>Accounts Head</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“The mobile app for teachers has simplified everyday roll-call and homework
+                  sharing. Zero paperwork, and parents stay notified in real time.”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#faf5ff" stroke="#a855f7" stroke-width="1.8" />
+                      <path d="M23 14l-9 5 9 5 9-5-9-5z" fill="#7e22ce" />
+                      <path d="M16 20.5v4c0 3 3.1 5.5 7 5.5s7-2.5 7-5.5v-4" stroke="#7e22ce" stroke-width="1.8"
+                        stroke-linecap="round" />
+                      <path d="M30 20.5v6" stroke="#9333ea" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>St. Jude Collegiate</strong>
+                    <span>Academic Director</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 6 -->
+              <div class="testimonial-card">
+                <div class="card-quote-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                  </svg>
+                </div>
+                <p class="card-quote-text">“Switching to this system was remarkably fast. The support team imported our
+                  records and trained 50+ staff in 3 days. Truly world class!”</p>
+                <div class="card-school-meta">
+                  <div class="school-logo-badge">
+                    <svg viewBox="0 0 46 46" fill="none">
+                      <circle cx="23" cy="23" r="22" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" />
+                      <circle cx="23" cy="23" r="9" stroke="#ea580c" stroke-width="1.6" />
+                      <path d="M14 23h18M23 14c2.5 3 4 5.5 4 9s-1.5 6-4 9c-2.5-3-4-5.5-4-9s1.5-6 4-9z" stroke="#ea580c"
+                        stroke-width="1.4" />
+                    </svg>
+                  </div>
+                  <div class="school-info">
+                    <strong>Heritage Global School</strong>
+                    <span>Vice Principal</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
-          <button class="round-btn next" aria-label="Next testimonial">
-            ›
+
+          <button class="carousel-arrow next" id="testimonialsNext" aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
           </button>
         </div>
+
+        <!-- Carousel Pagination Dots -->
+        <div class="testimonials-dots" id="testimonialsDots"></div>
+      </div>
+    </section>
+
+    <!-- Our Trusted Partners Section -->
+    <section class="trusted-partners-section" id="partners">
+      <div class="partners-container">
+        <!-- Prev & Next Arrow Buttons -->
+        <button class="partners-nav-btn prev" id="partnersPrev" aria-label="Previous partners slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="partners-viewport" id="partnersViewport">
+          <div class="partners-track" id="partnersTrack">
+            <!-- Slide 1 (Exact Match to Screenshot) -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/school_of_india.png" alt="School of India Bangalore" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_progressive_school.png" alt="Delhi Progressive School Bhubaneswar" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ssvm_kids_casa.png" alt="SSVM Kids Casa" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School Bengaluru South" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy for Excellence" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ruh_continuum_school.png" alt="RUH Continuum School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/delhi_public_school_bengaluru_west.png" alt="Delhi Public School Bengaluru West" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="partners-slide">
+              <div class="honeycomb-cluster">
+                <!-- Top Row (3 Hexagons) -->
+                <div class="honeycomb-row top-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mid Row (Center Hexagon + Flanking Cards) -->
+                <div class="honeycomb-row mid-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
+                    </div>
+                  </div>
+
+                  <!-- Center Hexagon -->
+                  <div class="partner-hex-card center-hex">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="center-hex-body">
+                      <div class="center-hex-handshake">
+                        <svg viewBox="0 0 64 48" fill="none">
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
+                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <span class="center-hex-tag">Our Trusted</span>
+                      <h3 class="center-hex-heading">Partners</h3>
+                      <div class="center-hex-decor">
+                        <span class="decor-line"></span>
+                        <span class="decor-cap">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                          </svg>
+                        </span>
+                        <span class="decor-line"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/school_of_india.png" alt="School of India" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row (3 Hexagons) -->
+                <div class="honeycomb-row bottom-row">
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="partner-hex-card">
+                    <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
+                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                    </svg>
+                    <div class="partner-card-body">
+                      <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Arrow Button -->
+        <button class="partners-nav-btn next" id="partnersNext" aria-label="Next partners slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="partners-dots" id="partnersDots"></div>
       </div>
     </section>
 
@@ -2210,37 +3398,79 @@
       </div>
     </section>
   </main>
-  <!-- Comprehensive Website Footer -->
-  <footer class="footer">
+  <!-- =========================================================
+       FOOTER (Matching module.html identically)
+       ========================================================= -->
+  <footer class="site-footer footer">
     <div class="wrap">
       <div class="footer-grid">
-        <!-- Col 1: Brand -->
+
+        <!-- Col 1: Brand Info & Socials -->
         <div class="footer-brand">
-          <a href="index.html" class="fedena-wordmark" aria-label="Fedena School Management System">
-            fedena<sup>®</sup>
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
           </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <!-- Col 2: Product -->
         <div class="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="#features">Feature Tour</a></li>
-            <li><a href="./about-us.html">About Us</a></li>
-            <li><a href="#modules">Student Information System</a></li>
-            <li><a href="#benefits">Pricing &amp; Plans</a></li>
-            <li><a href="contact-us.html">Partner Program</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Feature Tour</a></li>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Why Fedena? -->
+        <!-- Col 3: Solutions -->
         <div class="footer-col">
-          <h4>Why Fedena?</h4>
+          <h4>Solutions</h4>
           <ul>
-            <li><a href="#benefits">101 Reasons</a></li>
-            <li><a href="#benefits">Fedena Differences</a></li>
-            <li><a href="#modules">Custom ERP</a></li>
-            <li><a href="#testimonials">Our Customers</a></li>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
           </ul>
         </div>
 
@@ -2248,94 +3478,41 @@
         <div class="footer-col">
           <h4>Help</h4>
           <ul>
-            <li><a href="contact-us.html">Contact Us</a></li>
-            <li><a href="contact-us.html">Support</a></li>
-            <li><a href="#features">Services</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#features">API Playground</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
           </ul>
         </div>
 
-        <!-- Col 5: Company & Apps -->
-        <div class="footer-col">
-          <div class="footer-company-info">
-            Foradian Technologies Pvt Ltd.<br />
-            First Floor, Hustlehub Tech Park,<br />
-            Somasundarapalya Main Rd, Sector 2,<br />
-            HSR Layout, Bengaluru-560102,<br />
-            Karnataka, India
-          </div>
-
-          <div class="footer-contact-highlight">
-            <strong>Contact us @</strong>
-            <a href="tel:+918927656368">+91 8927656368</a>
-          </div>
-
-          <div class="app-download-title">Download App</div>
-          <div class="app-buttons">
-            <!-- App Store -->
-            <a href="#" class="app-badge" aria-label="Download on Apple App Store">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73 1.01.08 2.03-.51 2.63-1.23z" />
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
               </svg>
-              <div class="app-badge-text">
-                <span class="small">Download on the</span>
-                <span class="big">App Store</span>
-              </div>
-            </a>
-            <!-- Google Play -->
-            <a href="#" class="app-badge" aria-label="Get it on Google Play">
-              <svg width="22" height="22" viewBox="0 0 24 24">
-                <path d="M3.6 1.8A1.9 1.9 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l9.5-9.7L3.6 1.8z" fill="#00e5ff" />
-                <path d="M16.5 15.9l-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.3z" fill="#ffc107" />
-                <path d="M3.6 22.2l9.5-9.7 3.4 3.4-10.8 6.1c-.8.5-1.6.5-2.1.2z" fill="#ff3d00" />
-                <path d="M3.6 1.8l2.1.2 10.8 6.1-3.4 3.4L3.6 1.8z" fill="#4caf50" />
-              </svg>
-              <div class="app-badge-text">
-                <span class="small">GET IT ON</span>
-                <span class="big">Google Play</span>
-              </div>
-            </a>
-          </div>
+            </button>
+          </form>
         </div>
+
       </div>
 
-      <!-- Footer Bottom Bar -->
+      <!-- Bottom Copyright Bar -->
       <div class="footer-bottom">
-        <div class="footer-bottom-links">
-          ©<span id="year">2026</span> Foradian Technologies. All Rights Reserved. <a href="#">Terms</a> &amp; <a
-            href="#">Privacy</a>
+        <div>
+          &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
         </div>
-        <div class="social-links" aria-label="Social media channels">
-          <!-- Facebook -->
-          <a href="#" class="social-icon" aria-label="Facebook">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
-            </svg>
-          </a>
-          <!-- Twitter / X -->
-          <a href="#" class="social-icon" aria-label="Twitter">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </a>
-          <!-- LinkedIn -->
-          <a href="#" class="social-icon" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.54a1.64 1.64 0 1 0 0 3.27 1.64 1.64 0 0 0 0-3.27z" />
-            </svg>
-          </a>
-          <!-- YouTube -->
-          <a href="#" class="social-icon" aria-label="YouTube">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M21.58 7.19a2.76 2.76 0 0 0-1.95-1.96C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.48c-.96.26-1.7.99-1.95 1.96C2 8.94 2 12 2 12s0 3.06.42 4.81c.25.97.99 1.7 1.95 1.96 1.73.48 7.63.48 7.63.48s5.9 0 7.63-.48c.96-.26 1.7-.99 1.95-1.96.42-1.75.42-4.81.42-4.81s0-3.06-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z" />
-            </svg>
-          </a>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
         </div>
       </div>
     </div>
@@ -2399,33 +3576,425 @@
       }
     });
     document.querySelector("#year").textContent = new Date().getFullYear();
-    const quotes = [
-      [
-        "“This School Management System has made our administration faster, simpler and more efficient. It’s a complete solution for modern schools.”",
-        "Sunrise Public School",
-      ],
-      [
-        "“We can manage attendance, fees and parent communication from one simple platform. It has made every school day smoother.”",
-        "Green Valley Academy",
-      ],
-      [
-        "“Our teachers and families stay connected, and our records are always up to date. We highly recommend this system.”",
-        "Bright Future School",
-      ],
-    ];
-    let quoteIndex = 0;
-    function showQuote(step) {
-      quoteIndex = (quoteIndex + step + quotes.length) % quotes.length;
-      const quote = document.querySelector(".quote blockquote");
-      quote.firstChild.textContent = quotes[quoteIndex][0];
-      quote.querySelector("cite").textContent = "— " + quotes[quoteIndex][1];
-    }
-    document
-      .querySelector(".prev")
-      .addEventListener("click", () => showQuote(-1));
-    document
-      .querySelector(".next")
-      .addEventListener("click", () => showQuote(1));
+
+    // Sticky Navbar Visibility Controller
+    // Sticks firmly at top while scrolling, vanishes once user scrolls down to "What Schools Say About Us" (#testimonials)
+    (function initHeaderVisibility() {
+      const header = document.querySelector(".header");
+      const testimonialsSec = document.getElementById("testimonials");
+      if (!header || !testimonialsSec) return;
+
+      let ticking = false;
+
+      function updateHeader() {
+        const rect = testimonialsSec.getBoundingClientRect();
+        // Vanish when top of testimonials section reaches or scrolls past the top area (<= 100px)
+        if (rect.top <= 100) {
+          if (!header.classList.contains("nav-hidden")) {
+            header.classList.add("nav-hidden");
+            // Auto close mobile navigation menu if open
+            const menu = document.querySelector("#site-menu");
+            const menuBtn = document.querySelector(".menu-toggle");
+            if (menu && menu.classList.contains("open")) {
+              menu.classList.remove("open");
+              if (menuBtn) {
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Open navigation");
+                menuBtn.textContent = "☰";
+              }
+            }
+          }
+        } else {
+          if (header.classList.contains("nav-hidden")) {
+            header.classList.remove("nav-hidden");
+          }
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateHeader();
+    })();
+
+    // Testimonials Carousel Controller (Infinite Auto-Play Loop)
+    (function initTestimonialsCarousel() {
+      const track = document.getElementById("testimonialsTrack");
+      const prevBtn = document.getElementById("testimonialsPrev");
+      const nextBtn = document.getElementById("testimonialsNext");
+      const dotsContainer = document.getElementById("testimonialsDots");
+      if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+      const originalCards = Array.from(track.querySelectorAll(".testimonial-card"));
+      const N = originalCards.length;
+      if (!N) return;
+
+      // Duplicate cards to enable seamless infinite forward looping
+      originalCards.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      });
+
+      let currentIndex = 0;
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+      const AUTOPLAY_DELAY = 4000; // 3 second gap
+      let autoplayTimer = null;
+
+      function getStepWidth() {
+        const firstCard = track.querySelector(".testimonial-card");
+        if (!firstCard) return 0;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        const trackStyle = window.getComputedStyle(track);
+        const gap = parseFloat(trackStyle.gap) || 22;
+        return cardWidth + gap;
+      }
+
+      function createDots() {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < N; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot-indicator" + (i === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "Go to testimonial " + (i + 1));
+          dot.addEventListener("click", () => {
+            onDotClick(i);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        const activeIdx = ((currentIndex % N) + N) % N;
+        const dots = dotsContainer.querySelectorAll(".dot-indicator");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === activeIdx);
+        });
+      }
+
+      function goToSlide(index, animate = true) {
+        currentIndex = index;
+
+        if (!animate) {
+          track.style.transition = "none";
+        } else {
+          track.style.transition = "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)";
+        }
+
+        const stepWidth = getStepWidth();
+        const offset = currentIndex * stepWidth;
+        track.style.transform = "translateX(-" + offset + "px)";
+        updateDots();
+      }
+
+      function nextSlide() {
+        if (currentIndex >= N) {
+          track.style.transition = "none";
+          currentIndex = 0;
+          const stepWidth = getStepWidth();
+          track.style.transform = "translateX(0px)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentIndex + 1, true);
+        resetAutoplay();
+      }
+
+      function prevSlide() {
+        if (currentIndex <= 0) {
+          track.style.transition = "none";
+          currentIndex = N;
+          const stepWidth = getStepWidth();
+          track.style.transform = "translateX(-" + (N * stepWidth) + "px)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentIndex - 1, true);
+        resetAutoplay();
+      }
+
+      function onDotClick(targetIndex) {
+        if (currentIndex >= N) {
+          track.style.transition = "none";
+          currentIndex = currentIndex % N;
+          const stepWidth = getStepWidth();
+          track.style.transform = "translateX(-" + (currentIndex * stepWidth) + "px)";
+          void track.offsetHeight;
+        }
+        goToSlide(targetIndex, true);
+        resetAutoplay();
+      }
+
+      // Snap seamless loop on transition completion
+      track.addEventListener("transitionend", (e) => {
+        if (e.target !== track) return;
+        if (currentIndex >= N) {
+          track.style.transition = "none";
+          currentIndex = currentIndex % N;
+          const stepWidth = getStepWidth();
+          track.style.transform = "translateX(-" + (currentIndex * stepWidth) + "px)";
+          void track.offsetHeight;
+        }
+      });
+
+      prevBtn.addEventListener("click", prevSlide);
+      nextBtn.addEventListener("click", nextSlide);
+
+      // Autoplay timer controls
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(nextSlide, AUTOPLAY_DELAY);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+      }
+
+      // Pause autoplay on mouse hover
+      const carouselContainer = track.closest(".testimonials-carousel-container") || track.parentElement;
+      if (carouselContainer) {
+        carouselContainer.addEventListener("mouseenter", stopAutoplay);
+        carouselContainer.addEventListener("mouseleave", startAutoplay);
+      }
+
+      // Touch / Swipe support for mobile devices
+      track.addEventListener("touchstart", (e) => {
+        stopAutoplay();
+        startX = e.touches[0].clientX;
+        currentX = startX;
+        isDragging = true;
+      }, { passive: true });
+
+      track.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        currentX = e.touches[0].clientX;
+      }, { passive: true });
+
+      track.addEventListener("touchend", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = currentX - startX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+        startAutoplay();
+      });
+
+      // Pause loop when browser tab is inactive to save CPU / battery
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      // Window resize handler (recalculate responsive positions)
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          goToSlide(currentIndex % N, false);
+        }, 100);
+      });
+
+      // Initialize
+      createDots();
+      goToSlide(0, false);
+      startAutoplay();
+    })();
+
+    // Our Trusted Partners Carousel Controller (Seamless Infinite Loop & 5s Auto-Scroll)
+    (function initPartnersCarousel() {
+      const track = document.getElementById("partnersTrack");
+      const prevBtn = document.getElementById("partnersPrev");
+      const nextBtn = document.getElementById("partnersNext");
+      const dotsContainer = document.getElementById("partnersDots");
+      if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+      const originalSlides = Array.from(track.querySelectorAll(".partners-slide"));
+      const totalSlides = originalSlides.length;
+      if (!totalSlides) return;
+
+      // Clone first slide to the end for seamless infinite forward looping
+      const firstSlideClone = originalSlides[0].cloneNode(true);
+      firstSlideClone.setAttribute("aria-hidden", "true");
+      track.appendChild(firstSlideClone);
+
+      let currentSlide = 0;
+      let autoplayTimer = null;
+      const AUTOPLAY_DELAY = 5000; // 5 second loop
+      let isDragging = false;
+      let startX = 0;
+      let currentX = 0;
+
+      function createDots() {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "partners-dot" + (i === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "Go to partners slide " + (i + 1));
+          dot.addEventListener("click", () => {
+            onDotClick(i);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        const activeIdx = ((currentSlide % totalSlides) + totalSlides) % totalSlides;
+        const dots = dotsContainer.querySelectorAll(".partners-dot");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === activeIdx);
+        });
+      }
+
+      function goToSlide(index, animate = true) {
+        currentSlide = index;
+
+        if (!animate) {
+          track.style.transition = "none";
+        } else {
+          track.style.transition = "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)";
+        }
+
+        track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+        updateDots();
+      }
+
+      function nextSlide() {
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentSlide + 1, true);
+        resetAutoplay();
+      }
+
+      function prevSlide() {
+        if (currentSlide <= 0) {
+          track.style.transition = "none";
+          currentSlide = totalSlides;
+          track.style.transform = "translateX(-" + (totalSlides * 100) + "%)";
+          void track.offsetHeight;
+        }
+        goToSlide(currentSlide - 1, true);
+        resetAutoplay();
+      }
+
+      function onDotClick(targetIndex) {
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+        goToSlide(targetIndex, true);
+        resetAutoplay();
+      }
+
+      // Snap seamless loop on transition completion
+      track.addEventListener("transitionend", (e) => {
+        if (e.target !== track) return;
+        if (currentSlide >= totalSlides) {
+          track.style.transition = "none";
+          currentSlide = 0;
+          track.style.transform = "translateX(0%)";
+          void track.offsetHeight;
+        }
+      });
+
+      prevBtn.addEventListener("click", prevSlide);
+      nextBtn.addEventListener("click", nextSlide);
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(nextSlide, AUTOPLAY_DELAY);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+      }
+
+      // Pause loop on mouse hover
+      const section = track.closest(".trusted-partners-section");
+      if (section) {
+        section.addEventListener("mouseenter", stopAutoplay);
+        section.addEventListener("mouseleave", startAutoplay);
+      }
+
+      // Touch / swipe support on mobile
+      track.addEventListener("touchstart", (e) => {
+        stopAutoplay();
+        startX = e.touches[0].clientX;
+        currentX = startX;
+        isDragging = true;
+      }, { passive: true });
+
+      track.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        currentX = e.touches[0].clientX;
+      }, { passive: true });
+
+      track.addEventListener("touchend", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = currentX - startX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+        startAutoplay();
+      });
+
+      // Pause loop when browser tab is inactive
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      // Initialize
+      createDots();
+      goToSlide(0, false);
+      startAutoplay();
+    })();
 
     // FAQ Accordion Toggle
     function toggleFaq(item) {
