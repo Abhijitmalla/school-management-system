@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class & Subject Management | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --teal-primary: #088395;
+      --teal-hover: #077180;
+      --class-blue: #0260a8;
+      --class-blue-hover: #024f8a;
+      --subject-teal: #057a85;
+      --subject-teal-hover: #04656e;
+      --navy: #0b1f3b;
+      --navy-light: #162a4d;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e2e8f0;
+      --bg-body: #f8fafc;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #ea580c;
+      --warning-bg: #ffedd5;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --purple: #8b5cf6;
+      --purple-bg: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(18, 43, 73, 0.05);
+      --shadow-lg: 0 10px 25px rgba(18, 43, 73, 0.08);
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================================
+       TOP HEADER BAR (Exact 8 Tabs Matching Admin Layout)
+       ======================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.03);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      color: #1d72f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: #1d72f2;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Top Navigation Tabs (Exact 8 Tabs) */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 6px;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    /* Active Tab for Class & Subject: Teal Pill */
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(8, 131, 149, 0.35);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 15px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #eef5ff;
+      color: var(--teal-primary);
+      border-color: #bfdbfe;
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+      border: 1px solid transparent;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+    }
+
+    .user-avatar-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .user-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .user-chevron {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Notification Dropdown */
+    .notif-dropdown {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      width: 300px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      display: none;
+      z-index: 200;
+    }
+
+    .notif-dropdown.show {
+      display: block;
+      animation: dropdownFade 0.2s ease;
+    }
+
+    @keyframes dropdownFade {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================
+       MAIN PAGE CONTAINER (Full Width, Normal Clean Layout)
+       ======================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 16px 24px 36px;
+      flex: 1;
+    }
+
+    /* ========================================================
+       1. TOP BANNER (assets/class-subject-admin-top.png)
+       ======================================================== */
+    .top-banner-card {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      background: transparent;
+      border: 1px solid #e2e8f0;
+    }
+
+    .top-banner-img {
+      width: 100%;
+      height: auto;
+      min-height: 130px;
+      max-height: 190px;
+      object-fit: cover;
+      object-position: center right;
+      display: block;
+    }
+
+    .banner-overlay-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 28px;
+      z-index: 2;
+      max-width: 65%;
+    }
+
+    .banner-3d-icon {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+      transition: transform 0.25s ease;
+    }
+
+    .banner-3d-icon:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .banner-text {
+      color: #ffffff;
+    }
+
+    .banner-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .banner-title .highlight {
+      color: #38bdf8;
+    }
+
+    .banner-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e0f2fe;
+      margin-top: 5px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ========================================================
+       2. 4 KPI STAT METRIC CARDS (Clean Normal Dashboard Cards)
+       ======================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: scale(1.05);
+    }
+
+    .stat-icon.purple {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .stat-icon.green {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .stat-icon.blue {
+      background: #eff6ff;
+      color: #0284c7;
+    }
+
+    .stat-icon.orange {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    /* ========================================================
+       3. SECTION CONTROLS ROW (Tabs on left, Action on right)
+       ======================================================== */
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      transition: all 0.15s ease;
+      user-select: none;
+      background: #ffffff;
+      color: #334155;
+    }
+
+    .section-tab-btn i {
+      font-size: 14px;
+    }
+
+    /* Class Tab Active State */
+    .section-tab-btn.tab-class.active {
+      background: var(--class-blue);
+      color: #ffffff;
+      border-color: var(--class-blue);
+      font-weight: 700;
+    }
+    .section-tab-btn.tab-class.active i {
+      color: #ffffff;
+    }
+    .section-tab-btn.tab-class:not(.active) i {
+      color: var(--class-blue);
+    }
+
+    /* Subject Tab Active State */
+    .section-tab-btn.tab-subject.active {
+      background: var(--subject-teal);
+      color: #ffffff;
+      border-color: var(--subject-teal);
+      font-weight: 700;
+    }
+    .section-tab-btn.tab-subject.active i {
+      color: #ffffff;
+    }
+    .section-tab-btn.tab-subject:not(.active) i {
+      color: var(--subject-teal);
+    }
+
+    .section-tab-btn:hover:not(.active) {
+      background: #f1f5fa;
+      border-color: #94a3b8;
+    }
+
+    /* Right Action Button (+ Add Class / + Add Subject) */
+    .add-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      background: var(--teal-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(8, 131, 149, 0.3);
+      transition: all 0.15s ease;
+    }
+
+    .add-action-btn:hover {
+      background: var(--teal-hover);
+    }
+
+    /* ========================================================
+       4. FILTER TOOLBAR (Standard Inputs, No Bubbly Shapes)
+       ======================================================== */
+    .filter-toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .filter-select-wrap {
+      position: relative;
+    }
+
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 0 32px 0 12px;
+      height: 38px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      min-width: 140px;
+      outline: none;
+      transition: border-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .filter-select:focus {
+      border-color: var(--teal-primary);
+      box-shadow: 0 0 0 2px rgba(8, 131, 149, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 0 14px 0 38px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      outline: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal-primary);
+      box-shadow: 0 0 0 2px rgba(8, 131, 149, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    /* ========================================================
+       5. MAIN TABLE CARD (Clean, Professional Admin Table)
+       ======================================================== */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    /* Dynamic Table Headers */
+    .data-table thead.header-class tr {
+      background: linear-gradient(90deg, #02548f 0%, #0369a1 100%);
+    }
+
+    .data-table thead.header-subject tr {
+      background: linear-gradient(90deg, #055b66 0%, #087f8c 100%);
+    }
+
+    .data-table th {
+      padding: 12px 16px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .data-table th.th-num {
+      width: 48px;
+      text-align: center;
+    }
+
+    .data-table th.th-actions {
+      text-align: center;
+      width: 110px;
+    }
+
+    .data-table tbody tr {
+      background: #ffffff;
+      transition: background-color 0.15s ease;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .data-table td {
+      padding: 11px 16px;
+      color: #1e293b;
+      vertical-align: middle;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .data-table td.td-num {
+      text-align: center;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table td.td-actions {
+      text-align: center;
+    }
+
+    /* Clean Elements (Normal subtle badges, not bulky capsules) */
+    .code-text {
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-badge.blue {
+      background: #eff6ff;
+      color: #0284c7;
+      border: 1px solid #dbeafe;
+    }
+
+    .pill-badge.blue i {
+      font-size: 11px;
+    }
+
+    .pill-badge.purple {
+      background: #faf5ff;
+      color: #9333ea;
+      border: 1px solid #f3e8ff;
+    }
+
+    .pill-badge.purple i {
+      font-size: 11px;
+    }
+
+    /* Teacher Column */
+    .teacher-col {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .teacher-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .teacher-name {
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    /* Subject Column */
+    .subject-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .subject-icon {
+      font-size: 13px;
+      color: #0284c7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+    }
+
+    /* Status Indicators */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pill.active {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.inactive {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Action Buttons (View, Edit, Delete) */
+    .actions-flex {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn-view {
+      background: #eff6ff;
+      color: #0284c7;
+    }
+
+    .action-btn-view:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .action-btn-edit {
+      background: #eff6ff;
+      color: #0284c7;
+    }
+
+    .action-btn-edit:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .action-btn-del {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .action-btn-del:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Table Footer & Pagination */
+    .table-footer {
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 500;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .page-btn:hover:not(.disabled):not(.active) {
+      background: #f1f5fa;
+      border-color: #cbd5e1;
+      color: var(--teal-primary);
+    }
+
+    .page-btn.active.class-mode {
+      background: var(--class-blue);
+      border-color: var(--class-blue);
+      color: #ffffff;
+    }
+
+    .page-btn.active.subject-mode {
+      background: var(--subject-teal);
+      border-color: var(--subject-teal);
+      color: #ffffff;
+    }
+
+    .page-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      padding: 0 4px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       MODALS (Add, Edit, View, Delete)
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(20px) scale(0.97); }
+      to { transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header.class-header {
+      background: linear-gradient(90deg, #02548f 0%, #0369a1 100%);
+    }
+
+    .modal-header.subject-header {
+      background: linear-gradient(90deg, #055b66 0%, #087f8c 100%);
+    }
+
+    .modal-header.danger-header {
+      background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      border-color: var(--teal-primary);
+      box-shadow: 0 0 0 3px rgba(8, 131, 149, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5fa;
+    }
+
+    .btn-primary {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--teal-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(8, 131, 149, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-danger {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Details Card Grid in View Modal */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .details-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .details-item-full {
+      grid-column: 1 / -1;
+    }
+
+    .details-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .details-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      animation: toastIn 0.25s ease, toastOut 0.25s ease 2.75s forwards;
+    }
+
+    .toast i {
+      color: #38bdf8;
+      font-size: 15px;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(12px); }
+    }
+
+    /* ========================================================
+       RESPONSIVE DESIGN
+       ======================================================== */
+    @media (max-width: 1080px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .banner-overlay-content {
+        max-width: 80%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 8px 16px;
+      }
+      .top-nav-tabs {
+        display: none;
+      }
+      .top-nav-tabs.mobile-open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+      }
+      .top-nav-tabs.mobile-open .top-tab {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      .mobile-tabs-toggle {
+        display: flex;
+      }
+      .header-actions {
+        gap: 8px;
+      }
+      .user-info {
+        display: none;
+      }
+      .page-container {
+        padding: 14px;
+      }
+      .top-banner-card {
+        min-height: 154px;
+      }
+      .top-banner-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, rgba(4, 25, 48, 0.88) 0%, rgba(4, 25, 48, 0.72) 58%, rgba(4, 25, 48, 0.18) 100%);
+        pointer-events: none;
+      }
+      .top-banner-img {
+        height: 154px;
+        min-height: 0;
+        max-height: none;
+        object-fit: cover;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .banner-overlay-content {
+        max-width: 100%;
+        gap: 10px;
+        padding: 0 14px;
+      }
+      .banner-title {
+        font-size: 20px;
+      }
+      .banner-subtitle {
+        font-size: 12px;
+      }
+      .banner-3d-icon {
+        width: 52px;
+        height: 52px;
+      }
+      .section-header-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tab-pills-wrap {
+        width: 100%;
+      }
+      .section-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .add-action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .filter-toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .filter-select-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+      .filter-select {
+        width: 100%;
+        min-width: 0;
+      }
+      .search-input-wrap {
+        min-width: 0;
+      }
+      .table-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .table-responsive {
+        overflow: visible;
+      }
+      .data-table {
+        display: block;
+        min-width: 0;
+      }
+      .data-table thead {
+        display: none;
+      }
+      .data-table tbody {
+        display: grid;
+        gap: 10px;
+        padding: 10px;
+      }
+      .data-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+        padding: 6px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+      }
+      .data-table tbody tr:hover {
+        background: #ffffff;
+      }
+      .data-table td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        min-width: 0;
+        padding: 9px 2px;
+        border-bottom: 0;
+        overflow-wrap: anywhere;
+      }
+      .data-table td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.35px;
+        text-transform: uppercase;
+      }
+      .data-table td.td-num {
+        display: none;
+      }
+      .data-table td.td-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid #edf2f7;
+      }
+      .data-table td[colspan] {
+        grid-column: 1 / -1;
+        display: block;
+        text-align: center;
+      }
+      .data-table td[colspan]::before {
+        display: none;
+      }
+      .modal-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 12px;
+      }
+      .modal-card {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 24px);
+        margin: auto 0;
+      }
+      .modal-body {
+        min-height: 0;
+        flex: 1 1 auto;
+        max-height: none;
+        overflow-y: auto;
+      }
+      .modal-footer {
+        flex-shrink: 0;
+      }
+      .toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+      .toast {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-header {
+        padding: 8px 12px;
+      }
+      .brand-section {
+        gap: 7px;
+      }
+      .brand-title,
+      .brand-sub {
+        font-size: 13px;
+      }
+      .mobile-tabs-toggle,
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .page-container {
+        padding: 12px;
+      }
+      .top-banner-card,
+      .top-banner-img {
+        min-height: 142px;
+        height: 142px;
+      }
+      .banner-overlay-content {
+        padding: 0 12px;
+      }
+      .banner-3d-icon {
+        width: 42px;
+        height: 42px;
+      }
+      .banner-title {
+        font-size: 17px;
+      }
+      .banner-subtitle {
+        font-size: 11px;
+        line-height: 1.35;
+      }
+      .stats-grid {
+        gap: 8px;
+      }
+      .stat-card {
+        min-width: 0;
+        gap: 9px;
+        padding: 12px 10px;
+      }
+      .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+      }
+      .stat-label {
+        font-size: 11px;
+      }
+      .stat-value {
+        font-size: 21px;
+      }
+      .section-header-row {
+        gap: 10px;
+      }
+      .section-tab-btn {
+        min-width: 0;
+        min-height: 44px;
+        gap: 6px;
+        padding: 8px 6px;
+        font-size: 11px;
+      }
+      .filter-label {
+        font-size: 12px;
+      }
+      .filter-select,
+      .search-input {
+        font-size: 16px;
+      }
+      .table-footer {
+        padding: 12px;
+      }
+      .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .modal-body {
+        padding: 16px;
+      }
+      .form-row,
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-footer {
+        padding: 12px 16px;
+      }
+      .btn-secondary,
+      .btn-primary,
+      .btn-danger {
+        flex: 1;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR (Exact 8 Tabs Matching Mockup)
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="School Management System">
+      <div class="brand-logo-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (8 Tabs) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="student-management.html" class="top-tab" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab active" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="attendance.html" class="top-tab" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="exam-result.html" class="top-tab" title="Examination & Results">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Examination & Results</span>
+      </a>
+      <a href="timetable-admin.html" class="top-tab" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Header Actions (Notification + User Profile + Mobile Toggle) -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" onclick="toggleNotifications()" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+      <!-- Notification Dropdown -->
+      <div class="notif-dropdown" id="notifDropdown">
+        <div style="font-weight: 700; font-size: 13px; color: #0b1f3b; margin-bottom: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;">
+          Notifications
+        </div>
+        <div style="font-size: 12px; color: #475569; padding: 6px 0; border-bottom: 1px solid #f8fafc;">
+          <i class="fa-solid fa-circle-check" style="color:#10b981; margin-right:6px;"></i> Class 1 syllabus updated.
+        </div>
+        <div style="font-size: 12px; color: #475569; padding: 6px 0;">
+          <i class="fa-solid fa-book-open" style="color:#0284c7; margin-right:6px;"></i> New subject Computer Science assigned.
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn">
+        <div class="user-avatar-wrap">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+            <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin <i class="fa-solid fa-chevron-down user-chevron"></i></span>
+        </div>
+      </div>
+
+      <button class="mobile-tabs-toggle" id="mobileTabsToggle" onclick="toggleMobileNav()" title="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. TOP BANNER (assets/class-subject-admin-top.png) -->
+    <section class="top-banner-card">
+      <img 
+        src="../assets/class-subject-admin-top.png" 
+        alt="Class & Subject Management Banner" 
+        class="top-banner-img"
+        onerror="this.onerror=null; this.src='assets/class-subject-admin-top.png';"
+      >
+
+      <!-- Banner Overlay: 3D Books Icon + Text -->
+      <div class="banner-overlay-content">
+        <div class="banner-3d-icon" id="banner3dIcon">
+          <!-- 3D Stack of Books SVG -->
+          <svg viewBox="0 0 100 85" width="76" height="70">
+            <defs>
+              <filter id="bookDropShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity="0.3"/>
+              </filter>
+            </defs>
+            <!-- Bottom Book (Blue) -->
+            <g transform="translate(0, 36)" filter="url(#bookDropShadow)">
+              <polygon points="12,18 48,34 88,18 52,2" fill="#3b82f6"/>
+              <polygon points="12,18 12,28 48,44 48,34" fill="#1d4ed8"/>
+              <polygon points="48,34 48,44 88,28 88,18" fill="#f8fafc"/>
+              <line x1="50" y1="36" x2="86" y2="20" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="39" x2="86" y2="23" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="42" x2="86" y2="26" stroke="#cbd5e1" stroke-width="0.8"/>
+            </g>
+            <!-- Middle Book (Cyan) -->
+            <g transform="translate(0, 18)" filter="url(#bookDropShadow)">
+              <polygon points="12,18 48,34 88,18 52,2" fill="#06b6d4"/>
+              <polygon points="12,18 12,28 48,44 48,34" fill="#0891b2"/>
+              <polygon points="48,34 48,44 88,28 88,18" fill="#f8fafc"/>
+              <line x1="50" y1="36" x2="86" y2="20" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="39" x2="86" y2="23" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="42" x2="86" y2="26" stroke="#cbd5e1" stroke-width="0.8"/>
+            </g>
+            <!-- Top Book (Purple) -->
+            <g transform="translate(0, 0)" filter="url(#bookDropShadow)">
+              <polygon points="12,18 48,34 88,18 52,2" fill="#8b5cf6"/>
+              <polygon points="12,18 12,28 48,44 48,34" fill="#6d28d9"/>
+              <polygon points="48,34 48,44 88,28 88,18" fill="#f8fafc"/>
+              <line x1="50" y1="36" x2="86" y2="20" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="39" x2="86" y2="23" stroke="#cbd5e1" stroke-width="0.8"/>
+              <line x1="50" y1="42" x2="86" y2="26" stroke="#cbd5e1" stroke-width="0.8"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="banner-text">
+          <h1 class="banner-title">Class &amp; Subject <span class="highlight">Management</span></h1>
+          <p class="banner-subtitle" id="bannerSubtitle">Manage classes and subjects in one place. Create, update and organize easily.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 4 KPI STAT METRIC CARDS (Dynamic per tab) -->
+    <section class="stats-grid" id="statsGrid">
+      <!-- Injected by JavaScript -->
+    </section>
+
+    <!-- 3. SECTION CONTROLS ROW -->
+    <div class="section-header-row">
+      <div class="tab-pills-wrap">
+        <!-- Class Management Tab Button -->
+        <button 
+          type="button" 
+          class="section-tab-btn tab-class active" 
+          id="tabClassBtn" 
+          onclick="switchTab('class')"
+        >
+          <i class="fa-solid fa-school"></i>
+          <span>Class Management</span>
+        </button>
+
+        <!-- Subject Management Tab Button -->
+        <button 
+          type="button" 
+          class="section-tab-btn tab-subject" 
+          id="tabSubjectBtn" 
+          onclick="switchTab('subject')"
+        >
+          <i class="fa-solid fa-book-open"></i>
+          <span>Subject Management</span>
+        </button>
+      </div>
+
+      <!-- Right Action Button -->
+      <button 
+        type="button" 
+        class="add-action-btn" 
+        id="addActionBtn" 
+        onclick="openAddModal()"
+      >
+        <i class="fa-solid fa-plus"></i>
+        <span id="addBtnText">Add Class</span>
+      </button>
+    </div>
+
+    <!-- 4. FILTER TOOLBAR -->
+    <div class="filter-toolbar-row">
+      <!-- Class Filter -->
+      <div class="filter-group">
+        <label class="filter-label" for="filterClass">Class:</label>
+        <div class="filter-select-wrap">
+          <select class="filter-select" id="filterClass" onchange="handleFilterChange()">
+            <option value="all">All Classes</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </div>
+      </div>
+
+      <!-- Status Filter (Subject Tab view) -->
+      <div class="filter-group" id="statusFilterGroup" style="display: none;">
+        <label class="filter-label" for="filterStatus">Status:</label>
+        <div class="filter-select-wrap">
+          <select class="filter-select" id="filterStatus" onchange="handleFilterChange()">
+            <option value="all">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          class="search-input" 
+          id="searchInput" 
+          placeholder="Search by class name, class code or teacher..." 
+          oninput="handleSearchInput()"
+        >
+      </div>
+    </div>
+
+    <!-- 5. MAIN DATA TABLE CARD -->
+    <section class="table-card">
+      <div class="table-responsive">
+        <table class="data-table" id="dataTable">
+          <thead id="tableHead" class="header-class">
+            <!-- Injected by JavaScript -->
+          </thead>
+          <tbody id="tableBody">
+            <!-- Injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table Footer & Pagination -->
+      <div class="table-footer">
+        <div class="footer-count" id="footerCount">
+          Showing 1 to 5 of 12 classes
+        </div>
+
+        <div class="pagination-controls" id="paginationControls">
+          <!-- Injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       MODALS
+       ======================================================== -->
+
+  <!-- 1. Add / Edit Class Modal -->
+  <div class="modal-overlay" id="classModal">
+    <div class="modal-card">
+      <div class="modal-header class-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-school"></i>
+          <span id="classModalTitle">Add New Class</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('classModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="classForm" onsubmit="handleSaveClass(event)">
+        <div class="modal-body">
+          <input type="hidden" id="classEditId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="classNameInput">Class Name *</label>
+              <input type="text" class="form-control" id="classNameInput" placeholder="e.g. Class 6" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="classSectionInput">Section *</label>
+              <select class="form-control" id="classSectionInput" required>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+                <option value="E">Section E</option>
+                <option value="All">All Sections (A, B, C)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="classCodeInput">Class Code *</label>
+              <input type="text" class="form-control" id="classCodeInput" placeholder="e.g. CLS006" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="classTeacherInput">Class Teacher *</label>
+              <select class="form-control" id="classTeacherInput" required>
+                <option value="">Loading teachers...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="classSubjectsInput">Total Subjects</label>
+              <input type="number" class="form-control" id="classSubjectsInput" value="6" min="1" max="20">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="classStudentsInput">Total Students</label>
+              <input type="number" class="form-control" id="classStudentsInput" value="40" min="1" max="100">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="classStatusInput">Status</label>
+            <select class="form-control" id="classStatusInput">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('classModal')">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveClassBtn">Save Class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Subject Modal -->
+  <div class="modal-overlay" id="subjectModal">
+    <div class="modal-card">
+      <div class="modal-header subject-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-book-open"></i>
+          <span id="subjectModalTitle">Add New Subject</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('subjectModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="subjectForm" onsubmit="handleSaveSubject(event)">
+        <div class="modal-body">
+          <input type="hidden" id="subjectEditId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subjectNameInput">Subject Name *</label>
+              <input type="text" class="form-control" id="subjectNameInput" placeholder="e.g. Mathematics" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subjectCodeInput">Subject Code *</label>
+              <input type="text" class="form-control" id="subjectCodeInput" placeholder="e.g. SUB006" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subjectClassInput">Class *</label>
+              <select class="form-control" id="subjectClassInput" required>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subjectSectionInput">Section *</label>
+              <select class="form-control" id="subjectSectionInput" required>
+                <option value="All">All Sections (A, B, C)</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+                <option value="E">Section E</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subjectTeacherInput">Assigned Teacher *</label>
+              <select class="form-control" id="subjectTeacherInput" required>
+                <option value="Neha Sharma">Neha Sharma (Mathematics)</option>
+                <option value="Rohit Kumar">Rohit Kumar (Science)</option>
+                <option value="Priya Singh">Priya Singh (English)</option>
+                <option value="Amit Verma">Amit Verma (Social Science)</option>
+                <option value="Sneha Patel">Sneha Patel (Computer Science)</option>
+                <option value="Deepak Sahoo">Deepak Sahoo (Hindi)</option>
+                <option value="Mitali Nayak">Mitali Nayak (Science)</option>
+                <option value="Kunal Rout">Kunal Rout (Arts)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subjectIconInput">Subject Icon</label>
+              <select class="form-control" id="subjectIconInput">
+                <option value="math">√x Math</option>
+                <option value="science">⚗️ Science</option>
+                <option value="english">📖 English</option>
+                <option value="social">👥 Social Science</option>
+                <option value="computer">💻 Computer</option>
+                <option value="art">🎨 Art &amp; Craft</option>
+                <option value="language">🌐 Language</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subjectStatusInput">Status</label>
+            <select class="form-control" id="subjectStatusInput">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('subjectModal')">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveSubjectBtn">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. View Details Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-card">
+      <div class="modal-header" id="viewModalHeader">
+        <div class="modal-title">
+          <i class="fa-solid fa-circle-info"></i>
+          <span id="viewModalTitle">Record Details</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('viewModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="viewModalBody">
+        <!-- Injected by JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('viewModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-card">
+      <div class="modal-header danger-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Delete Confirmation</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('deleteModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #334155; margin-bottom: 8px;">
+          Are you sure you want to delete <strong id="deleteItemName" style="color:#dc2626;"></strong>?
+        </p>
+        <p style="font-size: 12.5px; color: #64748b;">
+          This action cannot be undone and will remove all associated links.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmDeleteBtn" onclick="executeDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================
+       JAVASCRIPT DATA & LOGIC
+       ======================================================== -->
+  <script>
+    /* Teacher Avatar Registry */
+    const TEACHER_PHOTOS = {
+      'Neha Sharma': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=faces',
+      'Rohit Kumar': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces',
+      'Priya Singh': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces',
+      'Amit Verma': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces',
+      'Sneha Patel': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
+      'Deepak Sahoo': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces',
+      'Mitali Nayak': 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=faces',
+      'Kunal Rout': 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces'
+    };
+
+    function getTeacherPhoto(name) {
+      return TEACHER_PHOTOS[name] || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop&crop=faces';
+    }
+
+    /* 1. Classes loaded from the backend API */
+    let classesData = [];
+    let classesApiLoading = false;
+    let classesApiError = '';
+
+    /* 2. Subjects loaded from the backend API */
+    let subjectsData = [];
+    let subjectsApiLoading = false;
+    let subjectsApiError = '';
+
+    /* Application State */
+    let currentTab = 'class'; // 'class' or 'subject'
+    let currentPage = 1;
+    const itemsPerPage = 5;
+    let searchQuery = '';
+    let selectedClassFilter = 'all';
+    let selectedStatusFilter = 'all';
+    let deleteTarget = { type: null, id: null, name: '' };
+
+    /* Subject Icon Helper */
+    function renderSubjectIcon(iconType) {
+      switch (iconType) {
+        case 'math':
+          return '<span class="subject-icon" title="Mathematics" style="font-weight:800; font-size:13px; font-family:serif;">√x</span>';
+        case 'science':
+          return '<span class="subject-icon" title="Science"><i class="fa-solid fa-flask"></i></span>';
+        case 'english':
+          return '<span class="subject-icon" title="English"><i class="fa-solid fa-book-open"></i></span>';
+        case 'social':
+          return '<span class="subject-icon" title="Social Science"><i class="fa-solid fa-users"></i></span>';
+        case 'computer':
+          return '<span class="subject-icon" title="Computer Science"><i class="fa-solid fa-laptop-code"></i></span>';
+        case 'art':
+          return '<span class="subject-icon" title="Arts"><i class="fa-solid fa-palette"></i></span>';
+        case 'language':
+          return '<span class="subject-icon" title="Language"><i class="fa-solid fa-language"></i></span>';
+        default:
+          return '<span class="subject-icon"><i class="fa-solid fa-book"></i></span>';
+      }
+    }
+
+    const CLASSES_API_URL = 'http://localhost:5000/api/classes';
+    const SUBJECTS_API_URL = 'http://localhost:5000/api/subjects';
+    const TEACHERS_API_URL = 'http://localhost:5000/api/teachers';
+    let classTeachers = [];
+
+    function renderClassTeacherOptions(selectedTeacher = '') {
+      const select = document.getElementById('classTeacherInput');
+      if (!select) return;
+      select.innerHTML = '';
+      select.add(new Option('Select a class teacher', ''));
+
+      const availableNames = new Set();
+      classTeachers.forEach(teacher => {
+        if (!teacher.name) return;
+        const details = [teacher.department, teacher.subject].filter(Boolean).join(' · ');
+        select.add(new Option(
+          details ? `${teacher.name} (${details})` : teacher.name,
+          teacher.name
+        ));
+        availableNames.add(teacher.name);
+      });
+
+      if (selectedTeacher && !availableNames.has(selectedTeacher)) {
+        select.add(new Option(`${selectedTeacher} (currently assigned)`, selectedTeacher));
+      }
+
+      select.value = selectedTeacher || (classTeachers.length ? classTeachers[0].name : '');
+    }
+
+    function renderSubjectTeacherOptions(selectedTeacher = '') {
+      const select = document.getElementById('subjectTeacherInput');
+      if (!select) return;
+      select.innerHTML = '';
+      select.add(new Option('Select assigned teacher', ''));
+
+      const availableNames = new Set();
+      classTeachers.forEach(teacher => {
+        if (!teacher.name) return;
+        const details = [teacher.department, teacher.subject].filter(Boolean).join(' · ');
+        select.add(new Option(
+          details ? `${teacher.name} (${details})` : teacher.name,
+          teacher.name
+        ));
+        availableNames.add(teacher.name);
+      });
+
+      if (selectedTeacher && !availableNames.has(selectedTeacher)) {
+        select.add(new Option(`${selectedTeacher} (currently assigned)`, selectedTeacher));
+      }
+
+      select.value = selectedTeacher || (classTeachers.length ? classTeachers[0].name : '');
+    }
+
+    async function loadClassTeachersFromApi() {
+      const select = document.getElementById('classTeacherInput');
+      try {
+        const token = (await getAuthToken().catch(() => '')) || '';
+        const headers = token ? { Authorization: `Bearer ${token}` } : {};
+        const firstResponse = await fetch(`${TEACHERS_API_URL}?limit=100&page=1`, { headers });
+        const firstResult = await firstResponse.json();
+
+        if (firstResponse.status === 401) {
+          sessionStorage.removeItem('adminToken');
+          localStorage.removeItem('adminToken');
+        }
+        if (!firstResponse.ok || !firstResult.success || !Array.isArray(firstResult.teachers) ||
+          !Number.isFinite(Number(firstResult.pages)) || Number(firstResult.pages) < 1) {
+          throw new Error(firstResult.message || 'Teacher API request failed');
+        }
+
+        const teachers = [...firstResult.teachers];
+        for (let page = 2; page <= Number(firstResult.pages); page += 1) {
+          const response = await fetch(`${TEACHERS_API_URL}?limit=100&page=${page}`, { headers });
+          const result = await response.json();
+          if (response.ok && result.success && Array.isArray(result.teachers)) {
+            teachers.push(...result.teachers);
+          }
+        }
+
+        classTeachers = teachers
+          .filter(teacher => typeof teacher.name === 'string' && teacher.name.trim())
+          .map(teacher => ({
+            name: teacher.name.trim(),
+            department: String(teacher.department || ''),
+            subject: String(teacher.subject || '')
+          }));
+
+        const selectedClassTeacher = select ? select.value : '';
+        renderClassTeacherOptions(selectedClassTeacher);
+
+        const subSelect = document.getElementById('subjectTeacherInput');
+        const selectedSubTeacher = subSelect ? subSelect.value : '';
+        renderSubjectTeacherOptions(selectedSubTeacher);
+
+        if (classTeachers.length === 0 && select) {
+          select.options[0].textContent = 'No teachers found';
+        }
+      } catch (error) {
+        console.error('Unable to load class teachers from the API:', error);
+        classTeachers = [];
+        if (select) {
+          renderClassTeacherOptions(select.value);
+        }
+        const subSelect = document.getElementById('subjectTeacherInput');
+        if (subSelect) {
+          renderSubjectTeacherOptions(subSelect.value);
+        }
+      }
+    }
+
+    /* Admin Auth Token Helper */
+    async function getAuthToken() {
+      let token = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
+      if (token && token !== 'undefined' && token !== 'null') return token;
+
+      try {
+        const loginRes = await fetch('http://localhost:5000/api/school-admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: 'admin@school.com', password: 'Admin@123' })
+        });
+        const loginData = await loginRes.json();
+        if (loginData.success && loginData.token) {
+          sessionStorage.setItem('adminToken', loginData.token);
+          return loginData.token;
+        }
+      } catch (err) {
+        console.warn('Auto-login attempt failed:', err.message);
+      }
+      return '';
+    }
+
+    /* Update Class Filter Dropdowns dynamically */
+    function updateClassFilterOptions() {
+      const select = document.getElementById('filterClass');
+      const subjectClassSelect = document.getElementById('subjectClassInput');
+
+      const classNames = Array.from(new Set([
+        ...classesData.map(c => c.name),
+        ...subjectsData.map(s => s.class)
+      ])).filter(Boolean).sort((a, b) => {
+        const numA = parseInt(a.replace(/\D/g, ''), 10) || 0;
+        const numB = parseInt(b.replace(/\D/g, ''), 10) || 0;
+        return numA - numB || a.localeCompare(b);
+      });
+
+      if (select) {
+        const currentVal = select.value;
+        let optionsHtml = '<option value="all">All Classes</option>';
+        classNames.forEach(cName => {
+          optionsHtml += `<option value="${escapeHtml(cName)}">${escapeHtml(cName)}</option>`;
+        });
+        select.innerHTML = optionsHtml;
+        if (currentVal && (currentVal === 'all' || classNames.some(cn => cn.toLowerCase() === currentVal.toLowerCase()))) {
+          select.value = currentVal;
+        } else {
+          select.value = 'all';
+        }
+      }
+
+      if (subjectClassSelect) {
+        const subCurrentVal = subjectClassSelect.value;
+        const availableClasses = classesData.length ? classesData.map(c => c.name) : classNames;
+        const uniqueClasses = Array.from(new Set(availableClasses));
+        let subOptionsHtml = '';
+        uniqueClasses.forEach(cName => {
+          subOptionsHtml += `<option value="${escapeHtml(cName)}">${escapeHtml(cName)}</option>`;
+        });
+        if (uniqueClasses.length > 0) {
+          subjectClassSelect.innerHTML = subOptionsHtml;
+          if (subCurrentVal && uniqueClasses.some(uc => uc.toLowerCase() === subCurrentVal.toLowerCase())) {
+            subjectClassSelect.value = subCurrentVal;
+          }
+        }
+      }
+    }
+
+    /* Load classes from backend MySQL API */
+    async function loadClassesFromApi() {
+      classesApiLoading = true;
+      classesApiError = '';
+      renderKPIs();
+      renderTable();
+
+      try {
+        const token = (await getAuthToken().catch(() => '')) || '';
+        const headers = token ? { Authorization: `Bearer ${token}` } : {};
+        const res = await fetch(CLASSES_API_URL, { headers });
+        const result = await res.json();
+        if (!res.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error(result.message || 'Class API request failed');
+        }
+
+        classesData = result.data.map(classRecord => ({
+          id: classRecord.id,
+          name: String(classRecord.name || '').trim().replace(/^class\b/i, 'Class'),
+          section: String(classRecord.section || 'A'),
+          code: String(classRecord.code || classRecord.class_code || ''),
+          teacher: String(classRecord.teacher || ''),
+          subjects: Number(classRecord.subjects) || 0,
+          students: Number(classRecord.students) || 0,
+          status: String(classRecord.status || 'Active').toLowerCase() === 'inactive' ? 'Inactive' : 'Active'
+        }));
+        updateClassFilterOptions();
+      } catch (error) {
+        console.error('Could not fetch classes from the API:', error);
+        classesData = [];
+        classesApiError = error.message || 'Class API request failed';
+      } finally {
+        classesApiLoading = false;
+        renderKPIs();
+        renderTable();
+      }
+    }
+
+    /* Load subjects from backend MySQL API */
+    async function loadSubjectsFromApi() {
+      subjectsApiLoading = true;
+      subjectsApiError = '';
+      renderKPIs();
+      renderTable();
+
+      try {
+        const token = (await getAuthToken().catch(() => '')) || '';
+        const headers = token ? { Authorization: `Bearer ${token}` } : {};
+        const res = await fetch(SUBJECTS_API_URL, { headers });
+        const result = await res.json();
+        if (!res.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error(result.message || 'Subject API request failed');
+        }
+
+        subjectsData = result.data.map(subRecord => ({
+          id: subRecord.id,
+          name: String(subRecord.name || '').trim(),
+          code: String(subRecord.code || ''),
+          class: String(subRecord.class || subRecord.class_name || 'Class 1'),
+          section: String(subRecord.section || 'All'),
+          icon: String(subRecord.icon || 'math'),
+          teacher: String(subRecord.teacher || ''),
+          status: String(subRecord.status || 'Active').toLowerCase() === 'inactive' ? 'Inactive' : 'Active'
+        }));
+        updateClassFilterOptions();
+      } catch (error) {
+        console.error('Could not fetch subjects from the API:', error);
+        subjectsData = [];
+        subjectsApiError = error.message || 'Subject API request failed';
+      } finally {
+        subjectsApiLoading = false;
+        renderKPIs();
+        renderTable();
+      }
+    }
+
+    /* Initialize Application */
+    function initApp() {
+      renderKPIs();
+      renderTable();
+      loadClassesFromApi();
+      loadSubjectsFromApi();
+      loadClassTeachersFromApi();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    /* Switch Tabs ('class' vs 'subject') */
+    function switchTab(tab) {
+      if (currentTab === tab) return;
+      currentTab = tab;
+      currentPage = 1;
+      searchQuery = '';
+      selectedClassFilter = 'all';
+      selectedStatusFilter = 'all';
+
+      // Reset filter inputs
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterClass').value = 'all';
+      const statusSelect = document.getElementById('filterStatus');
+      if (statusSelect) statusSelect.value = 'all';
+
+      // Update Tab Pill Buttons
+      const tabClassBtn = document.getElementById('tabClassBtn');
+      const tabSubjectBtn = document.getElementById('tabSubjectBtn');
+      const addBtnText = document.getElementById('addBtnText');
+      const searchInput = document.getElementById('searchInput');
+      const statusFilterGroup = document.getElementById('statusFilterGroup');
+      const bannerSubtitle = document.getElementById('bannerSubtitle');
+
+      if (tab === 'class') {
+        tabClassBtn.classList.add('active');
+        tabSubjectBtn.classList.remove('active');
+        addBtnText.textContent = 'Add Class';
+        searchInput.placeholder = 'Search by class name, class code or teacher...';
+        statusFilterGroup.style.display = 'none';
+        bannerSubtitle.textContent = 'Manage classes and subjects in one place. Create, update and organize easily.';
+      } else {
+        tabSubjectBtn.classList.add('active');
+        tabClassBtn.classList.remove('active');
+        addBtnText.textContent = 'Add Subject';
+        searchInput.placeholder = 'Search by subject name or code...';
+        statusFilterGroup.style.display = 'flex';
+        bannerSubtitle.textContent = 'Manage classes and subjects in your school.';
+      }
+
+      renderKPIs();
+      renderTable();
+    }
+
+    /* Render KPI Stat Cards */
+    function renderKPIs() {
+      const statsGrid = document.getElementById('statsGrid');
+      let html = '';
+
+      if (currentTab === 'class') {
+        // Class View KPIs
+        const totalClasses = classesData.length;
+        const totalSubjects = subjectsData.length;
+        const activeRecords = classesData.filter(c => c.status === 'Active').length + 
+                              subjectsData.filter(s => s.status === 'Active').length;
+        const inactiveRecords = classesData.filter(c => c.status === 'Inactive').length + 
+                                subjectsData.filter(s => s.status === 'Inactive').length;
+
+        html = `
+          <!-- Card 1: Total Classes (Purple) -->
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Classes</span>
+              <span class="stat-value">${totalClasses}</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Total Subjects (Green) -->
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Subjects</span>
+              <span class="stat-value">${totalSubjects}</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Active Records (Blue) -->
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Active Records</span>
+              <span class="stat-value">${activeRecords}</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Inactive Records (Orange) -->
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fa-solid fa-pause"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Inactive Records</span>
+              <span class="stat-value">${inactiveRecords}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        // Subject View KPIs
+        const totalSubjects = subjectsData.length;
+        const activeSubjects = subjectsData.filter(s => s.status === 'Active').length;
+        const inactiveSubjects = subjectsData.filter(s => s.status === 'Inactive').length;
+        const totalClasses = classesData.length;
+
+        html = `
+          <!-- Card 1: Total Subjects (Purple) -->
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Subjects</span>
+              <span class="stat-value">${totalSubjects}</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Active Subjects (Green) -->
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Active Subjects</span>
+              <span class="stat-value">${activeSubjects}</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Inactive Subjects (Orange) -->
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fa-solid fa-pause"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Inactive Subjects</span>
+              <span class="stat-value">${inactiveSubjects}</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Total Classes (Blue) -->
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Classes</span>
+              <span class="stat-value">${totalClasses}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      statsGrid.innerHTML = html;
+    }
+
+    /* Get Filtered Data */
+    function getFilteredData() {
+      if (currentTab === 'class') {
+        return classesData.filter(item => {
+          // Class Filter
+          if (selectedClassFilter !== 'all' && item.name.toLowerCase() !== selectedClassFilter.toLowerCase()) {
+            return false;
+          }
+          // Search query
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const matchName = item.name.toLowerCase().includes(q);
+            const matchCode = item.code.toLowerCase().includes(q);
+            const matchTeacher = item.teacher.toLowerCase().includes(q);
+            const matchSection = item.section ? (item.section.toLowerCase().includes(q) || ('section ' + item.section.toLowerCase()).includes(q)) : false;
+            if (!matchName && !matchCode && !matchTeacher && !matchSection) return false;
+          }
+          return true;
+        });
+      } else {
+        return subjectsData.filter(item => {
+          // Class Filter
+          if (selectedClassFilter !== 'all' && item.class.toLowerCase() !== selectedClassFilter.toLowerCase()) {
+            return false;
+          }
+          // Status Filter
+          if (selectedStatusFilter !== 'all' && item.status.toLowerCase() !== selectedStatusFilter.toLowerCase()) {
+            return false;
+          }
+          // Search query
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const matchName = item.name.toLowerCase().includes(q);
+            const matchCode = item.code.toLowerCase().includes(q);
+            const matchTeacher = item.teacher.toLowerCase().includes(q);
+            const matchSection = item.section ? (item.section.toLowerCase().includes(q) || ('section ' + item.section.toLowerCase()).includes(q)) : false;
+            if (!matchName && !matchCode && !matchTeacher && !matchSection) return false;
+          }
+          return true;
+        });
+      }
+    }
+
+    /* Render Main Table */
+    function renderTable() {
+      const tableHead = document.getElementById('tableHead');
+      const tableBody = document.getElementById('tableBody');
+      const footerCount = document.getElementById('footerCount');
+      const paginationControls = document.getElementById('paginationControls');
+
+      const data = getFilteredData();
+      const totalItems = data.length;
+      const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+      const pageData = data.slice(startIndex, endIndex);
+
+      // Render Table Headers
+      if (currentTab === 'class') {
+        tableHead.className = 'header-class';
+        tableHead.innerHTML = `
+          <tr>
+            <th class="th-num">#</th>
+            <th>Class Name</th>
+            <th>Class Code</th>
+            <th>Section</th>
+            <th>Class Teacher</th>
+            <th>Total Subjects</th>
+            <th>Total Students</th>
+            <th>Status</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        `;
+      } else {
+        tableHead.className = 'header-subject';
+        tableHead.innerHTML = `
+          <tr>
+            <th class="th-num">#</th>
+            <th>Subject Name</th>
+            <th>Subject Code</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Assigned Teacher</th>
+            <th>Status</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        `;
+      }
+
+      // Render Table Rows
+      if (pageData.length === 0) {
+        let emptyMessage = 'No records found matching your filters.';
+        if (currentTab === 'class') {
+          if (classesApiLoading) {
+            emptyMessage = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Loading classes...';
+          } else if (classesApiError) {
+            emptyMessage = `Unable to load classes: ${escapeHtml(classesApiError)}`;
+          }
+        } else {
+          if (subjectsApiLoading) {
+            emptyMessage = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Loading subjects...';
+          } else if (subjectsApiError) {
+            emptyMessage = `Unable to load subjects: ${escapeHtml(subjectsApiError)}`;
+          }
+        }
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="${currentTab === 'class' ? 9 : 8}" style="text-align: center; padding: 40px; color: #94a3b8;">
+              ${emptyMessage}
+            </td>
+          </tr>
+        `;
+      } else {
+        let rowsHtml = '';
+        pageData.forEach((row, index) => {
+          const rowNum = startIndex + index + 1;
+
+          if (currentTab === 'class') {
+            const statusClass = row.status.toLowerCase() === 'active' ? 'active' : 'inactive';
+            const displaySection = row.section ? (row.section.startsWith('Section') ? row.section : 'Section ' + row.section) : 'Section A';
+            rowsHtml += `
+              <tr>
+                <td class="td-num">${rowNum}</td>
+                <td data-label="Class Name">
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(row.name)}
+                  </span>
+                </td>
+                <td class="code-text" data-label="Class Code">${escapeHtml(row.code)}</td>
+                <td data-label="Section">
+                  <span class="pill-badge purple">
+                    <i class="fa-solid fa-layer-group"></i> ${escapeHtml(displaySection)}
+                  </span>
+                </td>
+                <td data-label="Class Teacher">
+                  <div class="teacher-col">
+                    <img src="${getTeacherPhoto(row.teacher)}" alt="${escapeHtml(row.teacher)}" class="teacher-avatar">
+                    <span class="teacher-name">${escapeHtml(row.teacher)}</span>
+                  </div>
+                </td>
+                <td data-label="Total Subjects">
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-book-open"></i> ${row.subjects}
+                  </span>
+                </td>
+                <td data-label="Total Students">
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-users"></i> ${row.students}
+                  </span>
+                </td>
+                <td data-label="Status">
+                  <span class="status-pill ${statusClass}">
+                    <span class="status-dot"></span> ${row.status}
+                  </span>
+                </td>
+                <td class="td-actions" data-label="Actions">
+                  <div class="actions-flex">
+                    <button class="action-btn action-btn-view" onclick="viewClass(${row.id})" title="View Details">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <button class="action-btn action-btn-edit" onclick="editClass(${row.id})" title="Edit Class">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="action-btn action-btn-del" onclick="promptDelete('class', ${row.id}, '${escapeHtml(row.name)}')" title="Delete Class">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          } else {
+            const statusClass = row.status.toLowerCase() === 'active' ? 'active' : 'inactive';
+            const displaySubjectSection = row.section ? (row.section.startsWith('Section') ? row.section : (row.section === 'All' ? 'All Sections' : 'Section ' + row.section)) : 'All Sections';
+            rowsHtml += `
+              <tr>
+                <td class="td-num">${rowNum}</td>
+                <td data-label="Subject Name">
+                  <div class="subject-col">
+                    ${renderSubjectIcon(row.icon)}
+                    <span>${escapeHtml(row.name)}</span>
+                  </div>
+                </td>
+                <td class="code-text" data-label="Subject Code">${escapeHtml(row.code)}</td>
+                <td data-label="Class">
+                  <span class="pill-badge blue">${escapeHtml(row.class)}</span>
+                </td>
+                <td data-label="Section">
+                  <span class="pill-badge purple">
+                    <i class="fa-solid fa-layer-group"></i> ${escapeHtml(displaySubjectSection)}
+                  </span>
+                </td>
+                <td data-label="Assigned Teacher">
+                  <div class="teacher-col">
+                    <img src="${getTeacherPhoto(row.teacher)}" alt="${escapeHtml(row.teacher)}" class="teacher-avatar">
+                    <span class="teacher-name">${escapeHtml(row.teacher)}</span>
+                  </div>
+                </td>
+                <td data-label="Status">
+                  <span class="status-pill ${statusClass}">
+                    <span class="status-dot"></span> ${row.status}
+                  </span>
+                </td>
+                <td class="td-actions" data-label="Actions">
+                  <div class="actions-flex">
+                    <button class="action-btn action-btn-view" onclick="viewSubject(${row.id})" title="View Details">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <button class="action-btn action-btn-edit" onclick="editSubject(${row.id})" title="Edit Subject">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="action-btn action-btn-del" onclick="promptDelete('subject', ${row.id}, '${escapeHtml(row.name)}')" title="Delete Subject">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+        });
+        tableBody.innerHTML = rowsHtml;
+      }
+
+      // Render Footer Count
+      const unitName = currentTab === 'class' ? 'classes' : 'subjects';
+      if (totalItems === 0) {
+        footerCount.textContent = `Showing 0 to 0 of 0 ${unitName}`;
+      } else {
+        footerCount.textContent = `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} ${unitName}`;
+      }
+
+      // Render Pagination
+      renderPagination(totalPages);
+    }
+
+    /* Render Pagination Controls */
+    function renderPagination(totalPages) {
+      const paginationControls = document.getElementById('paginationControls');
+      let html = '';
+      const modeClass = currentTab === 'class' ? 'class-mode' : 'subject-mode';
+
+      // First Page «
+      html += `
+        <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="goToPage(1)" title="First Page">
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+      `;
+
+      // Previous Page <
+      html += `
+        <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="goToPage(${currentPage - 1})" title="Previous Page">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      `;
+
+      if (totalPages <= 5) {
+        for (let i = 1; i <= totalPages; i++) {
+          const activeClass = i === currentPage ? `active ${modeClass}` : '';
+          html += `<button class="page-btn ${activeClass}" onclick="goToPage(${i})">${i}</button>`;
+        }
+      } else {
+        // Complex pagination with ellipsis like in Subject mockup (1, 2, 3 ... 10)
+        html += `<button class="page-btn ${currentPage === 1 ? `active ${modeClass}` : ''}" onclick="goToPage(1)">1</button>`;
+        html += `<button class="page-btn ${currentPage === 2 ? `active ${modeClass}` : ''}" onclick="goToPage(2)">2</button>`;
+        html += `<button class="page-btn ${currentPage === 3 ? `active ${modeClass}` : ''}" onclick="goToPage(3)">3</button>`;
+        html += `<span class="page-ellipsis">...</span>`;
+        html += `<button class="page-btn ${currentPage === totalPages ? `active ${modeClass}` : ''}" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+      }
+
+      // Next Page >
+      html += `
+        <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="goToPage(${currentPage + 1})" title="Next Page">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      `;
+
+      // Last Page »
+      html += `
+        <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="goToPage(${totalPages})" title="Last Page">
+          <i class="fa-solid fa-angles-right"></i>
+        </button>
+      `;
+
+      paginationControls.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      const data = getFilteredData();
+      const totalPages = Math.ceil(data.length / itemsPerPage) || 1;
+      if (page >= 1 && page <= totalPages && page !== currentPage) {
+        currentPage = page;
+        renderTable();
+      }
+    }
+
+    /* Filter & Search Event Handlers */
+    function handleSearchInput() {
+      searchQuery = document.getElementById('searchInput').value.trim();
+      currentPage = 1;
+      renderTable();
+    }
+
+    function handleFilterChange() {
+      selectedClassFilter = document.getElementById('filterClass').value;
+      const statusSelect = document.getElementById('filterStatus');
+      if (statusSelect) {
+        selectedStatusFilter = statusSelect.value;
+      }
+      currentPage = 1;
+      renderTable();
+    }
+
+    /* ========================================================
+       MODAL LOGIC & CRUD
+       ======================================================== */
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function openAddModal() {
+      if (currentTab === 'class') {
+        document.getElementById('classModalTitle').textContent = 'Add New Class';
+        document.getElementById('classEditId').value = '';
+        document.getElementById('classNameInput').value = '';
+        document.getElementById('classSectionInput').value = 'A';
+        document.getElementById('classCodeInput').value = 'CLS' + String(classesData.length + 1).padStart(3, '0');
+        renderClassTeacherOptions(classTeachers.length ? classTeachers[0].name : '');
+        document.getElementById('classSubjectsInput').value = 6;
+        document.getElementById('classStudentsInput').value = 40;
+        document.getElementById('classStatusInput').value = 'Active';
+        openModal('classModal');
+      } else {
+        document.getElementById('subjectModalTitle').textContent = 'Add New Subject';
+        document.getElementById('subjectEditId').value = '';
+        document.getElementById('subjectNameInput').value = '';
+        document.getElementById('subjectCodeInput').value = 'SUB' + String(subjectsData.length + 1).padStart(3, '0');
+        updateClassFilterOptions();
+        document.getElementById('subjectSectionInput').value = 'All';
+        document.getElementById('subjectIconInput').value = 'math';
+        renderSubjectTeacherOptions(classTeachers.length ? classTeachers[0].name : '');
+        document.getElementById('subjectStatusInput').value = 'Active';
+        openModal('subjectModal');
+      }
+    }
+
+    /* Save Class (Add or Edit) */
+    async function handleSaveClass(event) {
+      event.preventDefault();
+      const saveBtn = document.getElementById('saveClassBtn');
+      const originalBtnText = saveBtn ? saveBtn.innerHTML : 'Save Class';
+      const editId = document.getElementById('classEditId').value;
+      const name = document.getElementById('classNameInput').value.trim();
+      const section = document.getElementById('classSectionInput').value;
+      const code = document.getElementById('classCodeInput').value.trim();
+      const teacher = document.getElementById('classTeacherInput').value;
+      const subjects = parseInt(document.getElementById('classSubjectsInput').value, 10) || 6;
+      const students = parseInt(document.getElementById('classStudentsInput').value, 10) || 40;
+      const status = document.getElementById('classStatusInput').value;
+
+      try {
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+        }
+
+        const token = (await getAuthToken().catch(() => '')) || '';
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const payload = { name, section, code, teacher, subjects, students, status };
+
+        if (editId) {
+          // Edit existing class via PUT API
+          const res = await fetch(`${CLASSES_API_URL}/${editId}`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            showToast(`Class "${name}" updated successfully!`);
+          } else {
+            showToast(result.message || 'Server update note: check console');
+          }
+        } else {
+          // Add new class via POST API
+          const res = await fetch(CLASSES_API_URL, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            showToast(`Class "${name}" added successfully!`);
+          } else {
+            showToast(result.message || 'Failed to add class');
+            if (saveBtn) {
+              saveBtn.disabled = false;
+              saveBtn.innerHTML = originalBtnText;
+            }
+            return;
+          }
+        }
+
+        closeModal('classModal');
+        await loadClassesFromApi();
+      } catch (err) {
+        console.error('Error saving class:', err);
+        showToast('Error saving class: ' + err.message);
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalBtnText;
+        }
+      }
+    }
+
+    /* Save Subject (Add or Edit) */
+    async function handleSaveSubject(event) {
+      event.preventDefault();
+      const saveBtn = document.getElementById('saveSubjectBtn');
+      const originalBtnText = saveBtn ? saveBtn.innerHTML : 'Save Subject';
+      const editId = document.getElementById('subjectEditId').value;
+      const name = document.getElementById('subjectNameInput').value.trim();
+      const code = document.getElementById('subjectCodeInput').value.trim();
+      const cls = document.getElementById('subjectClassInput').value;
+      const section = document.getElementById('subjectSectionInput').value;
+      const icon = document.getElementById('subjectIconInput').value;
+      const teacher = document.getElementById('subjectTeacherInput').value;
+      const status = document.getElementById('subjectStatusInput').value;
+
+      try {
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+        }
+
+        const token = (await getAuthToken().catch(() => '')) || '';
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const payload = { name, code, class: cls, section, icon, teacher, status };
+
+        if (editId) {
+          const res = await fetch(`${SUBJECTS_API_URL}/${editId}`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            showToast(`Subject "${name}" updated successfully!`);
+          } else {
+            showToast(result.message || 'Failed to update subject');
+          }
+        } else {
+          const res = await fetch(SUBJECTS_API_URL, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            showToast(`Subject "${name}" added successfully!`);
+          } else {
+            showToast(result.message || 'Failed to add subject');
+            if (saveBtn) {
+              saveBtn.disabled = false;
+              saveBtn.innerHTML = originalBtnText;
+            }
+            return;
+          }
+        }
+
+        closeModal('subjectModal');
+        await loadSubjectsFromApi();
+      } catch (err) {
+        console.error('Error saving subject:', err);
+        showToast('Error saving subject: ' + err.message);
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalBtnText;
+        }
+      }
+    }
+
+    /* Edit Class */
+    function editClass(id) {
+      const cls = classesData.find(c => c.id === id);
+      if (!cls) return;
+
+      document.getElementById('classModalTitle').textContent = 'Edit Class';
+      document.getElementById('classEditId').value = cls.id;
+      document.getElementById('classNameInput').value = cls.name;
+      const sectionSelect = document.getElementById('classSectionInput');
+      const secVal = cls.section || 'A';
+      if ([...sectionSelect.options].some(o => o.value === secVal)) {
+        sectionSelect.value = secVal;
+      } else {
+        const opt = new Option('Section ' + secVal, secVal, true, true);
+        sectionSelect.add(opt);
+        sectionSelect.value = secVal;
+      }
+      document.getElementById('classCodeInput').value = cls.code;
+      renderClassTeacherOptions(cls.teacher);
+      document.getElementById('classTeacherInput').value = cls.teacher;
+      document.getElementById('classSubjectsInput').value = cls.subjects;
+      document.getElementById('classStudentsInput').value = cls.students;
+      document.getElementById('classStatusInput').value = cls.status;
+
+      openModal('classModal');
+    }
+
+    /* Edit Subject */
+    function editSubject(id) {
+      const sub = subjectsData.find(s => s.id === id);
+      if (!sub) return;
+
+      document.getElementById('subjectModalTitle').textContent = 'Edit Subject';
+      document.getElementById('subjectEditId').value = sub.id;
+      document.getElementById('subjectNameInput').value = sub.name;
+      document.getElementById('subjectCodeInput').value = sub.code;
+      updateClassFilterOptions();
+      document.getElementById('subjectClassInput').value = sub.class;
+      const sectionSelect = document.getElementById('subjectSectionInput');
+      const secVal = sub.section || 'All';
+      if ([...sectionSelect.options].some(o => o.value === secVal)) {
+        sectionSelect.value = secVal;
+      } else {
+        const opt = new Option(secVal === 'All' ? 'All Sections' : 'Section ' + secVal, secVal, true, true);
+        sectionSelect.add(opt);
+        sectionSelect.value = secVal;
+      }
+      document.getElementById('subjectIconInput').value = sub.icon;
+      renderSubjectTeacherOptions(sub.teacher);
+      document.getElementById('subjectTeacherInput').value = sub.teacher;
+      document.getElementById('subjectStatusInput').value = sub.status;
+
+      openModal('subjectModal');
+    }
+
+    /* View Details */
+    function viewClass(id) {
+      const cls = classesData.find(c => c.id === id);
+      if (!cls) return;
+
+      document.getElementById('viewModalHeader').className = 'modal-header class-header';
+      document.getElementById('viewModalTitle').textContent = `Class Details: ${cls.name}`;
+
+      const statusBadge = cls.status === 'Active' 
+        ? '<span class="status-pill active"><span class="status-dot"></span> Active</span>'
+        : '<span class="status-pill inactive"><span class="status-dot"></span> Inactive</span>';
+
+      const displaySection = cls.section ? (cls.section.startsWith('Section') ? cls.section : 'Section ' + cls.section) : 'Section A';
+
+      document.getElementById('viewModalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+          <div style="width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg, #0260a8, #0ea5e9); display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:4px;">${escapeHtml(cls.name)}</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:#64748b;">Code: ${cls.code}</span>
+              ${statusBadge}
+            </div>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="details-item">
+            <div class="details-label">Section</div>
+            <div class="details-value" style="color:#9333ea; margin-top:6px;">
+              <i class="fa-solid fa-layer-group"></i> ${escapeHtml(displaySection)}
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Class Teacher</div>
+            <div class="teacher-col" style="margin-top:4px;">
+              <img src="${getTeacherPhoto(cls.teacher)}" class="teacher-avatar" alt="">
+              <span class="teacher-name">${escapeHtml(cls.teacher)}</span>
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Total Subjects</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-book-open"></i> ${cls.subjects} Subjects
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Total Students</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-users"></i> ${cls.students} Enrolled
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Academic Year</div>
+            <div class="details-value" style="margin-top:6px;">2026 - 2027</div>
+          </div>
+        </div>
+      `;
+
+      openModal('viewModal');
+    }
+
+    function viewSubject(id) {
+      const sub = subjectsData.find(s => s.id === id);
+      if (!sub) return;
+
+      document.getElementById('viewModalHeader').className = 'modal-header subject-header';
+      document.getElementById('viewModalTitle').textContent = `Subject Details: ${sub.name}`;
+
+      const statusBadge = sub.status === 'Active' 
+        ? '<span class="status-pill active"><span class="status-dot"></span> Active</span>'
+        : '<span class="status-pill inactive"><span class="status-dot"></span> Inactive</span>';
+
+      const displaySubjectSection = sub.section ? (sub.section.startsWith('Section') ? sub.section : (sub.section === 'All' ? 'All Sections' : 'Section ' + sub.section)) : 'All Sections';
+
+      document.getElementById('viewModalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+          <div style="width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg, #057a85, #14b8a6); display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">
+            ${renderSubjectIcon(sub.icon)}
+          </div>
+          <div>
+            <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:4px;">${escapeHtml(sub.name)}</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:#64748b;">Code: ${sub.code}</span>
+              ${statusBadge}
+            </div>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="details-item">
+            <div class="details-label">Assigned Teacher</div>
+            <div class="teacher-col" style="margin-top:4px;">
+              <img src="${getTeacherPhoto(sub.teacher)}" class="teacher-avatar" alt="">
+              <span class="teacher-name">${escapeHtml(sub.teacher)}</span>
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Grade / Class</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(sub.class)}
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Section</div>
+            <div class="details-value" style="color:#9333ea; margin-top:6px;">
+              <i class="fa-solid fa-layer-group"></i> ${escapeHtml(displaySubjectSection)}
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Subject Type</div>
+            <div class="details-value" style="margin-top:6px;">Theory & Practical</div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Weekly Periods</div>
+            <div class="details-value" style="margin-top:6px;">5 Periods / Week</div>
+          </div>
+          <div class="details-item details-item-full">
+            <div class="details-label">Syllabus Overview</div>
+            <div class="details-value" style="font-size:13px; font-weight:500; color:#475569; margin-top:4px;">
+              Core comprehensive modules adhering to standard curriculum guidelines.
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal('viewModal');
+    }
+
+    /* Delete Prompt & Execution */
+    function promptDelete(type, id, name) {
+      deleteTarget = { type, id, name };
+      document.getElementById('deleteItemName').textContent = name;
+      openModal('deleteModal');
+    }
+
+    async function executeDelete() {
+      if (deleteTarget.type === 'class') {
+        try {
+          const token = (await getAuthToken().catch(() => '')) || '';
+          const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+          await fetch(`${CLASSES_API_URL}/${deleteTarget.id}`, {
+            method: 'DELETE',
+            headers
+          });
+        } catch (netErr) {
+          console.warn('Backend delete failed, removing locally:', netErr.message);
+        }
+        await loadClassesFromApi();
+        showToast(`Class "${deleteTarget.name}" deleted.`);
+      } else if (deleteTarget.type === 'subject') {
+        try {
+          const token = (await getAuthToken().catch(() => '')) || '';
+          const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+          await fetch(`${SUBJECTS_API_URL}/${deleteTarget.id}`, {
+            method: 'DELETE',
+            headers
+          });
+        } catch (netErr) {
+          console.warn('Backend delete failed, removing locally:', netErr.message);
+        }
+        await loadSubjectsFromApi();
+        showToast(`Subject "${deleteTarget.name}" deleted.`);
+      }
+
+      closeModal('deleteModal');
+      deleteTarget = { type: null, id: null, name: '' };
+    }
+
+    /* Toast System */
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 3000);
+    }
+
+    /* Header Dropdowns & Mobile Nav */
+    function toggleNotifications() {
+      const dropdown = document.getElementById('notifDropdown');
+      dropdown.classList.toggle('show');
+    }
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('topNavTabs');
+      nav.classList.toggle('mobile-open');
+    }
+
+    // Close dropdown when clicked outside
+    document.addEventListener('click', (e) => {
+      const notifBtn = document.getElementById('notifBtn');
+      const dropdown = document.getElementById('notifDropdown');
+      if (notifBtn && dropdown && !notifBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+      }
+    });
+
+    /* Escape HTML utility */
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>

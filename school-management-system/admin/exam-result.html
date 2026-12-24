@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination & Result | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --navy: #0b1f3b;
+      --navy-dark: #07152b;
+      --navy-light: #162a4d;
+      --table-header: #0b3b82;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #f97316;
+      --warning-bg: #ffedd5;
+      --warning-border: #fed7aa;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-border: #fde68a;
+      --purple: #8b5cf6;
+      --purple-bg: #f3e8ff;
+      --purple-border: #d8b4fe;
+      --shadow-xs: 0 1px 3px rgba(18, 43, 73, 0.04);
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.04);
+      --shadow-md: 0 4px 18px rgba(18, 43, 73, 0.06);
+      --shadow-lg: 0 10px 30px rgba(18, 43, 73, 0.1);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ========================================================
+       TOP HEADER (Exact match to admin suite & index.html)
+       ======================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 16px;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.03);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: var(--primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Top Navigation Tabs */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 6px;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    /* Header Right Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+    }
+
+    .user-avatar-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .user-chevron {
+      color: #64748b;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Dropdown Menus */
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 52px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .dropdown-panel.active {
+      display: block;
+      animation: dropdownFadeIn 0.18s ease-out;
+    }
+
+    @keyframes dropdownFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #notifPanel {
+      right: 140px;
+      width: 320px;
+    }
+
+    #userDropdown {
+      right: 0;
+      width: 260px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .user-drop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 10px;
+    }
+
+    .user-drop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-drop-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .user-drop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .user-drop-email {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .user-drop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .user-drop-item:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .user-drop-divider {
+      height: 1px;
+      background: #e2eaf4;
+      margin: 8px 0;
+    }
+
+    .user-logout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .user-logout-btn:hover {
+      background: #fecaca;
+      border-color: #fca5a5;
+    }
+
+    /* ========================================================
+       PAGE MAIN CONTAINER (Full-Width Responsive)
+       ======================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 20px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       1. HERO BANNER (Matches uploaded reference image)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b50b8 0%, #17388e 100%);
+      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.14);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(7, 38, 86, 0.68) 0%, rgba(7, 38, 86, 0.4) 48%, transparent 82%);
+      pointer-events: none;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      z-index: 1;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px 42px;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .highlight-yellow {
+      color: #facc15;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 540px;
+    }
+
+    .hero-accent-bar {
+      width: 50px;
+      height: 4px;
+      background: #facc15;
+      border-radius: 9999px;
+      margin-top: 14px;
+    }
+
+    /* ========================================================
+       2. KPI METRIC STAT CARDS (4 in a row matching mockup)
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.blue {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .stat-icon-wrap.yellow {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .stat-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .stat-icon-wrap.red {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 850;
+      color: #0b1f3b;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-card-wave {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 90px;
+      height: 50px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    /* ========================================================
+       3. SUB-TABS NAVIGATION (Pills with Active State)
+       ======================================================== */
+    .subtabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .subtab-btn i {
+      font-size: 15px;
+      color: #64748b;
+      transition: color 0.2s ease;
+    }
+
+    .subtab-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .subtab-btn:hover i {
+      color: var(--primary);
+    }
+
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      color: #ffffff;
+      border-color: #1d72f2;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.3);
+    }
+
+    .subtab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       4. MAIN TWO-COLUMN CONTENT GRID
+       ======================================================== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* ========================================================
+       LEFT COLUMN: EXAM MANAGEMENT CARD & TABLE
+       ======================================================== */
+    .exam-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .card-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .btn-create-exam {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 114, 242, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-create-exam:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(29, 114, 242, 0.32);
+    }
+
+    /* Filters Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 145px 125px 125px 125px 1fr;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .filter-select,
+    .filter-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      background-color: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .filter-select:hover,
+    .filter-input:hover {
+      border-color: #cbd5e1;
+    }
+
+    .filter-select:focus,
+    .filter-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .search-box-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box-wrap input {
+      padding-left: 36px;
+      cursor: text;
+    }
+
+    .search-box-wrap i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13.5px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Data Table */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+
+    .desktop-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .desktop-table thead tr {
+      background: var(--table-header);
+      color: #ffffff;
+    }
+
+    .desktop-table thead th {
+      padding: 13px 16px;
+      font-weight: 750;
+      font-size: 12.5px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .desktop-table thead th:first-child {
+      border-top-left-radius: 10px;
+      width: 46px;
+      text-align: center;
+    }
+
+    .desktop-table thead th:last-child {
+      border-top-right-radius: 10px;
+      text-align: center;
+      width: 90px;
+    }
+
+    .desktop-table tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s ease;
+    }
+
+    .desktop-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .desktop-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .desktop-table tbody td {
+      padding: 14px 16px;
+      color: #334155;
+      font-weight: 500;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .desktop-table tbody td.td-num {
+      text-align: center;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .exam-name-text {
+      font-weight: 750;
+      color: #0b1f3b;
+      font-size: 13.5px;
+    }
+
+    .exam-period-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .exam-period-text i {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .classes-badge {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* Status & Type Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-term {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .badge-unit {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .badge-final {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .badge-published {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .badge-ongoing {
+      background: #ffedd5;
+      color: #ea580c;
+    }
+
+    .badge-upcoming {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .btn-action-view {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: #0284c7;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action-view:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    /* Table Footer / Summary */
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .table-count-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 114, 242, 0.3);
+    }
+
+    /* Mobile Cards View (Zero Scrollbar) */
+    .mobile-exam-cards {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .mobile-exam-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .m-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .m-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .m-card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 12.5px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .m-meta-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .m-meta-val {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .m-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: SIDEBAR CARDS
+       ======================================================== */
+    .sidebar-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .side-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-card-header i {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .side-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    /* Donut Chart Component */
+    .donut-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .donut-gauge-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+    }
+
+    .donut-gauge-wrap svg {
+      width: 140px;
+      height: 140px;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct {
+      font-size: 22px;
+      font-weight: 850;
+      color: #0b1f3b;
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    .donut-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.green {
+      background: #16a34a;
+    }
+
+    .legend-dot.red {
+      background: #ef4444;
+    }
+
+    .legend-dot.blue {
+      background: var(--primary);
+    }
+
+    .legend-val {
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    /* Quick Actions 2x2 Grid */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .qa-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 750;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: left;
+    }
+
+    .qa-btn i {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .qa-btn.green {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .qa-btn.green:hover {
+      background: #dcfce7;
+      transform: translateY(-1px);
+    }
+
+    .qa-btn.blue {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .qa-btn.blue:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .qa-btn.purple {
+      background: #faf5ff;
+      border-color: #e9d5ff;
+      color: #7e22ce;
+    }
+
+    .qa-btn.purple:hover {
+      background: #f3e8ff;
+      transform: translateY(-1px);
+    }
+
+    .qa-btn.orange {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .qa-btn.orange:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================
+       MODALS & DIALOGS
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 59, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: modalBackdrop 0.2s ease;
+    }
+
+    @keyframes modalBackdrop {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 50px rgba(11, 31, 59, 0.25);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      animation: modalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlide {
+      from {
+        transform: translateY(20px) scale(0.97);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      color: #ef4444;
+      border-color: #fca5a5;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border: 1.5px solid #dce4ee;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      color: #0f172a;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #f8fafc;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(29, 114, 242, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2000;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-box i {
+      color: #4ade80;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS (Mobile Optimized & Zero Scrollbar)
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .mobile-tabs-toggle {
+        display: flex;
+      }
+
+      .top-nav-tabs {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 76px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-md);
+        flex-direction: column;
+        padding: 12px;
+        align-items: stretch;
+        z-index: 100;
+      }
+
+      .top-nav-tabs.open {
+        display: flex;
+      }
+
+      .top-tab {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 14px;
+        border-radius: 8px;
+        gap: 12px;
+        font-size: 13px;
+        width: 100%;
+      }
+
+      .top-tab.active {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .top-tab.active i {
+        color: #ffffff;
+      }
+
+      .page-container {
+        padding: 16px 16px 30px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-box-wrap {
+        grid-column: span 2;
+      }
+
+      .sidebar-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 6px 12px;
+        gap: 8px;
+      }
+
+      .brand-title,
+      .brand-sub {
+        font-size: 12.5px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .header-actions>.icon-btn[title="Help & Support"] {
+        display: none;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .mobile-tabs-toggle {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+
+      .user-avatar-wrap {
+        width: 32px;
+        height: 32px;
+      }
+
+      .user-info,
+      .user-chevron {
+        display: none !important;
+      }
+
+      #notifPanel {
+        right: 0;
+        width: min(320px, calc(100vw - 24px));
+      }
+
+      .page-container {
+        padding: 14px 12px 36px;
+        gap: 16px;
+      }
+
+      .hero-banner {
+        height: auto;
+        min-height: 205px;
+        border-radius: 20px;
+      }
+
+      .hero-banner::after {
+        background: linear-gradient(90deg, rgba(7, 38, 86, 0.88) 0%, rgba(7, 38, 86, 0.7) 68%, rgba(7, 38, 86, 0.45) 100%);
+      }
+
+      .hero-content {
+        padding: 22px 18px;
+        max-width: 70%;
+      }
+
+      .hero-title {
+        font-size: 22px;
+      }
+
+      .hero-subtitle {
+        font-size: 12px;
+        max-width: 250px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat-card {
+        min-width: 0;
+        padding: 12px;
+        border-radius: 16px;
+        align-items: flex-start;
+      }
+
+      .stat-main {
+        min-width: 0;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .stat-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 18px;
+      }
+
+      .stat-info {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .stat-number {
+        font-size: 21px;
+      }
+
+      .stat-title {
+        font-size: 11px;
+      }
+
+      .subtabs-container {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .subtab-btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        min-width: 0;
+        padding: 10px 12px;
+        font-size: 12px;
+        border-radius: 12px;
+        white-space: normal;
+      }
+
+      .exam-card {
+        padding: 18px 14px;
+        border-radius: 20px;
+      }
+
+      .filter-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .search-box-wrap {
+        grid-column: span 1;
+      }
+
+      /* STRICTLY ZERO HORIZONTAL SCROLLBAR IN TABLE */
+      .table-wrapper {
+        border: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+      }
+
+      .desktop-table {
+        display: none !important;
+      }
+
+      .mobile-exam-cards {
+        display: flex !important;
+      }
+
+      .quick-actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .donut-block {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .legend-list {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-content {
+        max-width: 85%;
+      }
+
+      .hero-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR (Matching admin navigation)
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="Return to School Website">
+      <div class="brand-logo-icon">
+        <!-- Blue Graduation Cap Icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (Exact 8 tabs matching attendance.html, Examination active) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="student-management.html" class="top-tab" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="attendance.html" class="top-tab" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="exam-result.html" class="top-tab active" title="Examination">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Examination & Results</span>
+      </a>
+      <a href="timetable-admin.html" class="top-tab" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Right Icons & User Profile -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" title="Notifications" type="button">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn">
+        <div class="user-avatar-wrap">
+          <!-- Young professional avatar -->
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a" />
+            <circle cx="18" cy="13" r="6" fill="#fcd34d" />
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z"
+              fill="#3b2d18" />
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a" />
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8" />
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff" />
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+        <i class="fa-solid fa-chevron-down user-chevron"></i>
+      </div>
+
+      <button class="mobile-tabs-toggle" id="mobileTabsToggle" type="button" aria-label="Open dashboard tabs"
+        aria-expanded="false" aria-controls="topNavTabs">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- User Profile Dropdown (Super Admin) -->
+      <div class="dropdown-panel" id="userDropdown">
+        <div class="user-drop-header">
+          <div class="user-drop-avatar">
+            <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+              <circle cx="18" cy="18" r="18" fill="#1e3a8a" />
+              <circle cx="18" cy="13" r="6" fill="#fcd34d" />
+              <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z"
+                fill="#3b2d18" />
+              <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a" />
+              <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8" />
+              <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff" />
+              <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff" />
+            </svg>
+          </div>
+          <div class="user-drop-info">
+            <span class="user-drop-name">Admin</span>
+            <span class="user-drop-badge"><i class="fa-solid fa-shield-halved"></i> Super Admin</span>
+            <span class="user-drop-email">admin@schoolsystem.edu</span>
+          </div>
+        </div>
+
+        <div class="user-drop-divider"></div>
+
+        <a href="index.html" class="user-drop-item">
+          <i class="fa-solid fa-gauge" style="color:var(--primary); width:18px;"></i>
+          <span>Admin Dashboard</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened Profile settings')">
+          <i class="fa-regular fa-user" style="color:#64748b; width:18px;"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened School Settings')">
+          <i class="fa-solid fa-sliders" style="color:#64748b; width:18px;"></i>
+          <span>System Preferences</span>
+        </a>
+
+        <div class="user-drop-divider"></div>
+
+        <button class="user-logout-btn" onclick="confirmLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout (Super Admin)</span>
+        </button>
+      </div>
+
+      <!-- Notification Dropdown Panel -->
+      <div class="dropdown-panel" id="notifPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px; color:#0b1f3b;">Notifications</strong>
+          <span style="font-size:11px; color:#1d72f2; cursor:pointer;"
+            onclick="showToast('All notifications marked as read')">Mark read</span>
+        </div>
+        <div style="font-size:12.5px; color:#334155; display:flex; flex-direction:column; gap:8px;">
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-circle-check" style="color:#16a34a;"></i>
+            <span>Half Yearly results published successfully</span>
+          </div>
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-arrows-rotate" style="color:#f97316;"></i>
+            <span>Quarterly Examination is ongoing (Day 3)</span>
+          </div>
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-calendar-check" style="color:#1d72f2;"></i>
+            <span>Annual Examination timetable drafted</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. HERO BANNER -->
+    <section class="hero-banner">
+      <img src="assets/exam-result-admin.png" alt="Examination & Result" class="hero-bg-img"
+        onerror="this.onerror=null; this.src='../assets/exam-result-admin.png';">
+
+      <div class="hero-content">
+        <h1 class="hero-title">Examination & <span class="highlight-yellow">Result</span></h1>
+        <p class="hero-subtitle">Manage exams, create question papers, enter marks and publish student results easily.
+        </p>
+        <div class="hero-accent-bar"></div>
+      </div>
+    </section>
+
+    <!-- 2. KPI METRIC STAT CARDS (4 in a row) -->
+    <section class="stats-row">
+      <!-- Card 1: Total Exams -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap blue">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="kpiTotalExams">12</span>
+            <span class="stat-title">Total Exams</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#0284c7" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+
+      <!-- Card 2: Total Students -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap yellow">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="kpiTotalStudents">1,250</span>
+            <span class="stat-title">Total Students</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#d97706" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+
+      <!-- Card 3: Published Results -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap green">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="kpiPublishedResults">8</span>
+            <span class="stat-title">Published Results</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#16a34a" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+
+      <!-- Card 4: Ongoing Exams -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap red">
+            <i class="fa-solid fa-chart-simple"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="kpiOngoingExams">4</span>
+            <span class="stat-title">Ongoing Exams</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#e11d48" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. SUB-TABS NAVIGATION (5 Pill Buttons) -->
+    <nav class="subtabs-container" aria-label="Exam sub-modules">
+      <button class="subtab-btn active" id="tabExamsBtn" type="button" onclick="switchSubTab('exams')">
+        <i class="fa-regular fa-clipboard"></i>
+        <span>Exams</span>
+      </button>
+      <button class="subtab-btn" id="tabPapersBtn" type="button" onclick="switchSubTab('papers')">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Question Papers</span>
+      </button>
+      <button class="subtab-btn" id="tabMarksBtn" type="button" onclick="switchSubTab('marks')">
+        <i class="fa-solid fa-pencil"></i>
+        <span>Mark Entry</span>
+      </button>
+      <button class="subtab-btn" id="tabResultsBtn" type="button" onclick="switchSubTab('results')">
+        <i class="fa-solid fa-award"></i>
+        <span>Results</span>
+      </button>
+      <button class="subtab-btn" id="tabReportsBtn" type="button" onclick="switchSubTab('reports')">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Exam Reports</span>
+      </button>
+    </nav>
+
+    <!-- 4. TWO-COLUMN MAIN CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN: EXAM MANAGEMENT CARD -->
+      <div class="exam-card">
+
+        <!-- Header Row -->
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <div class="card-icon-badge">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <h2 class="card-heading">Exam Management</h2>
+          </div>
+          <button class="btn-create-exam" type="button" onclick="openModal('createExamModal')">
+            <i class="fa-solid fa-plus"></i>
+            <span>Create Exam</span>
+          </button>
+        </div>
+
+        <!-- Filter Bar (5 Controls) -->
+        <div class="filter-bar">
+          <select id="filterYear" class="filter-select" onchange="applyFilters()">
+            <option value="2026-2027">📅 2026 – 2027</option>
+            <option value="2025-2026">📅 2025 – 2026</option>
+            <option value="2024-2025">📅 2024 – 2025</option>
+          </select>
+
+          <select id="filterClass" class="filter-select" onchange="applyFilters()">
+            <option value="">All Classes</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+
+          <select id="filterType" class="filter-select" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="Term Exam">Term Exam</option>
+            <option value="Unit Test">Unit Test</option>
+            <option value="Final Exam">Final Exam</option>
+          </select>
+
+          <select id="filterStatus" class="filter-select" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="Published">Published</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Upcoming">Upcoming</option>
+          </select>
+
+          <div class="search-box-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchExam" class="filter-input" placeholder="Search Exam by Name..."
+              oninput="applyFilters()">
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="table-wrapper">
+          <table class="desktop-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Exam Name</th>
+                <th>Exam Type</th>
+                <th>Classes</th>
+                <th>Exam Period</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="examTableBody">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards Transformation (Zero Scrollbar) -->
+        <div class="mobile-exam-cards" id="mobileExamCards">
+          <!-- Dynamically populated for mobile -->
+        </div>
+
+        <!-- Table Footer / Pagination -->
+        <div class="table-footer">
+          <span class="table-count-text" id="tableCountText">Showing 1 to 5 of 12 exams</span>
+          <div class="pagination-bar">
+            <button class="page-btn" type="button" onclick="showToast('Previous page')">&laquo;</button>
+            <button class="page-btn active" type="button">1</button>
+            <button class="page-btn" type="button" onclick="showToast('Page 2')">2</button>
+            <button class="page-btn" type="button" onclick="showToast('Page 3')">3</button>
+            <button class="page-btn" type="button" onclick="showToast('Next page')">&raquo;</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR CARDS -->
+      <aside class="sidebar-cards">
+
+        <!-- 1. Result Overview Card -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-chart-column"></i>
+            <h3 class="side-card-title">Result Overview</h3>
+          </div>
+
+          <div class="donut-block">
+            <!-- Donut Gauge SVG (92.5% Pass) -->
+            <div class="donut-gauge-wrap">
+              <svg viewBox="0 0 140 140">
+                <!-- Track -->
+                <circle cx="70" cy="70" r="54" stroke="#f1f5f9" stroke-width="16" fill="none" />
+                <!-- Failed Segment (Red, 7.5%) -->
+                <circle cx="70" cy="70" r="54" stroke="#ef4444" stroke-width="16" fill="none" stroke-dasharray="339.29"
+                  stroke-dashoffset="0" stroke-linecap="round" />
+                <!-- Passed Segment (Green, 92.5%) -->
+                <circle id="donutPassedArc" cx="70" cy="70" r="54" stroke="#16a34a" stroke-width="16" fill="none"
+                  stroke-dasharray="313.84 339.29" stroke-dashoffset="0" stroke-linecap="round" />
+              </svg>
+
+              <!-- Center Text -->
+              <div class="donut-center-text">
+                <span class="donut-pct" id="donutPctText">92.5%</span>
+                <span class="donut-sub">Overall Pass</span>
+              </div>
+            </div>
+
+            <!-- Legend List -->
+            <div class="legend-list">
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-dot green"></span>
+                  <span>Passed :</span>
+                </div>
+                <span class="legend-val" id="legendPassed">1,156</span>
+              </div>
+
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-dot red"></span>
+                  <span>Failed :</span>
+                </div>
+                <span class="legend-val" id="legendFailed">94</span>
+              </div>
+
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-dot blue"></span>
+                  <span>Total :</span>
+                </div>
+                <span class="legend-val" id="legendTotal">1,250</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Quick Actions Card -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h3 class="side-card-title">Quick Actions</h3>
+          </div>
+
+          <div class="quick-actions-grid">
+            <!-- 1. Create Exam -->
+            <button class="qa-btn green" type="button" onclick="openModal('createExamModal')">
+              <i class="fa-solid fa-square-plus"></i>
+              <span>Create Exam</span>
+            </button>
+
+            <!-- 2. Enter Marks -->
+            <button class="qa-btn blue" type="button" onclick="openModal('enterMarksModal')">
+              <i class="fa-regular fa-pen-to-square"></i>
+              <span>Enter Marks</span>
+            </button>
+
+            <!-- 3. Publish Result -->
+            <button class="qa-btn purple" type="button" onclick="openModal('publishResultModal')">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span>Publish Result</span>
+            </button>
+
+            <!-- 4. Result Report -->
+            <button class="qa-btn orange" type="button" onclick="openModal('resultReportModal')">
+              <i class="fa-regular fa-file-lines"></i>
+              <span>Result Report</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       MODALS
+       ======================================================== -->
+
+  <!-- 1. CREATE EXAM MODAL -->
+  <div class="modal-overlay" id="createExamModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-clipboard-plus" style="color:var(--primary);"></i>
+          <span>Create New Examination</span>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('createExamModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="createExamForm" onsubmit="handleCreateExam(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="examNameInput">Exam Name *</label>
+            <input type="text" id="examNameInput" class="form-input" placeholder="e.g. Periodic Assessment – 2"
+              required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="examTypeSelect">Exam Type *</label>
+              <select id="examTypeSelect" class="form-select" required>
+                <option value="Term Exam">Term Exam</option>
+                <option value="Unit Test">Unit Test</option>
+                <option value="Final Exam">Final Exam</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="academicYearSelect">Academic Year *</label>
+              <select id="academicYearSelect" class="form-select" required>
+                <option value="2026-2027">2026 – 2027</option>
+                <option value="2025-2026">2025 – 2026</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Applicable Classes *</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; padding:8px 0;">
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="1" checked> Class 1
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="2" checked> Class 2
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="3" checked> Class 3
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="4" checked> Class 4
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="5" checked> Class 5
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="6" checked> Class 6
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="7" checked> Class 7
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="8" checked> Class 8
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="9" checked> Class 9
+              </label>
+              <label
+                style="font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" name="examClass" value="10" checked> Class 10
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="startDateInput">Start Date *</label>
+              <input type="date" id="startDateInput" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="endDateInput">End Date *</label>
+              <input type="date" id="endDateInput" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="totalMarksInput">Total Marks (Per Subject)</label>
+              <input type="number" id="totalMarksInput" class="form-input" value="100" min="10" max="100">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="passMarksInput">Passing Marks</label>
+              <input type="number" id="passMarksInput" class="form-input" value="35" min="5" max="100">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('createExamModal')">Cancel</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-check"></i>
+            <span>Schedule Exam</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. VIEW EXAM DETAILS MODAL -->
+  <div class="modal-overlay" id="viewExamModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-regular fa-file-lines" style="color:var(--primary);"></i>
+          <span id="viewExamTitle">Exam Details</span>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('viewExamModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="viewExamBody">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('viewExamModal')">Close</button>
+        <button type="button" class="btn-primary" onclick="showToast('Timetable downloaded successfully');">
+          <i class="fa-solid fa-download"></i>
+          <span>Download Timetable</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ENTER MARKS MODAL -->
+  <div class="modal-overlay" id="enterMarksModal">
+    <div class="modal-card" style="max-width: 680px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-pen-to-square" style="color:var(--primary);"></i>
+          <span>Student Mark Entry</span>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('enterMarksModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Select Exam</label>
+            <select id="markEntryExamSelect" class="form-select">
+              <option value="Half Yearly Examination">Half Yearly Examination</option>
+              <option value="Unit Test – 2">Unit Test – 2</option>
+              <option value="Quarterly Examination">Quarterly Examination</option>
+              <option value="Unit Test – 1">Unit Test – 1</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Class</label>
+            <select id="markEntryClassSelect" class="form-select">
+              <option value="Class 10-A">Class 10 - Section A</option>
+              <option value="Class 10-B">Class 10 - Section B</option>
+              <option value="Class 9-A">Class 9 - Section A</option>
+              <option value="Class 8-A">Class 8 - Section A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-select">
+              <option>Mathematics (Max: 100)</option>
+              <option>Science (Max: 100)</option>
+              <option>English (Max: 100)</option>
+              <option>Social Studies (Max: 100)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Evaluator Teacher</label>
+            <input type="text" class="form-input" value="Dr. Rajesh Sharma" readonly style="background:#f8fafc;">
+          </div>
+        </div>
+
+        <div style="border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; margin-top:6px;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead>
+              <tr style="background:#0b3b82; color:#ffffff;">
+                <th style="padding:10px 14px;">Roll No</th>
+                <th style="padding:10px 14px;">Student Name</th>
+                <th style="padding:10px 14px; text-align:center;">Marks (100)</th>
+                <th style="padding:10px 14px; text-align:center;">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #f1f5f9;">
+                <td style="padding:10px 14px; font-weight:700;">ADM1001</td>
+                <td style="padding:10px 14px; font-weight:700;">Aryan Kumar</td>
+                <td style="padding:10px 14px; text-align:center;"><input type="number" class="form-input"
+                    style="width:80px; text-align:center; padding:6px;" value="94" max="100"></td>
+                <td style="padding:10px 14px; text-align:center;"><span class="badge badge-published">A+</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #f1f5f9;">
+                <td style="padding:10px 14px; font-weight:700;">ADM1002</td>
+                <td style="padding:10px 14px; font-weight:700;">Ananya Behera</td>
+                <td style="padding:10px 14px; text-align:center;"><input type="number" class="form-input"
+                    style="width:80px; text-align:center; padding:6px;" value="88" max="100"></td>
+                <td style="padding:10px 14px; text-align:center;"><span class="badge badge-published">A</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #f1f5f9;">
+                <td style="padding:10px 14px; font-weight:700;">ADM1003</td>
+                <td style="padding:10px 14px; font-weight:700;">Rohit Patra</td>
+                <td style="padding:10px 14px; text-align:center;"><input type="number" class="form-input"
+                    style="width:80px; text-align:center; padding:6px;" value="76" max="100"></td>
+                <td style="padding:10px 14px; text-align:center;"><span class="badge badge-published">B+</span></td>
+              </tr>
+              <tr>
+                <td style="padding:10px 14px; font-weight:700;">ADM1004</td>
+                <td style="padding:10px 14px; font-weight:700;">Sneha Das</td>
+                <td style="padding:10px 14px; text-align:center;"><input type="number" class="form-input"
+                    style="width:80px; text-align:center; padding:6px;" value="91" max="100"></td>
+                <td style="padding:10px 14px; text-align:center;"><span class="badge badge-published">A+</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('enterMarksModal')">Cancel</button>
+        <button type="button" class="btn-primary"
+          onclick="closeModal('enterMarksModal'); showToast('Student marks saved successfully!');">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>Save All Marks</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PUBLISH RESULT MODAL -->
+  <div class="modal-overlay" id="publishResultModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-bullhorn" style="color:var(--primary);"></i>
+          <span>Publish Examination Results</span>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('publishResultModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px; color:#475569;">
+          You are about to publish the consolidated results for the selected examination. Once published, students and
+          parents can view digital report cards via the student portal.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Target Examination</label>
+          <select class="form-select">
+            <option>Quarterly Examination (Classes 1 – 10)</option>
+            <option>Unit Test – 2 (Classes 1 – 10)</option>
+            <option>Half Yearly Examination (Classes 1 – 10)</option>
+          </select>
+        </div>
+        <div
+          style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:750; color:#15803d; font-size:13.5px;">Summary for Approval:</div>
+          <div style="font-size:13px; color:#166534; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <span>Total Appeared: <strong>1,250</strong></span>
+            <span>Pass Rate: <strong>92.5%</strong></span>
+            <span>Passed: <strong>1,156</strong></span>
+            <span>Needs Retest: <strong>94</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('publishResultModal')">Cancel</button>
+        <button type="button" class="btn-primary" style="background:#16a34a;"
+          onclick="closeModal('publishResultModal'); showToast('Results published to student portal!');">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Confirm & Publish</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. RESULT REPORT MODAL -->
+  <div class="modal-overlay" id="resultReportModal">
+    <div class="modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-chart-pie" style="color:var(--primary);"></i>
+          <span>Annual Academic Result Summary</span>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('resultReportModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="printReportArea">
+        <div style="text-align:center; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+          <h2 style="font-size:18px; color:#0b1f3b; font-weight:800;">School Management System</h2>
+          <p style="font-size:12px; color:#64748b; margin-top:2px;">Annual Performance Report & Result Gazette (2026 –
+            2027)</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:8px;">
+          <div style="background:#f8fafc; padding:10px; border-radius:8px; text-align:center;">
+            <div style="font-size:11px; color:#64748b; font-weight:700;">TOTAL EXAMS</div>
+            <div style="font-size:18px; font-weight:800; color:#0b1f3b;">12</div>
+          </div>
+          <div style="background:#f8fafc; padding:10px; border-radius:8px; text-align:center;">
+            <div style="font-size:11px; color:#64748b; font-weight:700;">OVERALL PASS</div>
+            <div style="font-size:18px; font-weight:800; color:#16a34a;">92.5%</div>
+          </div>
+          <div style="background:#f8fafc; padding:10px; border-radius:8px; text-align:center;">
+            <div style="font-size:11px; color:#64748b; font-weight:700;">STUDENTS GRADED</div>
+            <div style="font-size:18px; font-weight:800; color:#1d72f2;">1,250</div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div style="font-weight:750; font-size:13px; color:#0b1f3b; margin-bottom:6px;">Class-wise Pass Performance
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:3px;">
+                <span>Class 10 (Secondary Board)</span>
+                <span style="color:#16a34a;">96.8%</span>
+              </div>
+              <div style="height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                <div style="width:96.8%; height:100%; background:#16a34a;"></div>
+              </div>
+            </div>
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:3px;">
+                <span>Class 9</span>
+                <span style="color:#0284c7;">91.4%</span>
+              </div>
+              <div style="height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                <div style="width:91.4%; height:100%; background:#0284c7;"></div>
+              </div>
+            </div>
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:3px;">
+                <span>Classes 6 to 8 (Middle School)</span>
+                <span style="color:#8b5cf6;">93.2%</span>
+              </div>
+              <div style="height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                <div style="width:93.2%; height:100%; background:#8b5cf6;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('resultReportModal')">Close</button>
+        <button type="button" class="btn-primary" onclick="window.print();">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Gazette Report</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC & INTERACTIONS
+       ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // INITIAL EXAMS DATA (Matches the 5 rows in image)
+    // ----------------------------------------------------
+    const examsData = [
+      {
+        id: 1,
+        name: "Half Yearly Examination",
+        type: "Term Exam",
+        classes: "1 – 10",
+        period: "10 Sep – 20 Sep 2026",
+        status: "Published",
+        academicYear: "2026-2027",
+        totalMarks: 100,
+        passMarks: 35,
+        desc: "Comprehensive mid-year assessment covering syllabi from April through August."
+      },
+      {
+        id: 2,
+        name: "Unit Test – 2",
+        type: "Unit Test",
+        classes: "1 – 10",
+        period: "05 Aug – 07 Aug 2026",
+        status: "Published",
+        academicYear: "2026-2027",
+        totalMarks: 50,
+        passMarks: 18,
+        desc: "Second periodic unit assessment for formative tracking."
+      },
+      {
+        id: 3,
+        name: "Quarterly Examination",
+        type: "Term Exam",
+        classes: "1 – 10",
+        period: "15 Jun – 25 Jun 2026",
+        status: "Ongoing",
+        academicYear: "2026-2027",
+        totalMarks: 100,
+        passMarks: 35,
+        desc: "First quarterly evaluations across all standard disciplines."
+      },
+      {
+        id: 4,
+        name: "Unit Test – 1",
+        type: "Unit Test",
+        classes: "1 – 10",
+        period: "10 May – 12 May 2026",
+        status: "Published",
+        academicYear: "2026-2027",
+        totalMarks: 50,
+        passMarks: 18,
+        desc: "Initial baseline assessment of the new academic cycle."
+      },
+      {
+        id: 5,
+        name: "Annual Examination",
+        type: "Final Exam",
+        classes: "1 – 10",
+        period: "10 Mar – 25 Mar 2026",
+        status: "Upcoming",
+        academicYear: "2026-2027",
+        totalMarks: 100,
+        passMarks: 35,
+        desc: "Summative annual final exams deciding academic progression."
+      }
+    ];
+
+    // ----------------------------------------------------
+    // RENDERING LOGIC (Table & Mobile Cards)
+    // ----------------------------------------------------
+    function renderExams(data) {
+      const tbody = document.getElementById('examTableBody');
+      const mobileCards = document.getElementById('mobileExamCards');
+      const countText = document.getElementById('tableCountText');
+
+      if (!tbody || !mobileCards) return;
+
+      tbody.innerHTML = '';
+      mobileCards.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">No examinations found matching your filter criteria.</td></tr>`;
+        mobileCards.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b; background:#ffffff; border-radius:12px;">No examinations found.</div>`;
+        if (countText) countText.textContent = `Showing 0 of ${examsData.length} exams`;
+        return;
+      }
+
+      data.forEach((exam, idx) => {
+        // Exam Type Badge
+        let typeBadgeClass = 'badge-term';
+        if (exam.type === 'Unit Test') typeBadgeClass = 'badge-unit';
+        if (exam.type === 'Final Exam') typeBadgeClass = 'badge-final';
+
+        // Status Badge
+        let statusBadge = '';
+        if (exam.status === 'Published') {
+          statusBadge = `<span class="badge badge-published"><i class="fa-solid fa-check"></i> Published</span>`;
+        } else if (exam.status === 'Ongoing') {
+          statusBadge = `<span class="badge badge-ongoing"><i class="fa-solid fa-arrows-rotate"></i> Ongoing</span>`;
+        } else {
+          statusBadge = `<span class="badge badge-upcoming"><i class="fa-regular fa-clock"></i> Upcoming</span>`;
+        }
+
+        // 1. Desktop Table Row
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="td-num">${idx + 1}</td>
+          <td><span class="exam-name-text">${exam.name}</span></td>
+          <td><span class="badge ${typeBadgeClass}">${exam.type}</span></td>
+          <td><span class="classes-badge">${exam.classes}</span></td>
+          <td>
+            <span class="exam-period-text">
+              <i class="fa-regular fa-calendar-days"></i>
+              <span>${exam.period}</span>
+            </span>
+          </td>
+          <td>${statusBadge}</td>
+          <td style="text-align:center;">
+            <button class="btn-action-view" type="button" onclick="viewExamDetails(${exam.id})">
+              <i class="fa-regular fa-eye"></i>
+              <span>View</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // 2. Mobile Responsive Card (Zero horizontal scrollbar)
+        const card = document.createElement('div');
+        card.className = 'mobile-exam-card';
+        card.innerHTML = `
+          <div class="m-card-top">
+            <div>
+              <div class="m-card-title">${exam.name}</div>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <span class="badge ${typeBadgeClass}">${exam.type}</span>
+                ${statusBadge}
+              </div>
+            </div>
+            <span style="font-size:12px; font-weight:800; color:#64748b;">#${idx + 1}</span>
+          </div>
+          <div class="m-card-meta">
+            <div>
+              <div class="m-meta-label">Classes</div>
+              <div class="m-meta-val">${exam.classes}</div>
+            </div>
+            <div>
+              <div class="m-meta-label">Exam Period</div>
+              <div class="m-meta-val" style="display:flex; align-items:center; gap:4px;">
+                <i class="fa-regular fa-calendar" style="color:var(--primary);"></i>
+                <span>${exam.period}</span>
+              </div>
+            </div>
+          </div>
+          <div class="m-card-actions">
+            <button class="btn-action-view" type="button" style="width:100%; justify-content:center; padding:9px;" onclick="viewExamDetails(${exam.id})">
+              <i class="fa-regular fa-eye"></i>
+              <span>View Exam Details</span>
+            </button>
+          </div>
+        `;
+        mobileCards.appendChild(card);
+      });
+
+      if (countText) {
+        countText.textContent = `Showing 1 to ${data.length} of ${examsData.length} exams`;
+      }
+    }
+
+    // ----------------------------------------------------
+    // FILTERING LOGIC
+    // ----------------------------------------------------
+    function applyFilters() {
+      const yearVal = document.getElementById('filterYear').value;
+      const classVal = document.getElementById('filterClass').value;
+      const typeVal = document.getElementById('filterType').value;
+      const statusVal = document.getElementById('filterStatus').value;
+      const searchVal = document.getElementById('searchExam').value.trim().toLowerCase();
+
+      const filtered = examsData.filter(exam => {
+        const matchesYear = !yearVal || exam.academicYear === yearVal;
+        const matchesClass = !classVal || exam.classes.includes(classVal);
+        const matchesType = !typeVal || exam.type === typeVal;
+        const matchesStatus = !statusVal || exam.status === statusVal;
+        const matchesSearch = !searchVal ||
+          exam.name.toLowerCase().includes(searchVal) ||
+          exam.type.toLowerCase().includes(searchVal) ||
+          exam.period.toLowerCase().includes(searchVal);
+
+        return matchesYear && matchesClass && matchesType && matchesStatus && matchesSearch;
+      });
+
+      renderExams(filtered);
+    }
+
+    // ----------------------------------------------------
+    // SUB-TAB SWITCHING
+    // ----------------------------------------------------
+    function switchSubTab(tabKey) {
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (tabKey === 'exams') {
+        document.getElementById('tabExamsBtn').classList.add('active');
+        document.getElementById('filterType').value = '';
+        applyFilters();
+        showToast('Viewing All Examinations');
+      } else if (tabKey === 'papers') {
+        document.getElementById('tabPapersBtn').classList.add('active');
+        showToast('Question Papers module active');
+      } else if (tabKey === 'marks') {
+        document.getElementById('tabMarksBtn').classList.add('active');
+        openModal('enterMarksModal');
+      } else if (tabKey === 'results') {
+        document.getElementById('tabResultsBtn').classList.add('active');
+        document.getElementById('filterStatus').value = 'Published';
+        applyFilters();
+        showToast('Filtered by Published Results');
+      } else if (tabKey === 'reports') {
+        document.getElementById('tabReportsBtn').classList.add('active');
+        openModal('resultReportModal');
+      }
+    }
+
+    // ----------------------------------------------------
+    // MODAL HANDLERS
+    // ----------------------------------------------------
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('active');
+    }
+
+    function viewExamDetails(examId) {
+      const exam = examsData.find(e => e.id === examId);
+      if (!exam) return;
+
+      const titleEl = document.getElementById('viewExamTitle');
+      const bodyEl = document.getElementById('viewExamBody');
+
+      if (titleEl) titleEl.textContent = exam.name;
+
+      let typeBadgeClass = 'badge-term';
+      if (exam.type === 'Unit Test') typeBadgeClass = 'badge-unit';
+      if (exam.type === 'Final Exam') typeBadgeClass = 'badge-final';
+
+      let statusBadge = '';
+      if (exam.status === 'Published') {
+        statusBadge = `<span class="badge badge-published"><i class="fa-solid fa-check"></i> Published</span>`;
+      } else if (exam.status === 'Ongoing') {
+        statusBadge = `<span class="badge badge-ongoing"><i class="fa-solid fa-arrows-rotate"></i> Ongoing</span>`;
+      } else {
+        statusBadge = `<span class="badge badge-upcoming"><i class="fa-regular fa-clock"></i> Upcoming</span>`;
+      }
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge ${typeBadgeClass}">${exam.type}</span>
+              ${statusBadge}
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#0b1f3b; margin-top:4px;">${exam.name}</div>
+            <p style="font-size:13px; color:#475569;">${exam.desc}</p>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Scheduled Dates</div>
+              <div style="font-size:13.5px; font-weight:800; color:#0b1f3b; margin-top:2px;">
+                <i class="fa-regular fa-calendar-days" style="color:var(--primary); margin-right:4px;"></i>
+                ${exam.period}
+              </div>
+            </div>
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Classes Included</div>
+              <div style="font-size:13.5px; font-weight:800; color:#0b1f3b; margin-top:2px;">
+                <i class="fa-solid fa-graduation-cap" style="color:var(--primary); margin-right:4px;"></i>
+                Classes ${exam.classes}
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Total Marks / Subject</div>
+              <div style="font-size:14px; font-weight:800; color:#0b1f3b; margin-top:2px;">${exam.totalMarks} Marks</div>
+            </div>
+            <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Passing Threshold</div>
+              <div style="font-size:14px; font-weight:800; color:#16a34a; margin-top:2px;">${exam.passMarks} Marks (35%)</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:750; font-size:13px; color:#0b1f3b; margin-bottom:8px;">Disciplines / Subject Papers:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">Mathematics</span>
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">Science</span>
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">English</span>
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">Social Science</span>
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">Hindi</span>
+              <span style="background:#eff6ff; color:#1d72f2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">Computer Science</span>
+            </div>
+          </div>
+        `;
+      }
+
+      openModal('viewExamModal');
+    }
+
+    function handleCreateExam(e) {
+      e.preventDefault();
+      const name = document.getElementById('examNameInput').value.trim();
+      const type = document.getElementById('examTypeSelect').value;
+      const year = document.getElementById('academicYearSelect').value;
+      const start = document.getElementById('startDateInput').value;
+      const end = document.getElementById('endDateInput').value;
+      const totalMarks = parseInt(document.getElementById('totalMarksInput').value, 10) || 100;
+      const passMarks = parseInt(document.getElementById('passMarksInput').value, 10) || 35;
+
+      // Format date
+      let period = "TBD";
+      if (start && end) {
+        const d1 = new Date(start);
+        const d2 = new Date(end);
+        const opt = { day: '2-digit', month: 'short' };
+        period = `${d1.toLocaleDateString('en-GB', opt)} – ${d2.toLocaleDateString('en-GB', opt)} ${d2.getFullYear()}`;
+      }
+
+      const newExam = {
+        id: examsData.length + 1,
+        name: name,
+        type: type,
+        classes: "1 – 10",
+        period: period,
+        status: "Upcoming",
+        academicYear: year,
+        totalMarks: totalMarks,
+        passMarks: passMarks,
+        desc: `Newly scheduled ${type} examination across classes 1 to 10.`
+      };
+
+      examsData.unshift(newExam);
+      applyFilters();
+
+      // Update KPI
+      const kpiTotal = document.getElementById('kpiTotalExams');
+      if (kpiTotal) kpiTotal.textContent = String(examsData.length);
+
+      closeModal('createExamModal');
+      document.getElementById('createExamForm').reset();
+      showToast(`Examination "${name}" created successfully!`);
+    }
+
+    // ----------------------------------------------------
+    // TOAST NOTIFICATIONS
+    // ----------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.add('show');
+        toastTimer = setTimeout(() => {
+          box.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    function confirmLogout() {
+      sessionStorage.clear();
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+
+    // ----------------------------------------------------
+    // HEADER DROPDOWNS & MOBILE MENU
+    // ----------------------------------------------------
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPanel = document.getElementById('notifPanel');
+    const userProfileBtn = document.getElementById('userProfileBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    const mobileTabsToggle = document.getElementById('mobileTabsToggle');
+    const topNavTabs = document.getElementById('topNavTabs');
+
+    // Notifications toggle
+    if (notifBtn && notifPanel) {
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (userDropdown) userDropdown.classList.remove('active');
+        notifPanel.classList.toggle('active');
+      });
+    }
+
+    // Profile dropdown toggle
+    if (userProfileBtn && userDropdown) {
+      userProfileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (notifPanel) notifPanel.classList.remove('active');
+        userDropdown.classList.toggle('active');
+      });
+    }
+
+    // Mobile tabs toggle
+    if (mobileTabsToggle && topNavTabs) {
+      mobileTabsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = topNavTabs.classList.toggle('open');
+        mobileTabsToggle.setAttribute('aria-expanded', String(isOpen));
+        const icon = mobileTabsToggle.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars', !isOpen);
+          icon.classList.toggle('fa-xmark', isOpen);
+        }
+      });
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      if (notifPanel && !notifPanel.contains(e.target) && e.target !== notifBtn) {
+        notifPanel.classList.remove('active');
+      }
+      if (userDropdown && !userDropdown.contains(e.target) && !userProfileBtn.contains(e.target)) {
+        userDropdown.classList.remove('active');
+      }
+      if (topNavTabs && mobileTabsToggle && !topNavTabs.contains(e.target) && !mobileTabsToggle.contains(e.target)) {
+        topNavTabs.classList.remove('open');
+        const icon = mobileTabsToggle.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+      }
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('active'));
+      }
+    });
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExams(examsData);
+    });
+  </script>
+</body>
+
+</html>

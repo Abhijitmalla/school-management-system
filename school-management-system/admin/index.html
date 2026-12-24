@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (!sessionStorage.getItem('adminToken')) {
+      window.location.replace('login.html');
+    }
+  </script>
+  <title>Admin Dashboard | School Management System</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --navy: #0a1931;
+      --navy-light: #162a4d;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f3f6fa;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --purple: #9333ea;
+      --orange: #ea580c;
+      --cyan: #0284c7;
+      --pink: #e11d48;
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.04);
+      --shadow-md: 0 4px 18px rgba(18, 43, 73, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ========================================================
+       TOP HEADER BAR
+       ======================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 16px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      color: #1d72f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: #1d72f2;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Top Navigation Tabs (Pill style matching screenshot) */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 6px;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    .admin-pill {
+      background: #1c58c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.2px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      position: relative;
+      width: 420px;
+      max-width: 35vw;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      background: #f4f7fb;
+      border: 1px solid #dce4ee;
+      border-radius: 9999px;
+      padding: 0 16px 0 38px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    /* Header Right Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+    }
+
+    .user-avatar-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .user-chevron {
+      color: #64748b;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    /* Dropdown Menus */
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 52px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .dropdown-panel.active {
+      display: block;
+      animation: dropdownFadeIn 0.18s ease-out;
+    }
+
+    @keyframes dropdownFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #notifPanel {
+      right: 140px;
+      width: 320px;
+    }
+
+    #userDropdown {
+      right: 0;
+      width: 260px;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.16);
+    }
+
+    .user-drop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 10px;
+    }
+
+    .user-drop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-drop-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .user-drop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .user-drop-email {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .user-drop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .user-drop-item:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .user-drop-divider {
+      height: 1px;
+      background: #e2eaf4;
+      margin: 8px 0;
+    }
+
+    .user-logout-btn {
+      width: 100%;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+
+    .user-logout-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+
+    /* ========================================================
+       TOP NAVIGATION TABS BAR (16 ITEMS WITH SCROLL)
+       ======================================================== */
+    .tabs-nav-container {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 68px;
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      padding: 4px 12px;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.04);
+      gap: 6px;
+    }
+
+    .tab-scroll-btn {
+      width: 36px;
+      height: 36px;
+      background: #f0f7ff;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10;
+      box-shadow: 0 3px 10px rgba(29, 114, 242, 0.22);
+    }
+
+    .tab-scroll-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(29, 114, 242, 0.45);
+      transform: scale(1.14);
+    }
+
+    .tab-scroll-btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 2px 6px rgba(29, 114, 242, 0.3);
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      padding: 6px 6px;
+      flex: 1;
+      scroll-behavior: smooth;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab-item {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .nav-tab i:first-child {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .nav-tab .dropdown-arrow {
+      font-size: 9px;
+      margin-left: 2px;
+      color: #64748b;
+      transition: transform 0.2s;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5fa;
+      color: #0f172a;
+    }
+
+    .nav-tab:hover i:first-child {
+      color: var(--primary);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-tab.active i:first-child {
+      color: #ffffff;
+    }
+
+    .nav-tab.active .dropdown-arrow {
+      color: #ffffff;
+    }
+
+    /* Danger style for Logout tab */
+    .nav-tab.tab-logout {
+      color: #dc2626;
+    }
+    .nav-tab.tab-logout i {
+      color: #dc2626 !important;
+    }
+    .nav-tab.tab-logout:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Submenu dropdown on hover (Fixed position to break out of horizontal scroll overflow) */
+    .nav-tab-menu {
+      display: none;
+      position: fixed;
+      background: #ffffff;
+      border: 1px solid #dce6f2;
+      box-shadow: 0 18px 46px rgba(15, 34, 64, 0.16), 0 3px 10px rgba(15, 34, 64, 0.05);
+      border-radius: 14px;
+      padding: 0;
+      width: 320px;
+      max-width: 92vw;
+      z-index: 1000;
+      overflow: hidden;
+      white-space: normal; /* Fix: override white-space: nowrap from .tabs-bar */
+      pointer-events: auto;
+      transform-origin: top left;
+    }
+
+    .nav-tab-menu.show {
+      display: block;
+      animation: menuFadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes menuFadeSlide {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .nav-tab-item:hover .nav-tab {
+      background: #f1f5fa;
+      color: #0f172a;
+    }
+
+    .nav-tab-item:hover .nav-tab i {
+      color: var(--primary);
+    }
+
+    .nav-tab-item.active-hover .nav-tab {
+      background: #eef5ff;
+      color: var(--primary);
+      box-shadow: 0 0 0 1px #bfdbfe;
+    }
+
+    .nav-tab-item.active-hover .nav-tab i {
+      color: var(--primary);
+    }
+
+    .menu-desc {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5fa 100%);
+      border-bottom: 1px solid #e2eaf4;
+      padding: 11px 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #475569;
+      font-weight: 500;
+      white-space: normal;
+      word-wrap: break-word;
+      display: block;
+    }
+
+    .menu-links {
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      white-space: normal;
+      max-height: 380px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .menu-links::-webkit-scrollbar {
+      width: 4px;
+    }
+    .menu-links::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .nav-menu-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      white-space: normal;
+      position: relative;
+    }
+
+    .nav-menu-link i:first-child {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f0f5fc;
+      color: #1d72f2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .nav-menu-link::after {
+      content: '\f054';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 9px;
+      color: #94a3b8;
+      margin-left: auto;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: all 0.18s ease;
+    }
+
+    .nav-menu-link:hover {
+      background: #eef5ff;
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    .nav-menu-link:hover i:first-child {
+      background: var(--primary);
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 2px 8px rgba(29, 114, 242, 0.3);
+    }
+
+    .nav-menu-link:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+      color: var(--primary);
+    }
+
+    /* ========================================================
+       MAIN DASHBOARD CONTAINER
+       ======================================================== */
+    .dashboard-container {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ========================================================
+       WELCOME HERO BANNER (FULL IMAGE DISPLAY)
+       ======================================================== */
+    .welcome-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      min-height: 205px;
+      display: flex;
+      align-items: center;
+    }
+
+    .welcome-text-side {
+      position: relative;
+      z-index: 3;
+      padding: 32px 38px;
+      max-width: 480px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 80%, rgba(255, 255, 255, 0) 100%);
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    }
+
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #091a36;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .welcome-wave {
+      font-size: 24px;
+      display: inline-block;
+      animation: waveHand 2.2s infinite;
+      transform-origin: 70% 70%;
+    }
+
+    @keyframes waveHand {
+      0% { transform: rotate( 0.0deg) }
+      10% { transform: rotate(14.0deg) }
+      20% { transform: rotate(-8.0deg) }
+      30% { transform: rotate(14.0deg) }
+      40% { transform: rotate(-4.0deg) }
+      50% { transform: rotate(10.0deg) }
+      60% { transform: rotate( 0.0deg) }
+      100% { transform: rotate( 0.0deg) }
+    }
+
+    .welcome-subtitle {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #52637a;
+      line-height: 1.4;
+    }
+
+    /* Banner image wrapper: displays the entire image without vertical or horizontal cropping */
+    .welcome-banner-img-wrap {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .welcome-banner-img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      object-position: right center;
+      display: block;
+    }
+
+    /* ========================================================
+       TOP 5 STATS CARDS ROW
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-blue {
+      background: #eef5ff;
+      color: #1d72f2;
+    }
+
+    .stat-icon-purple {
+      background: #f5effe;
+      color: #9333ea;
+    }
+
+    .stat-icon-orange {
+      background: #fff4ed;
+      color: #ea580c;
+    }
+
+    .stat-icon-green {
+      background: #edf9f0;
+      color: #16a34a;
+    }
+
+    .stat-icon-cyan {
+      background: #e8f6fd;
+      color: #0284c7;
+    }
+
+    .stat-content {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin: 1px 0 2px;
+    }
+
+    .stat-trend {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* ========================================================
+       MIDDLE SECTION: 3 COLUMNS (Trend, Distribution, Quick Actions)
+       ======================================================== */
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1.45fr 1.1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .dashboard-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-title-icon {
+      color: #1d72f2;
+      font-size: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b1f3b;
+      letter-spacing: -0.2px;
+    }
+
+    .filter-wrapper {
+      position: relative;
+    }
+
+    .filter-select-btn {
+      background: #ffffff;
+      border: 1px solid #d4deec;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #334155;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .filter-select-btn:hover {
+      border-color: #1d72f2;
+    }
+
+    .filter-dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      padding: 4px 0;
+      min-width: 140px;
+      z-index: 50;
+    }
+
+    .filter-dropdown-menu.active {
+      display: block;
+    }
+
+    .filter-item {
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #334155;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .filter-item:hover, .filter-item.active {
+      background: #eef5ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Trend Line Chart Container */
+    .chart-container-trend {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      width: 100%;
+    }
+
+    /* Distribution Donut Layout */
+    .distribution-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    .donut-chart-wrap {
+      position: relative;
+      width: 175px;
+      height: 175px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-inner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-total {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b1f3b;
+      line-height: 1.1;
+    }
+
+    .donut-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .distribution-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      font-size: 12.5px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legend-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-title {
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .legend-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      color: #0b1f3b;
+    }
+
+    .legend-count {
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .legend-pct {
+      min-width: 28px;
+      text-align: right;
+      color: #475569;
+    }
+
+    /* Quick Actions 2x3 Grid */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .quick-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-action-btn i {
+      font-size: 17px;
+    }
+
+    .quick-action-btn span {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Quick action button theme colors */
+    .btn-add-student {
+      background: #eef5ff;
+      border-color: #dbe8fd;
+      color: #1e40af;
+    }
+    .btn-add-student i { color: #1d72f2; }
+
+    .btn-add-teacher {
+      background: #f7f0fe;
+      border-color: #ebd8fc;
+      color: #6b21a8;
+    }
+    .btn-add-teacher i { color: #9333ea; }
+
+    .btn-mark-attendance {
+      background: #edf9f0;
+      border-color: #d3f3db;
+      color: #14532d;
+    }
+    .btn-mark-attendance i { color: #16a34a; }
+
+    .btn-collect-fees {
+      background: #fff8eb;
+      border-color: #feedc9;
+      color: #9a3412;
+    }
+    .btn-collect-fees i { color: #ea580c; }
+
+    .btn-create-notice {
+      background: #fef0f2;
+      border-color: #fcd5dc;
+      color: #9f1239;
+    }
+    .btn-create-notice i { color: #e11d48; }
+
+    .btn-generate-report {
+      background: #ebf6fe;
+      border-color: #d1ecfc;
+      color: #075985;
+    }
+    .btn-generate-report i { color: #0284c7; }
+
+    /* ========================================================
+       BOTTOM SECTION: 2 COLUMNS (Activities & Events)
+       ======================================================== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1d72f2;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .card-link:hover {
+      color: #1355b8;
+      text-decoration: underline;
+    }
+
+    /* Activities List */
+    .activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 6px 0;
+    }
+
+    .activity-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .activity-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      flex: 1;
+    }
+
+    .activity-time {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    /* Upcoming Events List */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .event-left-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .event-date-box {
+      width: 44px;
+      height: 46px;
+      background: #eef6ff;
+      border: 1px solid #cce3fd;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .event-day {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1d72f2;
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1d72f2;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .event-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .event-time {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .event-time i {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* ========================================================
+       MODAL STYLES FOR QUICK ACTIONS & NOTIFICATIONS
+       ======================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 520px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0b1f3b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    .modal-close-btn:hover {
+      background: #f1f5fa;
+      color: #0f172a;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.1);
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      height: 40px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    .form-submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Toast Popup Notification */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast-popup.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1280px) {
+      .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .middle-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .quick-actions-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand actions"
+          "top-nav top-nav";
+        gap: 6px 12px;
+        min-height: 108px;
+        padding: 8px 20px;
+      }
+
+      .brand-section {
+        grid-area: brand;
+      }
+
+      .header-actions {
+        grid-area: actions;
+      }
+
+      .top-nav-tabs {
+        grid-area: top-nav;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        gap: 4px;
+        padding: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+      }
+
+      .top-tab {
+        flex-shrink: 0;
+        padding: 6px 12px;
+      }
+
+      .tabs-nav-container {
+        top: 108px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .middle-grid {
+        grid-template-columns: 1fr;
+      }
+      .quick-actions-card {
+        grid-column: span 1;
+      }
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .welcome-banner-img-wrap {
+        opacity: 0.2;
+        max-width: 100%;
+      }
+      .welcome-text-side {
+        max-width: 100%;
+        background: transparent;
+      }
+      .search-wrapper {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: auto auto;
+        gap: 4px 8px;
+        padding: 8px 12px;
+      }
+
+      .brand-section {
+        min-width: 0;
+        gap: 6px;
+      }
+
+      .brand-logo-icon,
+      .brand-logo-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-title,
+      .brand-sub {
+        font-size: 12px;
+      }
+
+      .admin-pill {
+        font-size: 9px;
+        padding: 3px 7px;
+        margin-left: 2px;
+      }
+
+      .header-actions {
+        gap: 4px;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+
+      .user-info,
+      .user-chevron,
+      #notifBtn + .icon-btn {
+        display: none;
+      }
+
+      .user-profile {
+        padding: 2px;
+      }
+
+      .mobile-tabs-toggle {
+        display: flex;
+        flex-shrink: 0;
+      }
+
+      #notifPanel {
+        right: 0;
+        width: min(320px, calc(100vw - 24px));
+      }
+
+      #userDropdown {
+        width: min(260px, calc(100vw - 24px));
+      }
+
+      .tabs-nav-container {
+        position: relative;
+        top: auto;
+        gap: 4px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+
+      .top-nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        overflow: visible;
+      }
+
+      .top-nav-tabs:not(.open) {
+        display: none;
+      }
+
+      .top-tab {
+        min-width: 0;
+        padding: 6px 3px;
+        font-size: 10px;
+        line-height: 1.2;
+        white-space: normal;
+      }
+
+      .top-tab span {
+        text-align: center;
+      }
+
+      .tab-scroll-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+      }
+
+      .tabs-bar {
+        min-width: 0;
+        padding: 4px 2px;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+      }
+
+      .nav-tab-menu {
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-tab {
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+
+      .dashboard-container {
+        padding-top: 8px;
+        padding-bottom: 20px;
+        gap: 10px;
+      }
+
+      .welcome-card {
+        min-height: 120px;
+      }
+
+      .welcome-text-side {
+        padding: 16px 14px;
+      }
+
+      .welcome-title {
+        font-size: clamp(19px, 5.2vw, 24px);
+        line-height: 1.2;
+      }
+
+      .welcome-subtitle {
+        font-size: 13px;
+      }
+
+      .welcome-banner-img-wrap {
+        display: none;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-card {
+        min-width: 0;
+        gap: 9px;
+        padding: 12px 10px;
+      }
+
+      .stat-icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+
+      .stat-value {
+        font-size: clamp(15px, 4.6vw, 20px);
+      }
+
+      .stat-label {
+        font-size: 11.5px;
+      }
+
+      .dashboard-card {
+        min-width: 0;
+        padding: 16px;
+      }
+
+      .card-header-flex {
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .card-title {
+        font-size: 14px;
+      }
+
+      .filter-select-btn {
+        max-width: 150px;
+        font-size: 11px;
+      }
+
+      .chart-container-trend {
+        min-height: 190px;
+      }
+
+      .distribution-body {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .donut-chart-wrap {
+        width: 160px;
+        height: 160px;
+      }
+
+      .distribution-legend {
+        width: 100%;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .activity-item {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        align-items: start;
+        gap: 6px 10px;
+      }
+
+      .activity-desc {
+        font-size: 12.5px;
+      }
+
+      .activity-time {
+        grid-column: 2;
+      }
+
+      .event-item {
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .event-left-group {
+        min-width: 0;
+        gap: 10px;
+      }
+
+      .event-title {
+        font-size: 12.5px;
+      }
+
+      .event-time {
+        font-size: 11px;
+      }
+
+      .modal-box {
+        width: calc(100% - 24px);
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        padding: 18px;
+      }
+
+      .toast-popup {
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        left: 12px;
+        justify-content: center;
+        padding: 12px 14px;
+        font-size: 12.5px;
+      }
+
+      .top-header, .tabs-nav-container, .dashboard-container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="Return to School Website">
+      <div class="brand-logo-icon">
+        <!-- Blue Graduation Cap Icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (Exact 8 tabs matching design, no dropdowns) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab active" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="./student-management.html" class="top-tab" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="./attendance.html" class="top-tab" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="exam-result.html" class="top-tab" title="Examination">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Examination & Results</span>
+      </a>
+      <a href="timetable-admin.html" class="top-tab" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Right Icons & User Profile -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn">
+        <div class="user-avatar-wrap">
+          <!-- Young professional avatar -->
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+            <!-- Avatar Face & Neck -->
+            <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+            <!-- Hair -->
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+            <!-- Suit / Collar / Tie -->
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+        <i class="fa-solid fa-chevron-down user-chevron"></i>
+      </div>
+
+      <button
+        class="mobile-tabs-toggle"
+        id="mobileTabsToggle"
+        type="button"
+        aria-label="Open dashboard tabs"
+        aria-expanded="false"
+        aria-controls="topNavTabs"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- User Profile Dropdown (Super Admin) -->
+      <div class="dropdown-panel" id="userDropdown">
+        <div class="user-drop-header">
+          <div class="user-drop-avatar">
+            <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+              <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+              <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+              <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+              <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+              <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+              <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+              <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="user-drop-info">
+            <span class="user-drop-name">Admin</span>
+            <span class="user-drop-badge"><i class="fa-solid fa-shield-halved"></i> Super Admin</span>
+            <span class="user-drop-email">admin@schoolsystem.edu</span>
+          </div>
+        </div>
+
+        <div class="user-drop-divider"></div>
+
+        <a href="#" class="user-drop-item" onclick="showToast('Opened Profile settings')">
+          <i class="fa-regular fa-user" style="color:var(--primary); width:18px;"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened School Settings')">
+          <i class="fa-solid fa-sliders" style="color:#64748b; width:18px;"></i>
+          <span>System Preferences</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('System audit log active')">
+          <i class="fa-solid fa-clock-rotate-left" style="color:#16a34a; width:18px;"></i>
+          <span>Activity & Audit Logs</span>
+        </a>
+
+        <div class="user-drop-divider"></div>
+
+        <!-- Prominent Logout Button for Super Admin -->
+        <button class="user-logout-btn" onclick="confirmLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout (Super Admin)</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Notification Dropdown Panel -->
+  <div class="dropdown-panel" id="notifPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:14px; color:#0b1f3b;">Notifications</strong>
+      <span style="font-size:11px; color:#1d72f2; cursor:pointer;" onclick="showToast('All notifications marked as read')">Mark all read</span>
+    </div>
+    <div style="font-size:12.5px; color:#334155; display:flex; flex-direction:column; gap:8px;">
+      <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+        <i class="fa-solid fa-calendar-check" style="color:#1d72f2;"></i>
+        <span>Mid-Term Exam schedule published for Classes VI–X</span>
+      </div>
+      <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+        <i class="fa-solid fa-indian-rupee-sign" style="color:#16a34a;"></i>
+        <span>Fee payment of ₹ 12,000 received for Roll 1054</span>
+      </div>
+      <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+        <i class="fa-solid fa-user-plus" style="color:#9333ea;"></i>
+        <span>Aditi Sen enrolled in Class VI-A</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ========================================================
+       MAIN DASHBOARD CONTENT
+       ======================================================== -->
+  <main class="dashboard-container">
+
+    <!-- 1. WELCOME HERO BANNER (Full Modern School Building Banner) -->
+    <section class="welcome-card">
+      <div class="welcome-text-side">
+        <h1 class="welcome-title">
+          Welcome Back, Admin <span class="welcome-wave">👋</span>
+        </h1>
+        <p class="welcome-subtitle">
+          Here's what's happening in your school today.
+        </p>
+      </div>
+
+      <div class="welcome-banner-img-wrap">
+        <img 
+          src="../assets/Modern School Building Banner.png" 
+          alt="Modern School Building Banner" 
+          class="welcome-banner-img"
+        >
+      </div>
+    </section>
+
+    <!-- 2. SUMMARY METRIC CARDS (5 KPI CARDS) -->
+    <section class="stats-row">
+      <!-- Card 1: Total Students -->
+      <div class="stat-card">
+        <div class="stat-icon-box stat-icon-blue">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">1,248</span>
+          <span class="stat-label">Total Students</span>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +3.2%</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Total Teachers -->
+      <div class="stat-card">
+        <div class="stat-icon-box stat-icon-purple">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">78</span>
+          <span class="stat-label">Total Teachers</span>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +2.6%</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Classes -->
+      <div class="stat-card">
+        <div class="stat-icon-box stat-icon-orange">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">24</span>
+          <span class="stat-label">Total Classes</span>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +0.0%</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Attendance -->
+      <div class="stat-card">
+        <div class="stat-icon-box stat-icon-green">
+          <i class="fa-solid fa-clipboard-check"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">98%</span>
+          <span class="stat-label">Attendance</span>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +1.8%</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Fees Collected -->
+      <div class="stat-card">
+        <div class="stat-icon-box stat-icon-cyan">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">₹ 4,58,200</span>
+          <span class="stat-label">Fees Collected</span>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +12.4%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MIDDLE SECTION: 3 COLUMNS -->
+    <section class="middle-grid">
+      
+      <!-- Column 1: Student Enrollment Trend -->
+      <div class="dashboard-card">
+        <div class="card-header-flex">
+          <div class="card-title-group">
+            <i class="fa-solid fa-chart-column card-title-icon"></i>
+            <h2 class="card-title">Student Enrollment Trend</h2>
+          </div>
+          <div class="filter-wrapper">
+            <button class="filter-select-btn" id="academicYearBtn">
+              <span id="selectedYearText">This Academic Year</span>
+              <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: #64748b;"></i>
+            </button>
+            <div class="filter-dropdown-menu" id="academicYearMenu">
+              <div class="filter-item active" onclick="switchYear('This Academic Year', [920, 990, 1010, 1030, 1060, 1100, 1120, 1248], '1,248')">This Academic Year</div>
+              <div class="filter-item" onclick="switchYear('Previous Year', [810, 850, 890, 920, 950, 980, 1020, 1080], '1,080')">Previous Year (2025)</div>
+              <div class="filter-item" onclick="switchYear('Last 3 Years', [750, 800, 840, 880, 930, 990, 1090, 1248], '1,248')">Last 3 Years</div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-container-trend">
+          <canvas id="enrollmentTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Column 2: Student Distribution -->
+      <div class="dashboard-card">
+        <div class="card-header-flex">
+          <div class="card-title-group">
+            <i class="fa-solid fa-chart-pie card-title-icon"></i>
+            <h2 class="card-title">Student Distribution</h2>
+          </div>
+        </div>
+        
+        <div class="distribution-body">
+          <!-- Donut chart with center text -->
+          <div class="donut-chart-wrap">
+            <canvas id="studentDistributionChart"></canvas>
+            <div class="donut-inner-text">
+              <div class="donut-total">1,248</div>
+              <div class="donut-label">Students</div>
+            </div>
+          </div>
+
+          <!-- Distribution Legend breakdown -->
+          <div class="distribution-legend">
+            <div class="legend-row">
+              <div class="legend-info">
+                <span class="legend-dot" style="background-color: #1d72f2;"></span>
+                <span class="legend-title">Primary (I – V)</span>
+              </div>
+              <div class="legend-stats">
+                <span class="legend-count">412</span>
+                <span class="legend-pct">33%</span>
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <div class="legend-info">
+                <span class="legend-dot" style="background-color: #9333ea;"></span>
+                <span class="legend-title">Middle (VI – VIII)</span>
+              </div>
+              <div class="legend-stats">
+                <span class="legend-count">286</span>
+                <span class="legend-pct">23%</span>
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <div class="legend-info">
+                <span class="legend-dot" style="background-color: #10b981;"></span>
+                <span class="legend-title">Secondary (IX – X)</span>
+              </div>
+              <div class="legend-stats">
+                <span class="legend-count">308</span>
+                <span class="legend-pct">25%</span>
+              </div>
+            </div>
+
+            <div class="legend-row">
+              <div class="legend-info">
+                <span class="legend-dot" style="background-color: #f59e0b;"></span>
+                <span class="legend-title">Higher Sec. (XI – XII)</span>
+              </div>
+              <div class="legend-stats">
+                <span class="legend-count">242</span>
+                <span class="legend-pct">19%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Quick Actions -->
+      <div class="dashboard-card quick-actions-card">
+        <div class="card-header-flex">
+          <div class="card-title-group">
+            <i class="fa-solid fa-bolt card-title-icon"></i>
+            <h2 class="card-title">Quick Actions</h2>
+          </div>
+        </div>
+
+        <div class="quick-actions-grid">
+          <button class="quick-action-btn btn-add-student" onclick="openActionModal('Add Student', 'student')">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Add Student</span>
+          </button>
+
+          <button class="quick-action-btn btn-add-teacher" onclick="openActionModal('Add Teacher', 'teacher')">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Add Teacher</span>
+          </button>
+
+          <button class="quick-action-btn btn-mark-attendance" onclick="openActionModal('Mark Attendance', 'attendance')">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Mark Attendance</span>
+          </button>
+
+          <button class="quick-action-btn btn-collect-fees" onclick="openActionModal('Collect Fees', 'fees')">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <span>Collect Fees</span>
+          </button>
+
+          <button class="quick-action-btn btn-create-notice" onclick="openActionModal('Create Notice', 'notice')">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>Create Notice</span>
+          </button>
+
+          <button class="quick-action-btn btn-generate-report" onclick="openActionModal('Generate Report', 'report')">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Generate Report</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. BOTTOM SECTION: 2 COLUMNS (Activities & Events) -->
+    <section class="bottom-grid">
+
+      <!-- Column 1: Recent Activities -->
+      <div class="dashboard-card">
+        <div class="card-header-flex">
+          <div class="card-title-group">
+            <i class="fa-regular fa-clock card-title-icon"></i>
+            <h2 class="card-title">Recent Activities</h2>
+          </div>
+          <a href="#" class="card-link" onclick="showToast('Opened complete activity stream')">View All <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i></a>
+        </div>
+
+        <div class="activities-list">
+          <!-- Activity 1 -->
+          <div class="activity-item">
+            <div class="activity-icon-badge" style="background-color: #dcfce7; color: #16a34a;">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <span class="activity-desc">New student added: Aditi Sen (Class VI-A)</span>
+            <span class="activity-time">10 min ago</span>
+          </div>
+
+          <!-- Activity 2 -->
+          <div class="activity-item">
+            <div class="activity-icon-badge" style="background-color: #dbeafe; color: #1d72f2;">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <span class="activity-desc">Attendance marked for Class X-B</span>
+            <span class="activity-time">25 min ago</span>
+          </div>
+
+          <!-- Activity 3 -->
+          <div class="activity-item">
+            <div class="activity-icon-badge" style="background-color: #f3e8ff; color: #9333ea;">
+              <i class="fa-solid fa-credit-card"></i>
+            </div>
+            <span class="activity-desc">Fee received: ₹ 12,000 from Roll No. 1054</span>
+            <span class="activity-time">1 hour ago</span>
+          </div>
+
+          <!-- Activity 4 -->
+          <div class="activity-item">
+            <div class="activity-icon-badge" style="background-color: #ffedd5; color: #ea580c;">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <span class="activity-desc">New notice published: Parent–Teacher Meeting</span>
+            <span class="activity-time">2 hours ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Upcoming Events -->
+      <div class="dashboard-card">
+        <div class="card-header-flex">
+          <div class="card-title-group">
+            <i class="fa-regular fa-calendar-days card-title-icon"></i>
+            <h2 class="card-title">Upcoming Events</h2>
+          </div>
+          <a href="#" class="card-link" onclick="showToast('Opened School Calendar')">View Calendar <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i></a>
+        </div>
+
+        <div class="events-list">
+          <!-- Event 1 -->
+          <div class="event-item">
+            <div class="event-left-group">
+              <div class="event-date-box">
+                <span class="event-day">15</span>
+                <span class="event-month">Nov</span>
+              </div>
+              <span class="event-title">Parent-Teacher Meeting</span>
+            </div>
+            <div class="event-time">
+              <i class="fa-regular fa-clock"></i>
+              <span>10:00 AM – 01:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="event-item">
+            <div class="event-left-group">
+              <div class="event-date-box">
+                <span class="event-day">20</span>
+                <span class="event-month">Nov</span>
+              </div>
+              <span class="event-title">Annual Sports Day</span>
+            </div>
+            <div class="event-time">
+              <i class="fa-regular fa-clock"></i>
+              <span>09:00 AM – 04:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="event-item">
+            <div class="event-left-group">
+              <div class="event-date-box">
+                <span class="event-day">28</span>
+                <span class="event-month">Nov</span>
+              </div>
+              <span class="event-title">Mid-Term Exam (Classes VI – X)</span>
+            </div>
+            <div class="event-time">
+              <i class="fa-regular fa-clock"></i>
+              <span>09:30 AM – 12:30 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       MODAL POPUP FOR QUICK ACTIONS
+       ======================================================== -->
+  <div class="modal-backdrop" id="actionModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">
+          <i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i>
+          <span>Action</span>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modalBody">
+        <!-- Dynamic form generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="modal-backdrop" id="logoutModal" onclick="closeLogoutModalOnBackdrop(event)">
+    <div class="modal-box" style="max-width: 420px; text-align: center;">
+      <div style="width: 50px; height: 50px; background: #fee2e2; color: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 14px;">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #0b1f3b; margin-bottom: 8px;">Confirm Sign Out</h3>
+      <p style="font-size: 13.5px; color: #64748b; margin-bottom: 22px;">Are you sure you want to end your current session and sign out of the Admin Panel?</p>
+      <div style="display: flex; gap: 10px;">
+        <button style="flex: 1; height: 38px; border: 1px solid #dce4ee; background: #ffffff; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="closeLogoutModal()">Cancel</button>
+        <a href="login.html" onclick="logoutAdmin()" style="flex: 1; height: 38px; background: #dc2626; color: #ffffff; border-radius: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none;">Sign Out</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Popup Notification -->
+  <div class="toast-popup" id="toastBox">
+    <i class="fa-solid fa-circle-check" style="color: #4ade80; font-size:16px;"></i>
+    <span id="toastMsg">Action completed successfully</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT: CHARTS & INTERACTIVITY
+       ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // 1. Enrollment Trend Line Chart (April to November)
+    // ----------------------------------------------------
+    const trendCtx = document.getElementById('enrollmentTrendChart').getContext('2d');
+    
+    // Create gradient fill
+    const blueGradient = trendCtx.createLinearGradient(0, 0, 0, 220);
+    blueGradient.addColorStop(0, 'rgba(29, 114, 242, 0.28)');
+    blueGradient.addColorStop(1, 'rgba(29, 114, 242, 0.01)');
+
+    let currentHighlightText = '1,248';
+
+    // Custom plugin to draw the "1,248" callout badge on November data point
+    const novCalloutBadgePlugin = {
+      id: 'novCalloutBadge',
+      afterDatasetsDraw(chart) {
+        const { ctx, data } = chart;
+        const meta = chart.getDatasetMeta(0);
+        const lastIndex = data.datasets[0].data.length - 1;
+        const pt = meta.data[lastIndex];
+        if (!pt) return;
+
+        const x = pt.x;
+        const y = pt.y;
+        const text = currentHighlightText;
+
+        ctx.save();
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        const textMetrics = ctx.measureText(text);
+        const textWidth = textMetrics.width;
+        const paddingX = 8;
+        const badgeW = textWidth + paddingX * 2;
+        const badgeH = 21;
+        const radius = 5;
+        const badgeX = x - badgeW / 2;
+        const badgeY = y - badgeH - 7;
+
+        // Draw bubble
+        ctx.fillStyle = '#1d72f2';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(badgeX, badgeY, badgeW, badgeH, radius);
+        } else {
+          ctx.rect(badgeX, badgeY, badgeW, badgeH);
+        }
+        ctx.fill();
+
+        // Draw small pointer arrow
+        ctx.beginPath();
+        ctx.moveTo(x - 5, badgeY + badgeH);
+        ctx.lineTo(x + 5, badgeY + badgeH);
+        ctx.lineTo(x, y - 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Draw badge text
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, badgeY + badgeH / 2);
+        ctx.restore();
+      }
+    };
+
+    const trendChart = new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+        datasets: [{
+          label: 'Students',
+          data: [920, 990, 1010, 1030, 1060, 1100, 1120, 1248],
+          borderColor: '#1d72f2',
+          borderWidth: 2.5,
+          backgroundColor: blueGradient,
+          fill: true,
+          tension: 0.35,
+          pointBackgroundColor: '#1d72f2',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 4.5,
+          pointHoverRadius: 6.5,
+          pointHoverBackgroundColor: '#1d72f2',
+          pointHoverBorderColor: '#ffffff',
+          pointHoverBorderWidth: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' },
+            padding: 9,
+            cornerRadius: 7,
+            displayColors: false,
+            callbacks: {
+              label: function(context) {
+                return `Students: ${context.parsed.y.toLocaleString()}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: '#64748b',
+              font: { family: 'Plus Jakarta Sans', size: 11.5, weight: '500' }
+            }
+          },
+          y: {
+            min: 800,
+            max: 1300,
+            ticks: {
+              stepSize: 100,
+              color: '#64748b',
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' },
+              callback: function(value) {
+                return value.toLocaleString();
+              }
+            },
+            grid: {
+              color: '#f1f5f9',
+              drawBorder: false
+            }
+          }
+        }
+      },
+      plugins: [novCalloutBadgePlugin]
+    });
+
+    // ----------------------------------------------------
+    // 2. Student Distribution Donut Chart
+    // ----------------------------------------------------
+    const distCtx = document.getElementById('studentDistributionChart').getContext('2d');
+    const distributionChart = new Chart(distCtx, {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'Primary (I – V)',
+          'Middle (VI – VIII)',
+          'Secondary (IX – X)',
+          'Higher Sec. (XI – XII)'
+        ],
+        datasets: [{
+          data: [412, 286, 308, 242],
+          backgroundColor: [
+            '#1d72f2', // Primary Blue
+            '#9333ea', // Middle Purple
+            '#10b981', // Secondary Teal/Green
+            '#f59e0b'  // Higher Sec Amber
+          ],
+          borderWidth: 3,
+          borderColor: '#ffffff',
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '72%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+            padding: 9,
+            cornerRadius: 7,
+            callbacks: {
+              label: function(context) {
+                const total = 1248;
+                const val = context.parsed;
+                const pct = Math.round((val / total) * 100);
+                return ` ${val} students (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // ----------------------------------------------------
+    // 3. Tab Bar Horizontal Scroll Controls (if present)
+    // ----------------------------------------------------
+    const mobileTabsToggle = document.getElementById('mobileTabsToggle');
+    const topNavTabs = document.getElementById('topNavTabs');
+
+    if (mobileTabsToggle && topNavTabs) {
+      mobileTabsToggle.addEventListener('click', () => {
+        const isOpen = topNavTabs.classList.toggle('open');
+        mobileTabsToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileTabsToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Close dashboard tabs' : 'Open dashboard tabs'
+        );
+
+        const icon = mobileTabsToggle.querySelector('i');
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+      });
+
+      topNavTabs.addEventListener('click', (event) => {
+        if (event.target.closest('a') && topNavTabs.classList.contains('open')) {
+          mobileTabsToggle.click();
+        }
+      });
+    }
+
+    const tabsBar = document.getElementById('tabsBar');
+    const tabScrollLeft = document.getElementById('tabScrollLeft');
+    const tabScrollRight = document.getElementById('tabScrollRight');
+
+    if (tabsBar && tabScrollLeft && tabScrollRight) {
+      tabScrollLeft.addEventListener('click', () => {
+        tabsBar.scrollBy({ left: -260, behavior: 'smooth' });
+      });
+
+      tabScrollRight.addEventListener('click', () => {
+        tabsBar.scrollBy({ left: 260, behavior: 'smooth' });
+      });
+
+      tabsBar.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          tabsBar.scrollLeft += e.deltaY;
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // 4. Dropdowns, Filters & Modal Interactivity
+    // ----------------------------------------------------
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPanel = document.getElementById('notifPanel');
+    const userProfileBtn = document.getElementById('userProfileBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    const academicYearBtn = document.getElementById('academicYearBtn');
+    const academicYearMenu = document.getElementById('academicYearMenu');
+
+    // Notifications toggle
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.remove('active');
+      academicYearMenu.classList.remove('active');
+      notifPanel.classList.toggle('active');
+    });
+
+    // Profile dropdown toggle
+    userProfileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.remove('active');
+      academicYearMenu.classList.remove('active');
+      userDropdown.classList.toggle('active');
+    });
+
+    // Filter year dropdown toggle
+    academicYearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.remove('active');
+      userDropdown.classList.remove('active');
+      academicYearMenu.classList.toggle('active');
+    });
+
+    // Global close on outer click
+    document.addEventListener('click', () => {
+      notifPanel.classList.remove('active');
+      userDropdown.classList.remove('active');
+      academicYearMenu.classList.remove('active');
+    });
+
+    notifPanel.addEventListener('click', (e) => e.stopPropagation());
+    userDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+    // Switch Academic Year
+    function switchYear(label, dataPoints, badgeVal) {
+      document.getElementById('selectedYearText').textContent = label;
+      currentHighlightText = badgeVal;
+      trendChart.data.datasets[0].data = dataPoints;
+      trendChart.update();
+      academicYearMenu.classList.remove('active');
+      showToast(`Showing enrollment for: ${label}`);
+    }
+
+    // Live search simulation
+    const globalSearch = document.getElementById('globalSearch');
+    if (globalSearch) {
+      globalSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && globalSearch.value.trim() !== '') {
+          showToast(`Searching for: "${globalSearch.value.trim()}"...`);
+        }
+      });
+    }
+
+    // Toast Popup Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('show');
+      }, 3000);
+    }
+
+    // Modal logic for Quick Actions
+    function openActionModal(title, type) {
+      const modal = document.getElementById('actionModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+
+      modalTitle.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--primary);"></i> <span>${title}</span>`;
+      
+      let html = '';
+      if (type === 'student') {
+        html = `
+          <div class="form-group">
+            <label>Student Full Name</label>
+            <input type="text" class="form-control" placeholder="e.g. Rahul Sharma" required id="stdName">
+          </div>
+          <div class="form-group">
+            <label>Class & Section</label>
+            <input type="text" class="form-control" placeholder="e.g. Class VII-B">
+          </div>
+          <div class="form-group">
+            <label>Parent Contact Phone</label>
+            <input type="tel" class="form-control" placeholder="+91 98765 43210">
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Student registered successfully!')">Save Student</button>
+        `;
+      } else if (type === 'teacher') {
+        html = `
+          <div class="form-group">
+            <label>Teacher Full Name</label>
+            <input type="text" class="form-control" placeholder="e.g. Dr. Priya Verma">
+          </div>
+          <div class="form-group">
+            <label>Subject Specialization</label>
+            <input type="text" class="form-control" placeholder="e.g. Mathematics / Physics">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="priya.verma@school.edu">
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Teacher profile created!')">Save Teacher</button>
+        `;
+      } else if (type === 'attendance') {
+        html = `
+          <div class="form-group">
+            <label>Select Class</label>
+            <select class="form-control">
+              <option>Class X-A</option>
+              <option>Class X-B</option>
+              <option>Class IX-A</option>
+              <option>Class VIII-C</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" value="2026-11-12">
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Class attendance marked!')">Submit Attendance</button>
+        `;
+      } else if (type === 'fees') {
+        html = `
+          <div class="form-group">
+            <label>Student Roll No. / Admission No.</label>
+            <input type="text" class="form-control" placeholder="e.g. 1054">
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" class="form-control" placeholder="e.g. 12000">
+          </div>
+          <div class="form-group">
+            <label>Payment Mode</label>
+            <select class="form-control">
+              <option>UPI / Online Transfer</option>
+              <option>Cheque / DD</option>
+              <option>Cash</option>
+            </select>
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Fee receipt ₹ 12,000 generated!')">Generate Receipt</button>
+        `;
+      } else if (type === 'notice') {
+        html = `
+          <div class="form-group">
+            <label>Notice Title</label>
+            <input type="text" class="form-control" placeholder="e.g. Winter Holiday Schedule">
+          </div>
+          <div class="form-group">
+            <label>Target Audience</label>
+            <select class="form-control">
+              <option>All Students & Parents</option>
+              <option>Teachers & Staff</option>
+              <option>Senior Secondary Only</option>
+            </select>
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Notice published to school portal!')">Publish Notice</button>
+        `;
+      } else {
+        html = `
+          <div class="form-group">
+            <label>Report Type</label>
+            <select class="form-control">
+              <option>Monthly Attendance Report</option>
+              <option>Academic Performance Summary</option>
+              <option>Fee Collection & Defaulters</option>
+            </select>
+          </div>
+          <button class="form-submit-btn" onclick="submitModalAction('Report exported as PDF!')">Export PDF / Excel</button>
+        `;
+      }
+
+      modalBody.innerHTML = html;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('actionModal').classList.remove('active');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'actionModal') {
+        closeModal();
+      }
+    }
+
+    function submitModalAction(msg) {
+      closeModal();
+      showToast(msg);
+    }
+
+    // Logout Modal
+    function logoutAdmin() {
+      sessionStorage.removeItem('adminToken');
+      sessionStorage.removeItem('admin');
+    }
+
+    function confirmLogout() {
+      document.getElementById('logoutModal').classList.add('active');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('active');
+    }
+
+    function closeLogoutModalOnBackdrop(e) {
+      if (e.target.id === 'logoutModal') {
+        closeLogoutModal();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --navy: #0b1f3b;
+      --navy-dark: #07152b;
+      --navy-light: #162a4d;
+      --table-header: #0b3b82;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #f97316;
+      --warning-bg: #ffedd5;
+      --shadow-xs: 0 1px 3px rgba(18, 43, 73, 0.04);
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.04);
+      --shadow-md: 0 4px 18px rgba(18, 43, 73, 0.06);
+      --shadow-lg: 0 10px 30px rgba(18, 43, 73, 0.1);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ========================================================
+       TOP HEADER BAR (Matching admin/index.html)
+       ======================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 16px;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.03);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: var(--primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Top Navigation Tabs */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 6px;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    /* Header Right Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+    }
+
+    .user-avatar-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .user-chevron {
+      color: #64748b;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Dropdown Menus */
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 52px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .dropdown-panel.active {
+      display: block;
+      animation: dropdownFadeIn 0.18s ease-out;
+    }
+
+    @keyframes dropdownFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #notifPanel {
+      right: 140px;
+      width: 320px;
+    }
+
+    #userDropdown {
+      right: 0;
+      width: 260px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .user-drop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 10px;
+    }
+
+    .user-drop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-drop-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .user-drop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .user-drop-email {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .user-drop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .user-drop-item:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .user-drop-divider {
+      height: 1px;
+      background: #e2eaf4;
+      margin: 8px 0;
+    }
+
+    .user-logout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .user-logout-btn:hover {
+      background: #fecaca;
+      border-color: #fca5a5;
+    }
+
+    /* ========================================================
+       FULL WIDTH ATTENDANCE PAGE CONTAINER
+       ======================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 20px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       1. HERO BANNER (Full Width)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b50b8 0%, #17388e 100%);
+      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.14);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      z-index: 1;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px 42px;
+      max-width: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b1f3b;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-breadcrumb i.fa-house {
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    .breadcrumb-sep {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .highlight-yellow {
+      color: #facc15;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 500px;
+    }
+
+    .hero-accent-bar {
+      width: 50px;
+      height: 4px;
+      background: #facc15;
+      border-radius: 9999px;
+      margin-top: 14px;
+    }
+
+    /* ========================================================
+       2. KPI STAT CARDS (Full Width 4 in a row)
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.blue {
+      background: #eaf2ff;
+      color: var(--primary);
+    }
+
+    .stat-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .stat-icon-wrap.red {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .stat-icon-wrap.orange {
+      background: #ffedd5;
+      color: #f97316;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================
+       3. SUB-TABS NAVIGATION (Pills)
+       ======================================================== */
+    .subtabs-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+    }
+
+    .subtab-btn i {
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .subtab-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.35);
+    }
+
+    .subtab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       4. MAIN TWO-COLUMN CONTENT GRID (Full Width)
+       ======================================================== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* ========================================================
+       LEFT COLUMN: TABLE CONTAINER CARD
+       ======================================================== */
+    .attendance-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* Filter Controls Bar */
+    .filter-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-inputs-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .select-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 42px 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      min-width: 145px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    /* Date Filter Box */
+    .date-filter-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      position: relative;
+      min-width: 180px;
+      transition: all 0.2s ease;
+    }
+
+    .date-filter-box:hover {
+      border-color: #cbd5e1;
+    }
+
+    .date-filter-box i.fa-calendar-days {
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .date-filter-box .date-chevron {
+      margin-left: auto;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .date-hidden-input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+    }
+
+    /* Load Students Button */
+    .btn-load-students {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 3px 12px rgba(29, 114, 242, 0.28);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-load-students:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(29, 114, 242, 0.38);
+    }
+
+    .btn-load-students:active {
+      transform: translateY(0);
+    }
+
+    .btn-load-students.spinning i {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Table Component */
+    .table-wrapper {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .attendance-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .records-table tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .records-table td {
+      padding: 10px;
+      color: #334155;
+    }
+
+    .history-present {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .history-absent {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .history-rate {
+      color: #0b1f3b;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .attendance-table thead th {
+      background: var(--table-header);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 14px 18px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .attendance-table tbody tr {
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s ease;
+    }
+
+    .attendance-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .attendance-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .attendance-table td {
+      padding: 12px 18px;
+      font-size: 13px;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    /* Table Custom Checkbox */
+    .table-checkbox {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1.5px solid #cbd5e1;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .table-index {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .table-adm {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Student Name + Avatar */
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e0f2fe;
+      flex-shrink: 0;
+      border: 1.5px solid #e2eaf4;
+    }
+
+    .student-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Attendance Toggle Buttons */
+    .attendance-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      user-select: none;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .toggle-pill i {
+      font-size: 9px;
+      transition: color 0.2s ease;
+    }
+
+    /* Present Pill States */
+    .toggle-pill.present.active {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.15);
+    }
+
+    .toggle-pill.present.active i {
+      color: var(--success);
+    }
+
+    .toggle-pill.present:not(.active):hover {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    /* Absent Pill States */
+    .toggle-pill.absent.active {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.15);
+    }
+
+    .toggle-pill.absent.active i {
+      color: var(--danger);
+    }
+
+    .toggle-pill.absent:not(.active):hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    /* Table Footer Action Row */
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .mark-all-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0b1f3b;
+      user-select: none;
+    }
+
+    .mark-all-group input {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .footer-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      color: var(--primary);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .btn-save {
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      padding: 11px 24px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+      transition: all 0.2s ease;
+    }
+
+    .btn-save:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(29, 114, 242, 0.42);
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: SIDEBAR CARDS (Today's Summary & Quick Actions)
+       ======================================================== */
+    .sidebar-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Common Sidebar Card Box */
+    .side-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-card-header i {
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .side-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Today's Summary Side-by-Side Content */
+    .summary-card-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 0;
+    }
+
+    /* Donut Gauge Chart */
+    .donut-svg-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+    }
+
+    .donut-center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b1f3b;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .donut-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Summary Stats List */
+    .summary-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .summary-stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+
+    .stat-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .status-circle-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .status-circle-dot.green {
+      background: #16a34a;
+    }
+
+    .status-circle-dot.red {
+      background: #ef4444;
+    }
+
+    .status-circle-dot.gray {
+      background: #94a3b8;
+    }
+
+    .stat-val-text {
+      font-weight: 800;
+      color: #0b1f3b;
+      font-size: 14px;
+    }
+
+    /* Quick Actions Links */
+    .quick-actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quick-action-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .quick-action-item:hover {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
+      transform: translateX(3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .action-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .action-icon-wrap.blue {
+      background: #e0f2fe;
+      color: var(--primary);
+    }
+
+    .action-icon-wrap.pink {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .action-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .action-chevron {
+      color: var(--primary);
+      font-size: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .quick-action-item:hover .action-chevron {
+      transform: translateX(2px);
+    }
+
+    /* ========================================================
+       MODAL STYLES (Records, Summary, Download)
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 59, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: modalFade 0.2s ease;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title-wrap i {
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5fa;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #f8fafc;
+      border-bottom-left-radius: var(--radius-xl);
+      border-bottom-right-radius: var(--radius-xl);
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-box i {
+      color: #4ade80;
+      font-size: 16px;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .top-header {
+        padding: 6px 16px;
+      }
+
+      .page-container {
+        padding: 16px 16px 30px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sidebar-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-tabs-toggle {
+        display: flex;
+      }
+
+      .top-nav-tabs {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 76px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-md);
+        flex-direction: column;
+        padding: 12px;
+        align-items: stretch;
+        z-index: 100;
+      }
+
+      .top-nav-tabs.open {
+        display: flex;
+      }
+
+      .top-tab {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 14px;
+        border-radius: 8px;
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      .hero-content {
+        padding: 24px 28px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 6px 12px;
+        gap: 8px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .header-actions>.icon-btn[title="Help & Support"] {
+        display: none;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .user-avatar-wrap {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-title,
+      .brand-sub {
+        font-size: 12.5px;
+      }
+
+      .mobile-tabs-toggle {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+
+      .page-container {
+        padding: 12px 12px 24px;
+        gap: 14px;
+      }
+
+      .hero-banner {
+        height: auto;
+        min-height: 190px;
+        isolation: isolate;
+      }
+
+      .hero-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(90deg,
+            rgba(5, 25, 62, 0.88) 0%,
+            rgba(5, 35, 82, 0.72) 58%,
+            rgba(5, 45, 98, 0.2) 100%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        padding: 20px 16px;
+        z-index: 3;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+      }
+
+      .hero-title {
+        font-size: clamp(21px, 5.8vw, 28px);
+        color: #ffffff;
+      }
+
+      .hero-subtitle {
+        font-size: 13px;
+        color: #ffffff;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-card {
+        min-width: 0;
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .stat-icon-wrap {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        font-size: 18px;
+      }
+
+      .stat-number {
+        font-size: 21px;
+      }
+
+      .stat-title {
+        font-size: 11.5px;
+      }
+
+      .subtabs-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .subtab-btn {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 8px;
+        font-size: 12px;
+        line-height: 1.25;
+        white-space: normal;
+      }
+
+      .subtab-btn:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .attendance-card {
+        min-width: 0;
+        padding: 14px;
+        gap: 14px;
+      }
+
+      .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .filter-inputs-group {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .filter-item,
+      .select-wrapper {
+        width: 100%;
+      }
+
+      .filter-select,
+      .date-filter-box {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+      }
+
+      .btn-load-students {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+      }
+
+      .table-wrapper {
+        overflow: visible;
+        border: 0;
+      }
+
+      .attendance-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .attendance-table thead {
+        display: none;
+      }
+
+      .attendance-table tbody {
+        display: grid;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .attendance-table tbody tr,
+      .attendance-table tbody tr:last-child {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .attendance-table tbody tr:hover {
+        background: #ffffff;
+      }
+
+      .attendance-table tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 7px 0;
+        border: 0;
+        font-size: 12.5px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .attendance-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 3px;
+        color: var(--text-muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .attendance-table tbody td[data-label="Select"] {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-items: center;
+      }
+
+      .attendance-table tbody td[data-label="Select"]::before,
+      .attendance-table tbody td[data-label="#"]::before {
+        display: none;
+      }
+
+      .attendance-table tbody td[data-label="#"] {
+        display: none;
+      }
+
+      .attendance-table tbody td[data-label="Admission No."] {
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: column;
+      }
+
+      .attendance-table tbody td[data-label="Student Name"],
+      .attendance-table tbody td[data-label="Attendance"] {
+        grid-column: 1 / -1;
+        flex-direction: column;
+      }
+
+      .attendance-table tbody td[colspan] {
+        grid-column: 1 / -1;
+        align-items: center;
+        text-align: center;
+      }
+
+      .attendance-toggles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+      }
+
+      .student-cell {
+        min-width: 0;
+      }
+
+      .student-name {
+        overflow-wrap: anywhere;
+      }
+
+      .toggle-pill {
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 10px;
+      }
+
+      .table-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .footer-actions-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+      }
+
+      .footer-actions-group button {
+        justify-content: center;
+        min-width: 0;
+        padding: 10px 8px;
+      }
+
+      .summary-card-body {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .summary-stats-list {
+        width: 100%;
+      }
+
+      .user-info,
+      .user-chevron {
+        display: none;
+      }
+
+      .modal-overlay {
+        padding: 12px;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        border-radius: 14px;
+      }
+
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding: 16px;
+      }
+
+      .modal-title {
+        font-size: 15px;
+      }
+
+      .modal-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .modal-footer button {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+
+      .modal-body input[type="date"] {
+        min-width: 0;
+        font-size: 12px;
+      }
+
+      #notifPanel {
+        right: 0;
+        width: min(320px, calc(100vw - 24px));
+      }
+
+      .records-table-wrapper {
+        overflow: visible;
+      }
+
+      .records-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .records-table thead {
+        display: none;
+      }
+
+      .records-table tbody {
+        display: grid;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .records-table tbody tr {
+        display: grid;
+        min-width: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 12px;
+      }
+
+      .records-table tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: left !important;
+        overflow-wrap: anywhere;
+      }
+
+      .records-table tbody td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .records-table tbody td:nth-child(1),
+      .records-table tbody td:nth-child(2),
+      .records-table tbody td:nth-child(5) {
+        grid-column: 1 / -1;
+      }
+
+      .report-date-range {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 8px !important;
+      }
+
+      .report-date-range input[type="date"] {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row {
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .stat-icon-wrap {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+
+      .stat-number {
+        font-size: 19px;
+      }
+
+      .stat-title {
+        font-size: 10.5px;
+      }
+
+      .subtab-btn {
+        font-size: 11px;
+        gap: 5px;
+        padding: 10px 6px;
+      }
+
+      .attendance-card {
+        padding: 12px;
+      }
+
+      .toggle-pill {
+        gap: 5px;
+        padding: 8px 6px;
+        font-size: 11.5px;
+      }
+
+      .mark-all-group {
+        font-size: 12.5px;
+      }
+    }
+
+    @media print {
+
+      .top-header,
+      .hero-banner,
+      .subtabs-container,
+      .filter-bar,
+      .table-footer,
+      .sidebar-cards,
+      .modal-overlay,
+      .toast-box {
+        display: none !important;
+      }
+
+      body,
+      .page-container {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+
+      .content-grid {
+        display: block !important;
+      }
+
+      .attendance-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      .attendance-table {
+        min-width: 100% !important;
+      }
+
+      .attendance-table thead th {
+        background: #0b3b82 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR (Exact Match to admin/index.html)
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="Return to School Website">
+      <div class="brand-logo-icon">
+        <!-- Blue Graduation Cap Icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (Exact 8 tabs matching index.html, Attendance active) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="student-management.html" class="top-tab" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="attendance.html" class="top-tab active" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="exam-result.html" class="top-tab" title="Examination">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Examination</span>
+      </a>
+      <a href="timetable-admin.html" class="top-tab" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Right Icons & User Profile -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn">
+        <div class="user-avatar-wrap">
+          <!-- Young professional avatar -->
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a" />
+            <circle cx="18" cy="13" r="6" fill="#fcd34d" />
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z"
+              fill="#3b2d18" />
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a" />
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8" />
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff" />
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+        <i class="fa-solid fa-chevron-down user-chevron"></i>
+      </div>
+
+      <button class="mobile-tabs-toggle" id="mobileTabsToggle" type="button" aria-label="Open dashboard tabs"
+        aria-expanded="false" aria-controls="topNavTabs">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- User Profile Dropdown (Super Admin) -->
+      <div class="dropdown-panel" id="userDropdown">
+        <div class="user-drop-header">
+          <div class="user-drop-avatar">
+            <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+              <circle cx="18" cy="18" r="18" fill="#1e3a8a" />
+              <circle cx="18" cy="13" r="6" fill="#fcd34d" />
+              <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z"
+                fill="#3b2d18" />
+              <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a" />
+              <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8" />
+              <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff" />
+              <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff" />
+            </svg>
+          </div>
+          <div class="user-drop-info">
+            <span class="user-drop-name">Admin</span>
+            <span class="user-drop-badge"><i class="fa-solid fa-shield-halved"></i> Super Admin</span>
+            <span class="user-drop-email">admin@schoolsystem.edu</span>
+          </div>
+        </div>
+
+        <div class="user-drop-divider"></div>
+
+        <a href="index.html" class="user-drop-item">
+          <i class="fa-solid fa-gauge" style="color:var(--primary); width:18px;"></i>
+          <span>Admin Dashboard</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened Profile settings')">
+          <i class="fa-regular fa-user" style="color:#64748b; width:18px;"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened School Settings')">
+          <i class="fa-solid fa-sliders" style="color:#64748b; width:18px;"></i>
+          <span>System Preferences</span>
+        </a>
+
+        <div class="user-drop-divider"></div>
+
+        <button class="user-logout-btn" onclick="confirmLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout (Super Admin)</span>
+        </button>
+      </div>
+
+      <!-- Notification Dropdown Panel -->
+      <div class="dropdown-panel" id="notifPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px; color:#0b1f3b;">Notifications</strong>
+          <span style="font-size:11px; color:#1d72f2; cursor:pointer;"
+            onclick="showToast('All notifications marked as read')">Mark read</span>
+        </div>
+        <div style="font-size:12.5px; color:#334155; display:flex; flex-direction:column; gap:8px;">
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-calendar-check" style="color:#1d72f2;"></i>
+            <span>Class 10-A attendance recorded (94.8% rate)</span>
+          </div>
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-circle-exclamation" style="color:#f97316;"></i>
+            <span>3 students absent in Class 9-B</span>
+          </div>
+          <div
+            style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-file-pdf" style="color:#16a34a;"></i>
+            <span>Daily school attendance report generated</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN ATTENDANCE CONTENT (Full Width Layout)
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. HERO BANNER -->
+    <section class="hero-banner">
+      <img src="../assets/attendance-admin.png" alt="Attendance Management" class="hero-bg-img"
+        onerror="this.onerror=null; this.src='assets/attendance-admin.png';">
+
+      <div class="hero-content">
+        <div class="hero-breadcrumb">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+          <i class="fa-solid fa-chevron-right breadcrumb-sep"></i>
+          <span>Attendance</span>
+        </div>
+        <h1 class="hero-title">Attendance <span class="highlight-yellow">Management</span></h1>
+        <p class="hero-subtitle">Record, manage and track daily student attendance across Classes 1 to 10 by section.
+        </p>
+        <div class="hero-accent-bar"></div>
+      </div>
+    </section>
+
+    <!-- 2. KPI METRIC STAT CARDS (4 in a row matching mockup) -->
+    <section class="stats-row">
+      <!-- Card 1: Total Students -->
+      <div class="stat-card">
+        <div class="stat-icon-wrap blue">
+          <i class="fa-solid fa-user-group"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="kpiTotalStudents">1,250</span>
+          <span class="stat-title">Total Students</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Present Today -->
+      <div class="stat-card">
+        <div class="stat-icon-wrap green">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="kpiPresentToday">1,180</span>
+          <span class="stat-title">Present Today</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Absent Today -->
+      <div class="stat-card">
+        <div class="stat-icon-wrap red">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="kpiAbsentToday">52</span>
+          <span class="stat-title">Absent Today</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Attendance Rate -->
+      <div class="stat-card">
+        <div class="stat-icon-wrap orange">
+          <i class="fa-solid fa-chart-simple"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="kpiAttendanceRate">94.8%</span>
+          <span class="stat-title">Attendance Rate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SUB-TABS NAVIGATION (Pills) -->
+    <section class="subtabs-container">
+      <button class="subtab-btn active" id="tabMarkAttendance" onclick="switchSubTab('mark')">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Mark Attendance</span>
+      </button>
+      <button class="subtab-btn" id="tabAttendanceRecords" onclick="switchSubTab('records')">
+        <i class="fa-regular fa-file-lines"></i>
+        <span>Attendance Records</span>
+      </button>
+      <button class="subtab-btn" id="tabAttendanceReports" onclick="switchSubTab('reports')">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Attendance Reports</span>
+      </button>
+    </section>
+
+    <!-- 4. MAIN TWO-COLUMN CONTENT GRID (Full Width) -->
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN: STUDENTS TABLE CARD -->
+      <div class="attendance-card">
+
+        <!-- Filter Controls Bar -->
+        <div class="filter-bar">
+          <div class="filter-inputs-group">
+            <!-- Class Select: From Class 1 to 10 -->
+            <div class="filter-item">
+              <label class="filter-label" for="classSelect">Class</label>
+              <div class="select-wrapper">
+                <select id="classSelect" class="filter-select" onchange="onClassChange()">
+                  <option value="Class 1">Class 1</option>
+                  <option value="Class 2">Class 2</option>
+                  <option value="Class 3">Class 3</option>
+                  <option value="Class 4">Class 4</option>
+                  <option value="Class 5">Class 5</option>
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10" selected>Class 10</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <!-- Section Select -->
+            <div class="filter-item">
+              <label class="filter-label" for="sectionSelect">Section</label>
+              <div class="select-wrapper">
+                <select id="sectionSelect" class="filter-select" onchange="onSectionChange()">
+                  <option value="A" selected>A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <!-- Date Selector -->
+            <div class="filter-item">
+              <label class="filter-label" for="datePickerInput">Date</label>
+              <div class="date-filter-box" onclick="document.getElementById('datePickerInput').showPicker()">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span id="dateDisplayLabel">17 Nov 2026</span>
+                <i class="fa-solid fa-chevron-down date-chevron"></i>
+                <input type="date" id="datePickerInput" class="date-hidden-input" value="2026-11-17"
+                  onchange="onDateChange(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Load Students Action Button -->
+          <button class="btn-load-students" id="btnLoadStudents" onclick="loadStudentsAction()">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Load Students</span>
+          </button>
+        </div>
+
+        <!-- Student Attendance Table -->
+        <div class="table-wrapper">
+          <table class="attendance-table" id="attendanceTable">
+            <thead>
+              <tr>
+                <th style="width: 44px; text-align: center;">
+                  <input type="checkbox" id="selectAllHeader" class="table-checkbox"
+                    onchange="toggleSelectAllRows(this.checked)" title="Select All">
+                </th>
+                <th style="width: 50px;">#</th>
+                <th style="width: 150px;">Admission No.</th>
+                <th>Student Name</th>
+                <th style="width: 230px;">Attendance</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer Actions -->
+        <div class="table-footer">
+          <label class="mark-all-group">
+            <input type="checkbox" id="markAllPresentCheckbox" onchange="onMarkAllPresentToggle(this.checked)">
+            <span>Mark All Present</span>
+          </label>
+
+          <div class="footer-actions-group">
+            <button class="btn-reset" onclick="resetAttendance()" title="Reset to initial values">
+              <i class="fa-solid fa-rotate"></i>
+              <span>Reset</span>
+            </button>
+            <button class="btn-save" onclick="saveAttendance()" title="Save Attendance">
+              <i class="fa-regular fa-floppy-disk"></i>
+              <span>Save Attendance</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR CARDS -->
+      <aside class="sidebar-cards">
+
+        <!-- Card 1: Today's Summary -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h2 class="side-card-title">Today's Summary</h2>
+          </div>
+
+          <!-- Side-by-Side: Circular Donut Gauge on Left, Stats on Right -->
+          <div class="summary-card-body">
+            <!-- Donut SVG Wrap -->
+            <div class="donut-svg-wrap">
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <!-- Background track circle -->
+                <circle cx="70" cy="70" r="56" stroke="#f1f5f9" stroke-width="13" fill="none" />
+                <!-- Absent arc (red) -->
+                <circle id="donutAbsentCircle" cx="70" cy="70" r="56" stroke="#ef4444" stroke-width="13" fill="none"
+                  stroke-dasharray="351.86" stroke-dashoffset="0" stroke-linecap="round"
+                  transform="rotate(-90 70 70)" />
+                <!-- Present arc (green) -->
+                <circle id="donutPresentCircle" cx="70" cy="70" r="56" stroke="#16a34a" stroke-width="13" fill="none"
+                  stroke-dasharray="351.86" stroke-dashoffset="0" stroke-linecap="round"
+                  transform="rotate(-90 70 70)" />
+              </svg>
+
+              <!-- Donut Center Text -->
+              <div class="donut-center-text">
+                <span class="donut-pct" id="donutPercentage">94.8%</span>
+                <span class="donut-label">Attendance</span>
+              </div>
+            </div>
+
+            <!-- Summary Breakdown Items -->
+            <div class="summary-stats-list">
+              <div class="summary-stat-item">
+                <div class="stat-label-wrap">
+                  <span class="status-circle-dot green"></span>
+                  <span>Present :</span>
+                </div>
+                <span class="stat-val-text" id="summaryPresent">1,180</span>
+              </div>
+
+              <div class="summary-stat-item">
+                <div class="stat-label-wrap">
+                  <span class="status-circle-dot red"></span>
+                  <span>Absent :</span>
+                </div>
+                <span class="stat-val-text" id="summaryAbsent">52</span>
+              </div>
+
+              <div class="summary-stat-item">
+                <div class="stat-label-wrap">
+                  <span class="status-circle-dot gray"></span>
+                  <span>Total :</span>
+                </div>
+                <span class="stat-val-text" id="summaryTotal">1,250</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Quick Actions -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h2 class="side-card-title">Quick Actions</h2>
+          </div>
+
+          <div class="quick-actions-list">
+            <!-- Action 1: View Attendance Records -->
+            <div class="quick-action-item" onclick="openModal('recordsModal')" title="View Attendance Records">
+              <div class="action-left">
+                <div class="action-icon-wrap blue">
+                  <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <span class="action-title">View Attendance Records</span>
+              </div>
+              <i class="fa-solid fa-chevron-right action-chevron"></i>
+            </div>
+
+            <!-- Action 2: Class-wise Summary (Classes 1 to 10) -->
+            <div class="quick-action-item" onclick="openModal('summaryModal')" title="View Class-wise Summary">
+              <div class="action-left">
+                <div class="action-icon-wrap blue">
+                  <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <span class="action-title">Class-wise Summary</span>
+              </div>
+              <i class="fa-solid fa-chevron-right action-chevron"></i>
+            </div>
+
+            <!-- Action 3: Download Attendance Report -->
+            <div class="quick-action-item" onclick="openModal('downloadModal')" title="Download Attendance Report">
+              <div class="action-left">
+                <div class="action-icon-wrap pink">
+                  <i class="fa-regular fa-file-pdf"></i>
+                </div>
+                <span class="action-title">Download Attendance Report</span>
+              </div>
+              <i class="fa-solid fa-chevron-right action-chevron"></i>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       MODAL 1: ATTENDANCE RECORDS MODAL
+       ======================================================== -->
+  <div class="modal-overlay" id="recordsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-regular fa-file-lines"></i>
+          <h3 class="modal-title">Past Attendance Records</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('recordsModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Recent attendance submissions across Classes 1 to
+          10.</p>
+        <div class="records-table-wrapper">
+          <table class="records-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="background:#f8fafc; border-bottom:1px solid #e2eaf4;">
+                <th style="padding:10px; text-align:left; color:#475569;">Date</th>
+                <th style="padding:10px; text-align:left; color:#475569;">Class</th>
+                <th style="padding:10px; text-align:center; color:#475569;">Present</th>
+                <th style="padding:10px; text-align:center; color:#475569;">Absent</th>
+                <th style="padding:10px; text-align:right; color:#475569;">Rate</th>
+              </tr>
+            </thead>
+            <tbody id="recordsHistoryBody">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-reset" onclick="closeModal('recordsModal')">Close</button>
+        <button class="btn-save" onclick="exportRecordsCSV()"><i class="fa-solid fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: CLASS-WISE SUMMARY MODAL (Classes 1 to 10)
+       ======================================================== -->
+  <div class="modal-overlay" id="summaryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-chart-column"></i>
+          <h3 class="modal-title">Class-wise Attendance Summary (Classes 1 to 10)</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('summaryModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="classWiseList" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Populated via JavaScript for Classes 1 to 10 -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-save" onclick="closeModal('summaryModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: DOWNLOAD ATTENDANCE REPORT MODAL
+       ======================================================== -->
+  <div class="modal-overlay" id="downloadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-regular fa-file-pdf" style="color:#ef4444;"></i>
+          <h3 class="modal-title">Download Attendance Report</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('downloadModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label style="font-size:12.5px; font-weight:700; color:#334155;">Select Format</label>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <label
+              style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
+              <input type="radio" name="reportFormat" value="pdf" checked accent-color="#1d72f2"> PDF Document (.pdf)
+            </label>
+            <label
+              style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
+              <input type="radio" name="reportFormat" value="csv" accent-color="#1d72f2"> Spreadsheet (.csv)
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12.5px; font-weight:700; color:#334155;">Select Class Scope</label>
+          <select id="reportClassScope" class="filter-select" style="width:100%; margin-top:6px;">
+            <option value="all">All Classes (Class 1 to 10)</option>
+            <option value="current">Current Selected Class only</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:12.5px; font-weight:700; color:#334155;">Date Range</label>
+          <div class="report-date-range" style="display:flex; gap:10px; margin-top:8px;">
+            <input type="date" class="filter-select" value="2026-11-17" style="flex:1;">
+            <span style="align-self:center; color:#64748b; font-weight:600;">to</span>
+            <input type="date" class="filter-select" value="2026-11-17" style="flex:1;">
+          </div>
+        </div>
+
+        <div
+          style="padding:12px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; display:flex; gap:10px; align-items:center;">
+          <i class="fa-solid fa-circle-info" style="color:#16a34a; font-size:18px;"></i>
+          <span style="font-size:12.5px; color:#15803d; font-weight:600;">
+            Includes student admission numbers, student names, status, and class teacher signoff for Classes 1 to 10.
+          </span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-reset" onclick="closeModal('downloadModal')">Cancel</button>
+        <button class="btn-save" onclick="downloadAttendanceReport()"><i class="fa-solid fa-file-arrow-down"></i>
+          Generate Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Attendance saved successfully!</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC (Classes 1 to 10 Support)
+       ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // COMPREHENSIVE DATA FOR CLASSES 1 TO 10
+    // ----------------------------------------------------
+    const studentsByClass = {
+      'Class 10': [
+        { id: 1001, admNo: 'ADM1001', name: 'Aryan Kumar', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1002, admNo: 'ADM1002', name: 'Ananya Behera', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1003, admNo: 'ADM1003', name: 'Rohit Patra', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1004, admNo: 'ADM1004', name: 'Sneha Das', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1005, admNo: 'ADM1005', name: 'Subham Jena', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1006, admNo: 'ADM1006', name: 'Priya Mishra', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1007, admNo: 'ADM1007', name: 'Deepak Sahoo', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 1008, admNo: 'ADM1008', name: 'Mitali Nayak', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 9': [
+        { id: 901, admNo: 'ADM0901', name: 'Aarav Sharma', photo: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 902, admNo: 'ADM0902', name: 'Diya Patel', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 903, admNo: 'ADM0903', name: 'Kabir Joshi', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 904, admNo: 'ADM0904', name: 'Riya Sen', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 905, admNo: 'ADM0905', name: 'Aniket Verma', photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 906, admNo: 'ADM0906', name: 'Ishita Gupta', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 907, admNo: 'ADM0907', name: 'Devansh Rao', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 908, admNo: 'ADM0908', name: 'Tanvi Nair', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 8': [
+        { id: 801, admNo: 'ADM0801', name: 'Vivaan Mehta', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 802, admNo: 'ADM0802', name: 'Saanvi Kulkarni', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 803, admNo: 'ADM0803', name: 'Aditya Roy', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 804, admNo: 'ADM0804', name: 'Pooja Hegde', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 805, admNo: 'ADM0805', name: 'Kunal Bhat', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 806, admNo: 'ADM0806', name: 'Meera Iyer', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 807, admNo: 'ADM0807', name: 'Yash Singhania', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 808, admNo: 'ADM0808', name: 'Bhavna Trivedi', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 7': [
+        { id: 701, admNo: 'ADM0701', name: 'Reyansh Kapoor', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 702, admNo: 'ADM0702', name: 'Anaya Reddy', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 703, admNo: 'ADM0703', name: 'Parth Deshmukh', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 704, admNo: 'ADM0704', name: 'Shruti More', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 705, admNo: 'ADM0705', name: 'Arjun Saxena', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 706, admNo: 'ADM0706', name: 'Divya Pillai', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 707, admNo: 'ADM0707', name: 'Harshit Bajaj', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 708, admNo: 'ADM0708', name: 'Neha Chawla', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 6': [
+        { id: 601, admNo: 'ADM0601', name: 'Ayaan Malhotra', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 602, admNo: 'ADM0602', name: 'Kiara Bose', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 603, admNo: 'ADM0603', name: 'Dhruv Nambiar', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 604, admNo: 'ADM0604', name: 'Kavya Menon', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 605, admNo: 'ADM0605', name: 'Siddharth Jain', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 606, admNo: 'ADM0606', name: 'Shreya Pandey', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 607, admNo: 'ADM0607', name: 'Manav Chauhan', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 608, admNo: 'ADM0608', name: 'Ritu Paul', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 5': [
+        { id: 501, admNo: 'ADM0501', name: 'Advait Kulkarni', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 502, admNo: 'ADM0502', name: 'Siya Banerjee', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 503, admNo: 'ADM0503', name: 'Samar Ghosh', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 504, admNo: 'ADM0504', name: 'Avni Choudhary', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 505, admNo: 'ADM0505', name: 'Rishabh Goel', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 506, admNo: 'ADM0506', name: 'Kriti Sethi', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 507, admNo: 'ADM0507', name: 'Vihaan Shukla', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 508, admNo: 'ADM0508', name: 'Alisha Khan', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 4': [
+        { id: 401, admNo: 'ADM0401', name: 'Pranav Bhatt', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 402, admNo: 'ADM0402', name: 'Navya Swaminathan', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 403, admNo: 'ADM0403', name: 'Arnav Tiwari', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 404, admNo: 'ADM0404', name: 'Tanya Aggarwal', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 405, admNo: 'ADM0405', name: 'Naman Rastogi', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 406, admNo: 'ADM0406', name: 'Anvi Mittal', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 407, admNo: 'ADM0407', name: 'Krish Vaidya', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 408, admNo: 'ADM0408', name: 'Disha Rawat', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'absent' }
+      ],
+      'Class 3': [
+        { id: 301, admNo: 'ADM0301', name: 'Atharv Dubey', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 302, admNo: 'ADM0302', name: 'Myra Sengupta', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 303, admNo: 'ADM0303', name: 'Omkar Patil', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 304, admNo: 'ADM0304', name: 'Pari Venkatesh', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 305, admNo: 'ADM0305', name: 'Varun Kashyap', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 306, admNo: 'ADM0306', name: 'Riddhi Mahajan', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 307, admNo: 'ADM0307', name: 'Tejas Barua', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 308, admNo: 'ADM0308', name: 'Ira Dutta', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 2': [
+        { id: 201, admNo: 'ADM0201', name: 'Shaurya Mukherjee', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 202, admNo: 'ADM0202', name: 'Ahana Bhardwaj', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 203, admNo: 'ADM0203', name: 'Rudra Mathur', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 204, admNo: 'ADM0204', name: 'Lavanya Rao', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 205, admNo: 'ADM0205', name: 'Ishaan Kaushik', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 206, admNo: 'ADM0206', name: 'Gauri Somani', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 207, admNo: 'ADM0207', name: 'Neil Soni', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 208, admNo: 'ADM0208', name: 'Kiara Varma', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ],
+      'Class 1': [
+        { id: 101, admNo: 'ADM0101', name: 'Aarav Patel', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 102, admNo: 'ADM0102', name: 'Anvi Sharma', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 103, admNo: 'ADM0103', name: 'Vivaan Kumar', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 104, admNo: 'ADM0104', name: 'Saanvi Das', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 105, admNo: 'ADM0105', name: 'Reyansh Jena', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 106, admNo: 'ADM0106', name: 'Diya Mishra', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=faces', status: 'absent' },
+        { id: 107, admNo: 'ADM0107', name: 'Kabir Sahoo', photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&h=100&fit=crop&crop=faces', status: 'present' },
+        { id: 108, admNo: 'ADM0108', name: 'Myra Nayak', photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces', status: 'present' }
+      ]
+    };
+
+    // SVG Fallback Avatar Generator
+    function getFallbackAvatar(name) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'ST';
+      return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbeafe' rx='40'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' font-weight='700' fill='%231d72f2'%3E${initials}%3C/text%3E%3C/svg%3E`;
+    }
+
+    // Active state
+    let currentClass = 'Class 10';
+    let currentSection = 'A';
+    let currentDateFormatted = '17 Nov 2026';
+    let activeStudents = JSON.parse(JSON.stringify(studentsByClass[currentClass] || []));
+    let selectedRows = new Set();
+
+    // Global Stats Baseline (Across Class 1 to 10)
+    let totalSchoolStudents = 1250;
+    let presentSchoolStudents = 1180;
+    let absentSchoolStudents = 52;
+
+    // ----------------------------------------------------
+    // RENDER TABLE
+    // ----------------------------------------------------
+    function renderTable() {
+      const tbody = document.getElementById('studentsTableBody');
+      tbody.innerHTML = '';
+
+      activeStudents.forEach((st, idx) => {
+        const isPresent = st.status === 'present';
+        const isAbsent = st.status === 'absent';
+        const isSelected = selectedRows.has(st.id);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="Select" style="text-align: center;">
+            <input 
+              type="checkbox" 
+              class="table-checkbox row-select-checkbox" 
+              data-id="${st.id}" 
+              ${isSelected ? 'checked' : ''}
+              onchange="onRowSelectChange(${st.id}, this.checked)"
+            >
+          </td>
+          <td class="table-index" data-label="#">${idx + 1}</td>
+          <td class="table-adm" data-label="Admission No.">${st.admNo}</td>
+          <td data-label="Student Name">
+            <div class="student-cell">
+              <img 
+                src="${st.photo}" 
+                alt="${st.name}" 
+                class="student-avatar"
+                onerror="this.onerror=null; this.src='${getFallbackAvatar(st.name)}';"
+              >
+              <span class="student-name">${st.name}</span>
+            </div>
+          </td>
+          <td data-label="Attendance">
+            <div class="attendance-toggles">
+              <button 
+                type="button" 
+                class="toggle-pill present ${isPresent ? 'active' : ''}" 
+                onclick="setStudentStatus(${st.id}, 'present')"
+                title="Mark Present"
+              >
+                <i class="${isPresent ? 'fa-solid' : 'fa-regular'} fa-circle"></i>
+                <span>Present</span>
+              </button>
+              <button 
+                type="button" 
+                class="toggle-pill absent ${isAbsent ? 'active' : ''}" 
+                onclick="setStudentStatus(${st.id}, 'absent')"
+                title="Mark Absent"
+              >
+                <i class="${isAbsent ? 'fa-solid' : 'fa-regular'} fa-circle"></i>
+                <span>Absent</span>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Update Mark All Present checkbox in footer
+      const allPresent = activeStudents.length > 0 && activeStudents.every(s => s.status === 'present');
+      document.getElementById('markAllPresentCheckbox').checked = allPresent;
+
+      // Update Header Select All checkbox
+      const allSelected = activeStudents.length > 0 && activeStudents.every(s => selectedRows.has(s.id));
+      document.getElementById('selectAllHeader').checked = allSelected;
+
+      updateSummaryStats();
+    }
+
+    // ----------------------------------------------------
+    // TOGGLE ATTENDANCE STATUS
+    // ----------------------------------------------------
+    function setStudentStatus(id, newStatus) {
+      const student = activeStudents.find(s => s.id === id);
+      if (!student) return;
+
+      if (student.status !== newStatus) {
+        student.status = newStatus;
+        renderTable();
+      }
+    }
+
+    function onMarkAllPresentToggle(checked) {
+      const targetStatus = checked ? 'present' : 'absent';
+      activeStudents.forEach(s => s.status = targetStatus);
+      renderTable();
+      showToast(checked ? `All ${currentClass} students marked as Present` : `All ${currentClass} students marked as Absent`);
+    }
+
+    // ----------------------------------------------------
+    // ROW SELECTION
+    // ----------------------------------------------------
+    function onRowSelectChange(id, checked) {
+      if (checked) {
+        selectedRows.add(id);
+      } else {
+        selectedRows.delete(id);
+      }
+      const allSelected = activeStudents.every(s => selectedRows.has(s.id));
+      document.getElementById('selectAllHeader').checked = allSelected;
+    }
+
+    function toggleSelectAllRows(checked) {
+      if (checked) {
+        activeStudents.forEach(s => selectedRows.add(s.id));
+      } else {
+        selectedRows.clear();
+      }
+      renderTable();
+    }
+
+    // ----------------------------------------------------
+    // UPDATE SUMMARY STATS & DONUT CHART
+    // ----------------------------------------------------
+    function updateSummaryStats() {
+      const currentPresents = activeStudents.filter(s => s.status === 'present').length;
+
+      // Default baseline comparison
+      const defaultPresents = (studentsByClass[currentClass] || []).filter(s => s.status === 'present').length;
+      const diff = currentPresents - defaultPresents;
+
+      const dynamicPresent = Math.max(0, presentSchoolStudents + diff);
+      const dynamicAbsent = Math.max(0, absentSchoolStudents - diff);
+      const total = totalSchoolStudents;
+      const rate = ((dynamicPresent / total) * 100).toFixed(1);
+
+      // Update KPI Cards
+      document.getElementById('kpiTotalStudents').textContent = total.toLocaleString();
+      document.getElementById('kpiPresentToday').textContent = dynamicPresent.toLocaleString();
+      document.getElementById('kpiAbsentToday').textContent = dynamicAbsent.toLocaleString();
+      document.getElementById('kpiAttendanceRate').textContent = rate + '%';
+
+      // Update Today's Summary Card
+      document.getElementById('summaryPresent').textContent = dynamicPresent.toLocaleString();
+      document.getElementById('summaryAbsent').textContent = dynamicAbsent.toLocaleString();
+      document.getElementById('summaryTotal').textContent = total.toLocaleString();
+      document.getElementById('donutPercentage').textContent = rate + '%';
+
+      // Update SVG Donut Gauge Chart
+      const circumference = 2 * Math.PI * 56; // ~351.86
+      const presentFraction = dynamicPresent / total;
+      const absentFraction = dynamicAbsent / total;
+
+      const presentArcLength = circumference * presentFraction;
+      const absentArcLength = circumference * (presentFraction + absentFraction);
+
+      const presentCircle = document.getElementById('donutPresentCircle');
+      const absentCircle = document.getElementById('donutAbsentCircle');
+
+      if (presentCircle && absentCircle) {
+        presentCircle.style.strokeDasharray = `${presentArcLength} ${circumference}`;
+        absentCircle.style.strokeDasharray = `${absentArcLength} ${circumference}`;
+      }
+    }
+
+    // ----------------------------------------------------
+    // RESET & SAVE ACTIONS
+    // ----------------------------------------------------
+    function resetAttendance() {
+      activeStudents = JSON.parse(JSON.stringify(studentsByClass[currentClass] || []));
+      selectedRows.clear();
+      renderTable();
+      showToast(`Attendance for ${currentClass} reset to default`);
+    }
+
+    function saveAttendance() {
+      const payload = {
+        class: currentClass,
+        section: currentSection,
+        date: currentDateFormatted,
+        students: activeStudents,
+        savedAt: new Date().toISOString()
+      };
+
+      try {
+        const recordsKey = 'sms_attendance_records';
+        const existing = JSON.parse(localStorage.getItem(recordsKey) || '[]');
+        existing.unshift(payload);
+        localStorage.setItem(recordsKey, JSON.stringify(existing.slice(0, 50)));
+      } catch (e) { }
+
+      showToast(`Attendance for ${currentClass} (${currentSection}) saved successfully!`);
+    }
+
+    function saveAttendance() {
+      const payload = {
+        class: currentClass,
+        section: currentSection,
+        date: currentDateFormatted,
+        students: activeStudents,
+        savedAt: new Date().toISOString()
+      };
+
+      try {
+        const recordsKey = 'sms_attendance_records';
+        const existing = JSON.parse(localStorage.getItem(recordsKey) || '[]');
+        existing.unshift(payload);
+        localStorage.setItem(recordsKey, JSON.stringify(existing.slice(0, 50)));
+      } catch (e) { }
+
+      showToast(`Attendance for ${currentClass} (${currentSection}) saved successfully!`);
+    }
+
+    // ----------------------------------------------------
+    // CLASS, SECTION & DATE FILTERS (Classes 1 to 10)
+    // ----------------------------------------------------
+    function onClassChange() {
+      currentClass = document.getElementById('classSelect').value;
+      if (studentsByClass[currentClass]) {
+        activeStudents = JSON.parse(JSON.stringify(studentsByClass[currentClass]));
+      } else {
+        activeStudents = [];
+      }
+      selectedRows.clear();
+      renderTable();
+      showToast(`Switched to ${currentClass}`);
+    }
+
+    function onSectionChange() {
+      currentSection = document.getElementById('sectionSelect').value;
+    }
+
+    function onDateChange(val) {
+      if (!val) return;
+      const d = new Date(val);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      currentDateFormatted = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      document.getElementById('dateDisplayLabel').textContent = currentDateFormatted;
+    }
+
+    function loadStudentsAction() {
+      const btn = document.getElementById('btnLoadStudents');
+      btn.classList.add('spinning');
+
+      setTimeout(() => {
+        btn.classList.remove('spinning');
+        if (studentsByClass[currentClass]) {
+          activeStudents = JSON.parse(JSON.stringify(studentsByClass[currentClass]));
+        }
+        selectedRows.clear();
+        renderTable();
+        showToast(`Loaded ${activeStudents.length} students for ${currentClass} (${currentSection})`);
+      }, 400);
+    }
+
+    // ----------------------------------------------------
+    // SUB-TABS SWITCHER
+    // ----------------------------------------------------
+    function switchSubTab(tabName) {
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (tabName === 'mark') {
+        document.getElementById('tabMarkAttendance').classList.add('active');
+        showToast('Mark Attendance tab active');
+      } else if (tabName === 'records') {
+        document.getElementById('tabAttendanceRecords').classList.add('active');
+        openModal('recordsModal');
+      } else if (tabName === 'reports') {
+        document.getElementById('tabAttendanceReports').classList.add('active');
+        openModal('summaryModal');
+      }
+    }
+
+    // ----------------------------------------------------
+    // MODALS HANDLING
+    // ----------------------------------------------------
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+
+      if (id === 'recordsModal') {
+        populateRecordsModal();
+      } else if (id === 'summaryModal') {
+        populateClassSummaryModal();
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('active');
+    }
+
+    // Populate Past Records (Classes 1 to 10)
+    function populateRecordsModal() {
+      const tbody = document.getElementById('recordsHistoryBody');
+      const sampleHistory = [
+        { date: '17 Nov 2026', class: 'Class 10-A', present: 8, absent: 0, rate: '100%' },
+        { date: '17 Nov 2026', class: 'Class 9-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 8-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 7-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 6-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 5-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 4-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 3-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 2-A', present: 7, absent: 1, rate: '87.5%' },
+        { date: '17 Nov 2026', class: 'Class 1-A', present: 7, absent: 1, rate: '87.5%' }
+      ];
+
+      tbody.innerHTML = sampleHistory.map(item => `
+        <tr>
+          <td data-label="Date">${item.date}</td>
+          <td data-label="Class">${item.class}</td>
+          <td data-label="Present"><span class="history-present">${item.present}</span></td>
+          <td data-label="Absent"><span class="history-absent">${item.absent}</span></td>
+          <td data-label="Rate" class="history-rate">${item.rate}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportRecordsCSV() {
+      let csv = 'Admission No,Student Name,Status,Class,Section,Date\n';
+      activeStudents.forEach(st => {
+        csv += `${st.admNo},"${st.name}",${st.status.toUpperCase()},${currentClass},${currentSection},${currentDateFormatted}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `attendance_${currentClass.replace(' ', '_')}_${currentSection}_${currentDateFormatted.replace(/ /g, '_')}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      closeModal('recordsModal');
+      showToast(`Exported ${currentClass} attendance CSV report!`);
+    }
+
+    // Populate Class-wise Summary for ALL Classes from 1 to 10
+    function populateClassSummaryModal() {
+      const container = document.getElementById('classWiseList');
+      const allTenClasses = [
+        { name: 'Class 10', total: 125, present: 118, absent: 7, rate: '94.4%' },
+        { name: 'Class 9', total: 125, present: 120, absent: 5, rate: '96.0%' },
+        { name: 'Class 8', total: 125, present: 119, absent: 6, rate: '95.2%' },
+        { name: 'Class 7', total: 125, present: 117, absent: 8, rate: '93.6%' },
+        { name: 'Class 6', total: 125, present: 121, absent: 4, rate: '96.8%' },
+        { name: 'Class 5', total: 125, present: 118, absent: 7, rate: '94.4%' },
+        { name: 'Class 4', total: 125, present: 116, absent: 9, rate: '92.8%' },
+        { name: 'Class 3', total: 125, present: 119, absent: 6, rate: '95.2%' },
+        { name: 'Class 2', total: 125, present: 115, absent: 10, rate: '92.0%' },
+        { name: 'Class 1', total: 125, present: 117, absent: 8, rate: '93.6%' }
+      ];
+
+      container.innerHTML = allTenClasses.map(cls => `
+        <div style="background:#f8fafc; border:1px solid #e2eaf4; border-radius:10px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px; color:#0b1f3b;">${cls.name}</strong>
+            <span style="font-size:13px; font-weight:700; color:#16a34a;">${cls.rate} Present</span>
+          </div>
+          <div style="background:#e2eaf4; height:8px; border-radius:9999px; overflow:hidden;">
+            <div style="background:#16a34a; width:${cls.rate}; height:100%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b; margin-top:6px;">
+            <span>Present: <strong>${cls.present}</strong> | Absent: <strong style="color:#ef4444;">${cls.absent}</strong></span>
+            <span>Total: <strong>${cls.total}</strong></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadAttendanceReport() {
+      const formatEl = document.querySelector('input[name="reportFormat"]:checked');
+      const format = formatEl ? formatEl.value : 'pdf';
+      const scopeEl = document.getElementById('reportClassScope');
+      const scope = scopeEl ? scopeEl.value : 'all';
+      closeModal('downloadModal');
+
+      if (format === 'csv') {
+        let csv = 'Class,Admission No,Student Name,Status,Date\n';
+        if (scope === 'all') {
+          Object.keys(studentsByClass).forEach(cls => {
+            (studentsByClass[cls] || []).forEach(st => {
+              csv += `"${cls}",${st.admNo},"${st.name}",${st.status.toUpperCase()},${currentDateFormatted}\n`;
+            });
+          });
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `attendance_classes_1_to_10_${currentDateFormatted.replace(/ /g, '_')}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Comprehensive Classes 1–10 CSV attendance report downloaded!');
+        } else {
+          activeStudents.forEach(st => {
+            csv += `"${currentClass}",${st.admNo},"${st.name}",${st.status.toUpperCase()},${currentDateFormatted}\n`;
+          });
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `attendance_${currentClass.replace(/ /g, '_')}_${currentDateFormatted.replace(/ /g, '_')}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(`${currentClass} CSV attendance report downloaded!`);
+        }
+      } else {
+        showToast(`Preparing ${scope === 'all' ? 'All Classes (1 to 10)' : currentClass} PDF print view...`);
+        setTimeout(() => {
+          window.print();
+        }, 500);
+      }
+    }
+
+    // ----------------------------------------------------
+    // TOAST SYSTEM
+    // ----------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      txt.textContent = msg;
+      box.classList.add('show');
+      toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 3000);
+    }
+
+    function confirmLogout() {
+      sessionStorage.clear();
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+
+    // ----------------------------------------------------
+    // HEADER DROPDOWNS & MOBILE MENU
+    // ----------------------------------------------------
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPanel = document.getElementById('notifPanel');
+    const userProfileBtn = document.getElementById('userProfileBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    const mobileTabsToggle = document.getElementById('mobileTabsToggle');
+    const topNavTabs = document.getElementById('topNavTabs');
+
+    // Notifications toggle
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.remove('active');
+      notifPanel.classList.toggle('active');
+    });
+
+    // Profile dropdown toggle
+    userProfileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.remove('active');
+      userDropdown.classList.toggle('active');
+    });
+
+    // Mobile tabs toggle
+    if (mobileTabsToggle && topNavTabs) {
+      mobileTabsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = topNavTabs.classList.toggle('open');
+        mobileTabsToggle.setAttribute('aria-expanded', String(isOpen));
+        const icon = mobileTabsToggle.querySelector('i');
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+      });
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      if (notifPanel && !notifPanel.contains(e.target) && e.target !== notifBtn) {
+        notifPanel.classList.remove('active');
+      }
+      if (userDropdown && !userDropdown.contains(e.target) && !userProfileBtn.contains(e.target)) {
+        userDropdown.classList.remove('active');
+      }
+      if (topNavTabs && mobileTabsToggle && !topNavTabs.contains(e.target) && !mobileTabsToggle.contains(e.target)) {
+        topNavTabs.classList.remove('open');
+        const icon = mobileTabsToggle.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+      }
+    });
+
+    // Close modals on escape key or outer overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('active'));
+      }
+    });
+
+    // ----------------------------------------------------
+    // INITIALIZATION
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+    });
+  </script>
+</body>
+
+</html>

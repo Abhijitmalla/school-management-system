@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --navy: #0b1f3b;
+      --navy-light: #162a4d;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.04);
+      --shadow-md: 0 4px 18px rgba(18, 43, 73, 0.06);
+      --shadow-lg: 0 10px 30px rgba(18, 43, 73, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================================
+       TOP HEADER BAR (Exact Design Match)
+       ======================================================== */
+    .top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.03);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      color: #1d72f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon svg {
+      width: 36px;
+      height: 36px;
+      fill: #1d72f2;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Top Navigation Tabs (Exact 8 Tabs from Mockup) */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 6px;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 15px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #eef5ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+      border: 1px solid transparent;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+      border-color: #e2eaf4;
+    }
+
+    .user-avatar-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .user-chevron {
+      font-size: 10px;
+      color: #64748b;
+      margin-left: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    /* Dropdown Panels */
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #ffffff;
+      border: 1px solid #dce6f2;
+      box-shadow: 0 16px 36px rgba(15, 34, 64, 0.12), 0 3px 10px rgba(15, 34, 64, 0.04);
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 1000;
+      min-width: 260px;
+    }
+
+    .dropdown-panel.active {
+      display: block;
+      animation: dropFade 0.2s ease;
+    }
+
+    @keyframes dropFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================
+       PAGE CONTAINER & LAYOUT
+       ======================================================== */
+    .page-container {
+      max-width: 1540px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* TOP BANNER CARD */
+    .top-banner-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(18, 43, 73, 0.06);
+      margin-bottom: 24px;
+      background: #dbeefd;
+      border: 1px solid #cce5fa;
+      position: relative;
+    }
+
+    .top-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    /* TWO-COLUMN GRID */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ========================================================
+       LEFT COLUMN: ADD STUDENT CARD
+       ======================================================== */
+    .add-student-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header-gradient {
+      background: var(--primary-gradient);
+      padding: 14px 20px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-plus-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-header-gradient h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin: 0;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row-group {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .field-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #eef6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 22px;
+    }
+
+    .field-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .field-label .required {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #dce4ee;
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .input-control::placeholder {
+      color: #94a3b8;
+    }
+
+    select.input-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11.5l-5-5h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 11px;
+      padding-right: 32px;
+    }
+
+    /* Custom File Input Styling */
+    .file-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1px solid #dce4ee;
+      border-radius: var(--radius-sm);
+      height: 38px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .file-btn-fake {
+      background: #f1f5f9;
+      border-right: 1px solid #dce4ee;
+      padding: 0 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .file-name-fake {
+      padding: 0 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-submit-student {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 9999px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.35);
+      margin-top: 8px;
+    }
+
+    .btn-submit-student:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(29, 114, 242, 0.45);
+    }
+
+    .btn-submit-student:active {
+      transform: translateY(1px);
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: CLASS TABS & STUDENTS TABLE
+       ======================================================== */
+    .right-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* CLASS PILL TABS */
+    .class-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .class-tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .class-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .class-pill:hover {
+      border-color: #bfdbfe;
+      background: #f8fafc;
+      color: var(--primary);
+    }
+
+    .class-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 114, 242, 0.28);
+    }
+
+    .class-pill i {
+      font-size: 13px;
+    }
+
+    /* TABLE CARD */
+    .table-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-toolbar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-title-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-title-area i {
+      color: var(--primary);
+      font-size: 17px;
+    }
+
+    .table-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .table-search-wrap {
+      position: relative;
+      width: 260px;
+      max-width: 45vw;
+    }
+
+    .table-search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .table-search-input {
+      width: 100%;
+      height: 36px;
+      background: #ffffff;
+      border: 1px solid #dce4ee;
+      border-radius: 9999px;
+      padding: 0 14px 0 34px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .table-search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .table-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    /* RESPONSIVE TABLE */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .students-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .students-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .students-table td {
+      padding: 12px 18px;
+      font-size: 13px;
+      color: #334155;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .students-table tbody tr {
+      transition: background 0.15s ease;
+    }
+
+    .students-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .student-avatar-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 1.5px solid #dce4ee;
+      background: #e2e8f0;
+    }
+
+    .student-name-text {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .status-badge.active {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-badge.inactive {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Action Buttons (View, Edit, Delete) */
+    .actions-flex {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn-view {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .action-btn-view:hover {
+      background: #0284c7;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .action-btn-edit {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .action-btn-edit:hover {
+      background: #0284c7;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .action-btn-del {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .action-btn-del:hover {
+      background: #ef4444;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    /* TABLE FOOTER & PAGINATION */
+    .table-footer {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(.disabled):not(.active) {
+      background: #f1f5fa;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .page-btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ========================================================
+       MODAL STYLES (View / Edit / Delete)
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalSlideUp 0.25s ease;
+      margin: auto;
+    }
+
+    .modal-content > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(14px) scale(0.97); }
+      to { transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-header h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .modal-close-btn:hover {
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: calc(88vh - 130px);
+      max-height: calc(88dvh - 130px);
+    }
+
+    .modal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2000;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .empty-state i {
+      font-size: 42px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand actions"
+          "top-nav top-nav";
+        grid-template-rows: auto auto;
+        gap: 4px 8px;
+        min-height: 0;
+        padding: 8px 14px;
+      }
+      .brand-section {
+        grid-area: brand;
+        min-width: 0;
+        gap: 6px;
+      }
+      .header-actions {
+        grid-area: actions;
+        gap: 4px;
+      }
+      .top-nav-tabs {
+        grid-area: top-nav;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        overflow: visible;
+      }
+      .top-nav-tabs:not(.open) {
+        display: none;
+      }
+      .top-tab {
+        min-width: 0;
+        padding: 6px 3px;
+        font-size: 10px;
+        line-height: 1.2;
+        white-space: normal;
+      }
+      .top-tab span {
+        text-align: center;
+      }
+      .mobile-tabs-toggle {
+        display: flex;
+        flex-shrink: 0;
+      }
+      .page-container {
+        padding: 16px;
+      }
+      .brand-title, .brand-sub {
+        font-size: 12px;
+      }
+      .user-info,
+      .user-chevron {
+        display: none;
+      }
+      .table-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+      }
+      .table-title-area {
+        min-width: 0;
+      }
+      .table-title-text {
+        font-size: 14px;
+      }
+      .table-search-wrap {
+        width: 100%;
+        max-width: none;
+      }
+      .table-responsive {
+        overflow: visible;
+      }
+      .students-table {
+        display: block;
+        min-width: 0;
+      }
+      .students-table thead {
+        display: none;
+      }
+      .students-table tbody {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+      }
+      .students-table tbody tr {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: #ffffff;
+      }
+      .students-table tbody tr:hover {
+        background: #ffffff;
+      }
+      .students-table td {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        white-space: normal;
+        text-align: right;
+      }
+      .students-table td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .students-table td:first-child {
+        display: none;
+      }
+      .students-table td:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        justify-content: center;
+        padding: 8px 0;
+      }
+      .students-table td:nth-child(2)::before,
+      .students-table td:nth-child(3)::before {
+        display: none;
+      }
+      .students-table td:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        justify-content: flex-start;
+        text-align: left;
+        font-weight: 700;
+      }
+      .students-table td:nth-child(n+4) {
+        grid-column: 1 / -1;
+      }
+      .students-table td[colspan] {
+        display: block;
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+      .students-table td[colspan]::before {
+        display: none;
+      }
+      .student-name-text {
+        overflow-wrap: anywhere;
+      }
+      .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+      }
+      .pagination-controls {
+        max-width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .modal-overlay {
+        padding: 12px;
+      }
+      .modal-content {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-body {
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .top-banner-card {
+        margin-bottom: 16px;
+      }
+      .page-container {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-container {
+        padding: 12px;
+      }
+      .top-banner-card {
+        margin-bottom: 12px;
+      }
+      .content-grid,
+      .right-content-col {
+        gap: 12px;
+      }
+      .card-body {
+        padding: 16px;
+      }
+      .class-tabs-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        overflow: visible;
+      }
+      .class-pill {
+        justify-content: center;
+        gap: 0;
+        padding: 8px 2px;
+        font-size: 10.5px;
+      }
+      .class-pill.active i {
+        display: none;
+      }
+      .table-title-area {
+        align-items: flex-start;
+      }
+      .students-table tbody {
+        padding: 10px;
+      }
+      .students-table tbody tr {
+        padding: 8px 10px;
+      }
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR (Exact 8 Tabs Matching Mockup)
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="School Management System">
+      <div class="brand-logo-icon">
+        <!-- Graduation Cap Icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (Exact 8 tabs from design) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="student-management.html" class="top-tab active" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="attendance.html" class="top-tab" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="./exam-result.html" class="top-tab" title="Examination & Results">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Examination & Results</span>
+      </a>
+      <a href="./timetable-admin.html" class="top-tab" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Header Actions (Notifications & User Profile) -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn">
+        <div class="user-avatar-wrap">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+            <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin <i class="fa-solid fa-chevron-down user-chevron"></i></span>
+        </div>
+      </div>
+
+      <button
+        class="mobile-tabs-toggle"
+        id="mobileTabsToggle"
+        type="button"
+        aria-label="Open dashboard tabs"
+        aria-expanded="false"
+        aria-controls="topNavTabs"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- User Dropdown Panel -->
+      <div class="dropdown-panel" id="userDropdown">
+        <div style="padding-bottom: 8px; border-bottom: 1px solid #e2eaf4; margin-bottom: 8px;">
+          <strong style="font-size: 13.5px; color: #0b1f3b;">Admin</strong><br>
+          <span style="font-size: 11.5px; color: #64748b;">admin@schoolsystem.edu</span>
+        </div>
+        <a href="index.html" style="display:flex; align-items:center; gap:8px; padding:7px 10px; color:#334155; text-decoration:none; font-size:12.5px; border-radius:6px;" onmouseover="this.style.background='#f1f5fa'" onmouseout="this.style.background='transparent'">
+          <i class="fa-solid fa-gauge" style="color:var(--primary); width:16px;"></i> Admin Dashboard
+        </a>
+        <a href="javascript:void(0)" onclick="showToast('Profile settings')" style="display:flex; align-items:center; gap:8px; padding:7px 10px; color:#334155; text-decoration:none; font-size:12.5px; border-radius:6px;" onmouseover="this.style.background='#f1f5fa'" onmouseout="this.style.background='transparent'">
+          <i class="fa-regular fa-user" style="color:#64748b; width:16px;"></i> My Profile
+        </a>
+        <div style="border-top: 1px solid #e2eaf4; margin: 8px 0;"></div>
+        <a href="login.html" style="display:flex; align-items:center; gap:8px; padding:7px 10px; color:#ef4444; text-decoration:none; font-size:12.5px; border-radius:6px; font-weight:600;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='transparent'">
+          <i class="fa-solid fa-arrow-right-from-bracket" style="width:16px;"></i> Logout
+        </a>
+      </div>
+
+      <!-- Notifications Panel -->
+      <div class="dropdown-panel" id="notifPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:13.5px; color:#0b1f3b;">Notifications</strong>
+          <span style="font-size:11px; color:#1d72f2; cursor:pointer;" onclick="showToast('All notifications marked as read')">Mark read</span>
+        </div>
+        <div style="font-size:12px; color:#334155; display:flex; flex-direction:column; gap:6px;">
+          <div style="padding:6px 8px; background:#f8fafc; border-radius:6px;">No new notifications.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. TOP BANNER (Exact Image from Mockup) -->
+    <section class="top-banner-card">
+      <img 
+        src="../assets/student_management_top_banner.webp" 
+        alt="Student Management - Add new students and manage class-wise records" 
+        class="top-banner-img"
+        onerror="this.onerror=null; this.src='assets/student_management_top_banner.webp';"
+      >
+    </section>
+
+    <!-- 2. TWO-COLUMN LAYOUT -->
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN: + ADD STUDENT FORM CARD -->
+      <aside class="add-student-card">
+        <div class="card-header-gradient">
+          <div class="header-plus-circle">
+            <i class="fa-solid fa-plus"></i>
+          </div>
+          <h3>Add Student</h3>
+        </div>
+
+        <form id="addStudentForm" class="card-body">
+          <!-- Student Name -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="studentName">Student Name <span class="required">*</span></label>
+              <input type="text" id="studentName" class="input-control" placeholder="Enter student name" required>
+            </div>
+          </div>
+
+          <!-- Admission No. -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="admissionNo">Admission No. <span class="required">*</span></label>
+              <input type="text" id="admissionNo" class="input-control" placeholder="Enter admission number" required>
+            </div>
+          </div>
+
+          <!-- Class -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="studentClass">Class <span class="required">*</span></label>
+              <select id="studentClass" class="input-control" required>
+                <option value="" disabled selected>Select Class</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="studentSection">Section</label>
+              <select id="studentSection" class="input-control">
+                <option value="" disabled selected>Select Section</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Father's Name -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-person"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="fatherName">Father's Name</label>
+              <input type="text" id="fatherName" class="input-control" placeholder="Enter father's name">
+            </div>
+          </div>
+
+          <!-- Mother's Name -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-person-dress"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="motherName">Mother's Name</label>
+              <input type="text" id="motherName" class="input-control" placeholder="Enter mother's name">
+            </div>
+          </div>
+
+          <!-- Guardian Phone No. -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="guardianPhone">Guardian Phone No.</label>
+              <input type="tel" id="guardianPhone" class="input-control" placeholder="Enter guardian phone number">
+            </div>
+          </div>
+
+          <!-- Admission Date -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="admissionDate">Admission Date</label>
+              <input type="date" id="admissionDate" class="input-control">
+            </div>
+          </div>
+
+          <!-- Photo File Upload -->
+          <div class="form-row-group">
+            <div class="field-icon-box">
+              <i class="fa-regular fa-file"></i>
+            </div>
+            <div class="field-content">
+              <label class="field-label" for="studentPhoto">Photo</label>
+              <div class="file-input-wrapper">
+                <span class="file-btn-fake">Choose File</span>
+                <span class="file-name-fake" id="fileNameDisplay">No file chosen</span>
+                <input type="file" id="studentPhoto" accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit-student" id="submitBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Add Student</span>
+          </button>
+        </form>
+      </aside>
+
+      <!-- RIGHT COLUMN: CLASS TABS & STUDENTS TABLE -->
+      <section class="right-content-col">
+
+        <!-- Horizontal Class Selection Tabs -->
+        <div class="class-tabs-row" id="classTabsRow">
+          <button class="class-pill active" data-class="Class 1">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Class 1</span>
+          </button>
+          <button class="class-pill" data-class="Class 2"><span>Class 2</span></button>
+          <button class="class-pill" data-class="Class 3"><span>Class 3</span></button>
+          <button class="class-pill" data-class="Class 4"><span>Class 4</span></button>
+          <button class="class-pill" data-class="Class 5"><span>Class 5</span></button>
+          <button class="class-pill" data-class="Class 6"><span>Class 6</span></button>
+          <button class="class-pill" data-class="Class 7"><span>Class 7</span></button>
+          <button class="class-pill" data-class="Class 8"><span>Class 8</span></button>
+          <button class="class-pill" data-class="Class 9"><span>Class 9</span></button>
+          <button class="class-pill" data-class="Class 10"><span>Class 10</span></button>
+        </div>
+
+        <!-- Student Table Card -->
+        <div class="table-card">
+          <!-- Toolbar Header -->
+          <div class="table-toolbar">
+            <div class="table-title-area">
+              <i class="fa-solid fa-user-group"></i>
+              <h2 class="table-title-text" id="tableTitle">Class 1 – Students (Total: 5)</h2>
+            </div>
+
+            <!-- Search Field -->
+            <div class="table-search-wrap">
+              <i class="fa-solid fa-magnifying-glass table-search-icon"></i>
+              <input type="text" id="tableSearchInput" class="table-search-input" placeholder="Search students...">
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="table-responsive">
+            <table class="students-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th style="width: 70px;">Photo</th>
+                  <th>Name</th>
+                  <th>Admission No.</th>
+                  <th>Section</th>
+                  <th>Status</th>
+                  <th style="text-align: center; width: 120px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Dynamic student rows generated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer / Pagination -->
+          <div class="table-footer">
+            <span id="footerCountText">Showing 1 to 5 of 5 students</span>
+            <div class="pagination-controls">
+              <button class="page-btn disabled" title="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn disabled" title="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       MODALS: VIEW, EDIT, DELETE
+       ======================================================== -->
+  <!-- View Student Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Student Profile Details</h4>
+        <button class="modal-close-btn" onclick="closeModal('viewModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="viewModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('viewModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Edit Student Details</h4>
+        <button class="modal-close-btn" onclick="closeModal('editModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="editStudentForm">
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:14px; overflow-y:auto; max-height:calc(88vh - 130px); max-height:calc(88dvh - 130px);">
+          <input type="hidden" id="editStudentId">
+          <div>
+            <label class="field-label">Student Name</label>
+            <input type="text" id="editStudentName" class="input-control" required style="margin-top:4px;">
+          </div>
+          <div>
+            <label class="field-label">Admission No.</label>
+            <input type="text" id="editAdmissionNo" class="input-control" required style="margin-top:4px;">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <div>
+              <label class="field-label" for="editClass">Class</label>
+              <select id="editClass" class="input-control" style="margin-top:4px;">
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="editSection">Section</label>
+              <select id="editSection" class="input-control" style="margin-top:4px;">
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="editFatherName">Father's Name</label>
+            <input type="text" id="editFatherName" class="input-control" style="margin-top:4px;" placeholder="Enter father's name">
+          </div>
+          <div>
+            <label class="field-label" for="editMotherName">Mother's Name</label>
+            <input type="text" id="editMotherName" class="input-control" style="margin-top:4px;" placeholder="Enter mother's name">
+          </div>
+          <div>
+            <label class="field-label" for="editGuardianPhone">Guardian Phone No.</label>
+            <input type="tel" id="editGuardianPhone" class="input-control" style="margin-top:4px;" placeholder="Enter guardian phone number">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <div>
+              <label class="field-label" for="editAdmissionDate">Admission Date</label>
+              <input type="date" id="editAdmissionDate" class="input-control" style="margin-top:4px;">
+            </div>
+            <div>
+              <label class="field-label" for="editStatus">Status</label>
+              <select id="editStatus" class="input-control" style="margin-top:4px;">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">
+        <h4>Confirm Delete</h4>
+        <button class="modal-close-btn" onclick="closeModal('deleteModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 24px 20px;">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size: 40px; color: #ef4444; margin-bottom: 12px; display: block;"></i>
+        <p style="font-size: 14px; color: #334155;">Are you sure you want to delete student <strong id="deleteStudentName"></strong>?</p>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 6px;">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button class="btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i>
+    <span id="toastMsg">Action completed successfully</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT INTERACTIVITY & DATA MANAGEMENT
+       ======================================================== -->
+  <script>
+    // SVG Default Avatar Generator
+    function getFallbackAvatar(name) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'ST';
+      return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23e0f2fe' rx='40'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%230284c7'%3E${initials}%3C/text%3E%3C/svg%3E`;
+    }
+
+    const studentsApiUrl = 'http://localhost:5000/api/students';
+    let students = [];
+    let activeClass = 'Class 1';
+    let searchQuery = '';
+
+    function normalizeStudent(student) {
+      const studentClass = String(student.class || '');
+      return {
+        ...student,
+        id: String(student.id),
+        name: String(student.name || ''),
+        admissionNo: String(student.admissionNo || ''),
+        class: /^Class\s+/i.test(studentClass) ? studentClass : `Class ${studentClass}`,
+        section: student.section || 'A',
+        rollNo: student.rollNo || '',
+        fatherName: student.fatherName || '',
+        motherName: student.motherName || '',
+        parentName: student.parentName || '',
+        guardianPhone: student.guardianPhone || student.phone || '',
+        phone: student.phone || student.guardianPhone || '',
+        admissionDate: student.admissionDate || '',
+        status: String(student.status || 'Active').toLowerCase() === 'inactive' ? 'Inactive' : 'Active',
+        photo: student.photo
+          ? new URL(student.photo, 'http://localhost:5000').href
+          : getFallbackAvatar(String(student.name || 'Student'))
+      };
+    }
+
+    function getStudentAuthHeaders() {
+      return {
+        Authorization: `Bearer ${sessionStorage.getItem('adminToken') || ''}`
+      };
+    }
+
+    async function requestStudentsApi(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: {
+          ...getStudentAuthHeaders(),
+          ...(options.headers || {})
+        }
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Student API request failed');
+      }
+
+      return result;
+    }
+
+    async function loadStudents() {
+      try {
+        const firstPage = await requestStudentsApi(`${studentsApiUrl}?limit=100&page=1`);
+        const allStudents = firstPage.students;
+
+        for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
+          const pageResult = await requestStudentsApi(`${studentsApiUrl}?limit=100&page=${page}`);
+          allStudents.push(...pageResult.students);
+        }
+
+        students = allStudents.map(normalizeStudent);
+        renderTable();
+      } catch (error) {
+        students = [];
+        renderTable();
+        showToast(`Unable to load students: ${error.message}`);
+      }
+    }
+
+    // ----------------------------------------------------
+    // RENDER STUDENTS TABLE
+    // ----------------------------------------------------
+    function renderTable() {
+      const tbody = document.getElementById('studentsTableBody');
+      const tableTitle = document.getElementById('tableTitle');
+      const footerCount = document.getElementById('footerCountText');
+
+      // Filter by active class
+      let filtered = students.filter(s => s.class === activeClass);
+      const totalInClass = filtered.length;
+
+      // Filter by search query
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(s => 
+          s.name.toLowerCase().includes(q) || 
+          s.admissionNo.toLowerCase().includes(q) ||
+          s.section.toLowerCase().includes(q)
+        );
+      }
+
+      // Update table title
+      tableTitle.textContent = `${activeClass} – Students (Total: ${totalInClass})`;
+
+      // Update footer
+      if (filtered.length === 0) {
+        footerCount.textContent = `Showing 0 to 0 of ${totalInClass} students`;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="fa-solid fa-user-slash"></i>
+                <h4 style="font-size:15px; font-weight:700; color:#334155; margin-bottom:4px;">No students found</h4>
+                <p style="font-size:12.5px;">No student records match the selected class and filters.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      footerCount.textContent = `Showing 1 to ${filtered.length} of ${totalInClass} students`;
+
+      tbody.innerHTML = filtered.map((st, idx) => {
+        const avatarSrc = st.photo || getFallbackAvatar(st.name);
+        const isAct = (st.status || 'Active').toLowerCase() === 'active';
+        return `
+          <tr>
+            <td data-label="#">${idx + 1}</td>
+            <td data-label="Photo">
+              <img 
+                src="${avatarSrc}" 
+                alt="${st.name}" 
+                class="student-avatar-img" 
+                onerror="this.onerror=null; this.src='${getFallbackAvatar(st.name)}';"
+              >
+            </td>
+            <td data-label="Student"><span class="student-name-text">${st.name}</span></td>
+            <td data-label="Admission No." style="font-weight: 600; color: #475569;">${st.admissionNo}</td>
+            <td data-label="Section"><span style="font-weight: 600; color: #334155;">${st.section || 'A'}</span></td>
+            <td data-label="Status">
+              <span class="status-badge ${isAct ? 'active' : 'inactive'}" onclick="toggleStudentStatus('${st.id}')" title="Click to toggle status">
+                <span class="status-dot"></span>
+                <span>${isAct ? 'Active' : 'Inactive'}</span>
+              </span>
+            </td>
+            <td data-label="Actions">
+              <div class="actions-flex" style="justify-content: center;">
+                <button class="action-btn action-btn-view" onclick="openViewModal('${st.id}')" title="View details">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <button class="action-btn action-btn-edit" onclick="openEditModal('${st.id}')" title="Edit student">
+                  <i class="fa-solid fa-pencil"></i>
+                </button>
+                <button class="action-btn action-btn-del" onclick="openDeleteModal('${st.id}')" title="Delete student">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    const mobileTabsToggle = document.getElementById('mobileTabsToggle');
+    const topNavTabs = document.getElementById('topNavTabs');
+
+    if (mobileTabsToggle && topNavTabs) {
+      mobileTabsToggle.addEventListener('click', () => {
+        const isOpen = topNavTabs.classList.toggle('open');
+        mobileTabsToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileTabsToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Close dashboard tabs' : 'Open dashboard tabs'
+        );
+
+        const icon = mobileTabsToggle.querySelector('i');
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+      });
+
+      topNavTabs.addEventListener('click', (event) => {
+        if (event.target.closest('a') && topNavTabs.classList.contains('open')) {
+          mobileTabsToggle.click();
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // CLASS SWITCHING
+    // ----------------------------------------------------
+    const classTabsRow = document.getElementById('classTabsRow');
+    classTabsRow.addEventListener('click', (e) => {
+      const btn = e.target.closest('.class-pill');
+      if (!btn) return;
+
+      document.querySelectorAll('.class-pill').forEach(p => {
+        p.classList.remove('active');
+        const cap = p.querySelector('i');
+        if (cap) cap.remove();
+      });
+
+      btn.classList.add('active');
+      const capIcon = document.createElement('i');
+      capIcon.className = 'fa-solid fa-graduation-cap';
+      btn.insertBefore(capIcon, btn.firstChild);
+
+      activeClass = btn.getAttribute('data-class');
+      renderTable();
+    });
+
+    // ----------------------------------------------------
+    // SEARCH FILTER
+    // ----------------------------------------------------
+    const tableSearchInput = document.getElementById('tableSearchInput');
+    tableSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    // ----------------------------------------------------
+    // FILE INPUT HANDLING
+    // ----------------------------------------------------
+    const photoInput = document.getElementById('studentPhoto');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        fileNameDisplay.textContent = file.name;
+        fileNameDisplay.style.color = '#0f172a';
+        fileNameDisplay.style.fontWeight = '600';
+      } else {
+        fileNameDisplay.textContent = 'No file chosen';
+        fileNameDisplay.style.color = '#94a3b8';
+        fileNameDisplay.style.fontWeight = 'normal';
+      }
+    });
+
+    // ----------------------------------------------------
+    // ADD STUDENT FORM SUBMISSION
+    // ----------------------------------------------------
+    const addForm = document.getElementById('addStudentForm');
+    const submitBtn = document.getElementById('submitBtn');
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('studentName').value.trim();
+      const admNo = document.getElementById('admissionNo').value.trim();
+      const cls = document.getElementById('studentClass').value;
+      const sec = document.getElementById('studentSection').value || 'A';
+      const father = document.getElementById('fatherName') ? document.getElementById('fatherName').value.trim() : '';
+      const mother = document.getElementById('motherName') ? document.getElementById('motherName').value.trim() : '';
+      const guardianPhone = document.getElementById('guardianPhone') ? document.getElementById('guardianPhone').value.trim() : '';
+      const admDate = document.getElementById('admissionDate') ? document.getElementById('admissionDate').value : '';
+
+      if (!name || !admNo || !cls) {
+        showToast('Please fill all required fields');
+        return;
+      }
+
+      // Check for duplicate admission number
+      if (students.some(s => s.admissionNo.toLowerCase() === admNo.toLowerCase())) {
+        showToast(`Admission number "${admNo}" already exists!`);
+        return;
+      }
+
+      const classNumber = cls.replace(/^Class\s+/i, '');
+      const admissionDateValue = admDate || [
+        new Date().getFullYear(),
+        String(new Date().getMonth() + 1).padStart(2, '0'),
+        String(new Date().getDate()).padStart(2, '0')
+      ].join('-');
+      const requestData = new FormData();
+      requestData.append('name', name);
+      requestData.append('admissionNo', admNo);
+      requestData.append('class', classNumber);
+      requestData.append('section', sec);
+      requestData.append('rollNo', String(students.filter(s => s.class === cls).length + 1));
+      if (father) requestData.append('fatherName', father);
+      if (mother) requestData.append('motherName', mother);
+      requestData.append('parentName', [father, mother].filter(Boolean).join(' & ') || ('Guardian of ' + name));
+      if (guardianPhone) {
+        requestData.append('guardianPhone', guardianPhone);
+        requestData.append('phone', guardianPhone);
+      } else {
+        requestData.append('phone', '+91 98000 00000');
+      }
+      requestData.append('admissionDate', admissionDateValue);
+
+      const photoFile = photoInput.files[0];
+      if (photoFile) {
+        requestData.append('photo', photoFile);
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const result = await requestStudentsApi(studentsApiUrl, {
+          method: 'POST',
+          body: requestData
+        });
+
+        if (!result.student) {
+          throw new Error('Student was created but the API returned no student record');
+        }
+
+        students.push(normalizeStudent(result.student));
+
+        // Switch to added student's class
+        activeClass = cls;
+        document.querySelectorAll('.class-pill').forEach(p => {
+          p.classList.remove('active');
+          const cap = p.querySelector('i');
+          if (cap) cap.remove();
+          if (p.getAttribute('data-class') === cls) {
+            p.classList.add('active');
+            const capIcon = document.createElement('i');
+            capIcon.className = 'fa-solid fa-graduation-cap';
+            p.insertBefore(capIcon, p.firstChild);
+          }
+        });
+
+        addForm.reset();
+        fileNameDisplay.textContent = 'No file chosen';
+
+        renderTable();
+        showToast(`Student "${name}" added successfully!`);
+      } catch (error) {
+        showToast(`Unable to add student: ${error.message}`);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // ----------------------------------------------------
+    // STATUS TOGGLE
+    // ----------------------------------------------------
+    async function toggleStudentStatus(id) {
+      const st = students.find(s => s.id === id);
+      if (!st) return;
+
+      const nextStatus = st.status.toLowerCase() === 'active' ? 'Inactive' : 'Active';
+      try {
+        const result = await requestStudentsApi(
+          `${studentsApiUrl}/${encodeURIComponent(id)}/status`,
+          {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: nextStatus.toLowerCase() })
+          }
+        );
+        st.status = result.status === 'inactive' ? 'Inactive' : 'Active';
+        renderTable();
+        showToast(`${st.name}'s status changed to ${st.status}`);
+      } catch (error) {
+        showToast(`Unable to update student status: ${error.message}`);
+      }
+    }
+
+    // ----------------------------------------------------
+    // MODALS: VIEW, EDIT, DELETE
+    // ----------------------------------------------------
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('active');
+        const body = modal.querySelector('.modal-body');
+        if (body) body.scrollTop = 0;
+        modal.scrollTop = 0;
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('active');
+      }
+    }
+
+    // View Modal
+    function openViewModal(id) {
+      const st = students.find(s => s.id === id);
+      if (!st) return;
+
+      const body = document.getElementById('viewModalBody');
+      const isAct = (st.status || 'Active').toLowerCase() === 'active';
+      const avatar = st.photo || getFallbackAvatar(st.name);
+
+      body.innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
+          <img src="${avatar}" alt="${st.name}" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #bfdbfe;" onerror="this.onerror=null; this.src='${getFallbackAvatar(st.name)}';">
+          <div>
+            <h3 style="font-size:17px; font-weight:800; color:#0b1f3b;">${st.name}</h3>
+            <span style="font-size:12px; color:#64748b;">Admission No: <strong>${st.admissionNo}</strong></span><br>
+            <span class="status-badge ${isAct ? 'active' : 'inactive'}" style="margin-top:4px;">
+              <span class="status-dot"></span>
+              <span>${st.status || 'Active'}</span>
+            </span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px; background:#f8fafc; padding:14px; border-radius:10px;">
+          <div><span style="color:#64748b;">Class:</span> <strong>${st.class}</strong></div>
+          <div><span style="color:#64748b;">Section:</span> <strong>${st.section || 'A'}</strong></div>
+          <div><span style="color:#64748b;">Roll Number:</span> <strong>${st.rollNo || '01'}</strong></div>
+          <div><span style="color:#64748b;">Admission Date:</span> <strong>${st.admissionDate || 'N/A'}</strong></div>
+          <div><span style="color:#64748b;">Father's Name:</span> <strong>${st.fatherName || 'N/A'}</strong></div>
+          <div><span style="color:#64748b;">Mother's Name:</span> <strong>${st.motherName || 'N/A'}</strong></div>
+          <div><span style="color:#64748b;">Guardian Phone:</span> <strong>${st.guardianPhone || st.phone || 'N/A'}</strong></div>
+          <div><span style="color:#64748b;">Parent / Guardian:</span> <strong>${st.parentName || 'N/A'}</strong></div>
+        </div>
+      `;
+
+      openModal('viewModal');
+    }
+
+    // Edit Modal
+    function openEditModal(id) {
+      const st = students.find(s => s.id === id);
+      if (!st) return;
+
+      document.getElementById('editStudentId').value = st.id;
+      document.getElementById('editStudentName').value = st.name;
+      document.getElementById('editAdmissionNo').value = st.admissionNo;
+      document.getElementById('editClass').value = st.class;
+      document.getElementById('editSection').value = st.section || 'A';
+      if (document.getElementById('editFatherName')) document.getElementById('editFatherName').value = st.fatherName || '';
+      if (document.getElementById('editMotherName')) document.getElementById('editMotherName').value = st.motherName || '';
+      if (document.getElementById('editGuardianPhone')) document.getElementById('editGuardianPhone').value = st.guardianPhone || st.phone || '';
+      if (document.getElementById('editAdmissionDate')) document.getElementById('editAdmissionDate').value = st.admissionDate || '';
+      document.getElementById('editStatus').value = st.status || 'Active';
+
+      openModal('editModal');
+    }
+
+    document.getElementById('editStudentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editStudentId').value;
+      const st = students.find(s => s.id === id);
+      if (!st) return;
+
+      const updatedName = document.getElementById('editStudentName').value.trim();
+      const selectedClass = document.getElementById('editClass').value;
+      const editFather = document.getElementById('editFatherName') ? document.getElementById('editFatherName').value.trim() : '';
+      const editMother = document.getElementById('editMotherName') ? document.getElementById('editMotherName').value.trim() : '';
+      const editPhone = document.getElementById('editGuardianPhone') ? document.getElementById('editGuardianPhone').value.trim() : '';
+      const editAdmDate = document.getElementById('editAdmissionDate') ? document.getElementById('editAdmissionDate').value : '';
+
+      try {
+        const result = await requestStudentsApi(
+          `${studentsApiUrl}/${encodeURIComponent(id)}`,
+          {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: updatedName,
+              admissionNo: document.getElementById('editAdmissionNo').value.trim(),
+              class: selectedClass.replace(/^Class\s+/i, ''),
+              section: document.getElementById('editSection').value,
+              fatherName: editFather,
+              motherName: editMother,
+              parentName: [editFather, editMother].filter(Boolean).join(' & ') || undefined,
+              guardianPhone: editPhone,
+              phone: editPhone,
+              admissionDate: editAdmDate || null,
+              status: document.getElementById('editStatus').value.toLowerCase()
+            })
+          }
+        );
+
+        if (!result.student) {
+          throw new Error('Student was updated but the API returned no student record');
+        }
+
+        Object.assign(st, normalizeStudent(result.student));
+        closeModal('editModal');
+        renderTable();
+        showToast(`Updated student ${st.name} successfully`);
+      } catch (error) {
+        showToast(`Unable to update student: ${error.message}`);
+      }
+    });
+
+    // Delete Modal
+    let studentIdToDelete = null;
+    function openDeleteModal(id) {
+      const st = students.find(s => s.id === id);
+      if (!st) return;
+      studentIdToDelete = id;
+      document.getElementById('deleteStudentName').textContent = `"${st.name}"`;
+      openModal('deleteModal');
+    }
+
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!studentIdToDelete) return;
+      const id = studentIdToDelete;
+      const st = students.find(s => s.id === id);
+      confirmDeleteBtn.disabled = true;
+      try {
+        await requestStudentsApi(`${studentsApiUrl}/${encodeURIComponent(id)}`, {
+          method: 'DELETE'
+        });
+        students = students.filter(student => student.id !== id);
+        renderTable();
+        showToast(`Deleted student ${st ? st.name : ''}`);
+        closeModal('deleteModal');
+        studentIdToDelete = null;
+      } catch (error) {
+        showToast(`Unable to delete student: ${error.message}`);
+      } finally {
+        confirmDeleteBtn.disabled = false;
+      }
+    });
+
+    // ----------------------------------------------------
+    // HEADER DROPDOWNS (Notifications & User Profile)
+    // ----------------------------------------------------
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPanel = document.getElementById('notifPanel');
+    const userProfileBtn = document.getElementById('userProfileBtn');
+    const userDropdown = document.getElementById('userDropdown');
+
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.toggle('active');
+      userDropdown.classList.remove('active');
+    });
+
+    userProfileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('active');
+      notifPanel.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn')) {
+        notifPanel.classList.remove('active');
+      }
+      if (!e.target.closest('#userDropdown') && !e.target.closest('#userProfileBtn')) {
+        userDropdown.classList.remove('active');
+      }
+    });
+
+    // ----------------------------------------------------
+    // TOAST HELPER
+    // ----------------------------------------------------
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      box.classList.add('show');
+      toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 3000);
+    }
+
+    document.getElementById('studentsTableBody').innerHTML = `
+      <tr><td colspan="7">Loading students...</td></tr>
+    `;
+    loadStudents();
+  </script>
+</body>
+</html>

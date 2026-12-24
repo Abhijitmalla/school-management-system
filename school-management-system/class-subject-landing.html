@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class & Subject Management | School Management System</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #101b50;
+            --blue: #0b68cf;
+            --blue-hover: #0756b1;
+            --ink: #101a3b;
+            --slate: #475569;
+            --muted: #64748b;
+            --line: #e2eaf4;
+            --bg-body: #f4f7fb;
+            --teal: #088395;
+            --teal-hover: #066d7c;
+            --class-blue: #0260a8;
+            --subject-teal: #057a85;
+            --radius-xl: 18px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 72px;
+            overflow-x: clip;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 68px;
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', "Segoe UI", Arial, sans-serif;
+            background: var(--bg-body);
+            overflow-x: clip;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .wrap {
+            width: min(1400px, calc(100% - 64px));
+            margin: auto;
+        }
+
+        /* ========================================================
+       TOP HEADER NAVBAR (Identical to index.html)
+       ======================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 68px;
+            background: #ffffffed;
+            border-bottom: 1px solid #e7eef7;
+            z-index: 950;
+            backdrop-filter: blur(14px);
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+            will-change: transform, opacity;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .header.nav-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nav {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 16px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .brand svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .links a {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .links a:hover,
+        .links a.active {
+            background: #eaf3ff;
+            color: #075cc3;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 19px;
+            border-radius: 8px;
+            border: 1px solid var(--blue);
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 750;
+            font-size: 13px;
+            box-shadow: 0 3px 8px #0058b51c;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #004fae;
+            transform: translateY(-1px);
+        }
+
+        .btn.outline {
+            background: #ffffff;
+            color: #075cc3;
+        }
+
+        .btn.outline:hover {
+            background: #eff6ff;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            color: var(--navy);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* ========================================================
+       TOP HERO BANNER (assets/class-subject-landing.png)
+       ======================================================== */
+        .hero-banner {
+            width: 100%;
+            background: #024b9e;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-banner-inner {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+        }
+
+        .hero-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 2172 / 724;
+            object-fit: cover;
+        }
+
+        .banner-text-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+            line-height: 1.5;
+        }
+
+        .banner-text-wrap {
+            width: min(1400px, calc(100% - 64px));
+            margin: auto;
+            position: relative;
+        }
+
+        .banner-copy {
+            max-width: 540px;
+        }
+
+        .banner-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 9999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .banner-breadcrumb i {
+            color: var(--blue);
+            font-size: 12px;
+        }
+
+        .banner-breadcrumb a {
+            color: #475569;
+            transition: color 0.15s;
+        }
+
+        .banner-breadcrumb a:hover {
+            color: var(--blue);
+        }
+
+        .banner-breadcrumb .sep {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .banner-breadcrumb .current {
+            color: var(--navy);
+            font-weight: 750;
+        }
+
+        .banner-title {
+            font-size: clamp(28px, 3.6vw, 48px);
+            font-weight: 850;
+            color: #ffffff;
+            line-height: 1.1;
+            letter-spacing: -0.6px;
+            margin-bottom: 12px;
+        }
+
+        .banner-title .highlight {
+            color: #fbbf24;
+        }
+
+        .banner-desc {
+            font-size: clamp(12.5px, 1.15vw, 15px);
+            color: #e0f2fe;
+            line-height: 1.45;
+            font-weight: 500;
+            max-width: 480px;
+            margin-bottom: 14px;
+        }
+
+        .banner-accent-line {
+            width: 46px;
+            height: 3.5px;
+            background: #fbbf24;
+            border-radius: 2px;
+        }
+
+        /* Floating Circle Badges on the Curved Swoosh (Matching Mockup) */
+        .banner-curve-badge {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .banner-curve-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .banner-curve-badge.badge-top {
+            left: 51%;
+            top: 22%;
+            color: #0284c7;
+        }
+
+        .banner-curve-badge.badge-bottom {
+            left: 47%;
+            bottom: 22%;
+            color: #f59e0b;
+        }
+
+        /* ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== */
+        .main-content {
+            padding: 30px 0 16px;
+        }
+
+        /* ========================================================
+       4 KPI STAT METRIC CARDS (Exact Design with Bottom Gradient)
+       ======================================================== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 14px rgba(18, 43, 73, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(18, 43, 73, 0.08);
+        }
+
+        .card-accent-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        .card-accent-bar.blue {
+            background: linear-gradient(90deg, #0b68cf, #60a5fa);
+        }
+
+        .card-accent-bar.green {
+            background: linear-gradient(90deg, #16a34a, #86efac);
+        }
+
+        .card-accent-bar.orange {
+            background: linear-gradient(90deg, #ea580c, #fdba74);
+        }
+
+        .card-accent-bar.pink {
+            background: linear-gradient(90deg, #e11d48, #f472b6);
+        }
+
+        .metric-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .metric-icon-box.blue {
+            background: #e0f0fe;
+            color: #0b68cf;
+        }
+
+        .metric-icon-box.green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .metric-icon-box.orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .metric-icon-box.pink {
+            background: #ffe4e6;
+            color: #e11d48;
+        }
+
+        .metric-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-number {
+            font-size: 28px;
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
+        /* ========================================================
+       MAIN TABLE CARD CONTAINER
+       ======================================================== */
+        .table-container-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            padding: 22px 24px;
+            box-shadow: 0 4px 18px rgba(18, 43, 73, 0.05);
+        }
+
+        /* Row 1: Section Tab Switcher & Right Action Button */
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-pills-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .tab-btn i {
+            font-size: 15px;
+        }
+
+        /* Class Tab Active State */
+        .tab-btn.tab-class.active {
+            background: var(--class-blue);
+            color: #ffffff;
+            border-color: var(--class-blue);
+            box-shadow: 0 4px 14px rgba(2, 96, 168, 0.35);
+        }
+
+        .tab-btn.tab-class.active i {
+            color: #ffffff;
+        }
+
+        .tab-btn.tab-class:not(.active) {
+            background: #f0f5fa;
+            color: var(--class-blue);
+            border-color: #dce8f5;
+        }
+
+        /* Subject Tab Active State */
+        .tab-btn.tab-subject.active {
+            background: var(--subject-teal);
+            color: #ffffff;
+            border-color: var(--subject-teal);
+            box-shadow: 0 4px 14px rgba(5, 122, 133, 0.35);
+        }
+
+        .tab-btn.tab-subject.active i {
+            color: #ffffff;
+        }
+
+        .tab-btn.tab-subject:not(.active) {
+            background: #f0f5fa;
+            color: var(--subject-teal);
+            border-color: #dce8f5;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e6eef7;
+        }
+
+        /* Right Action Button (+ Add Class / + Add Subject) */
+        .btn-add-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: var(--blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 750;
+            box-shadow: 0 4px 14px rgba(11, 104, 207, 0.28);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-action:hover {
+            background: var(--blue-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(11, 104, 207, 0.35);
+        }
+
+        /* Row 2: Filter Toolbar (Class, Status, Search) */
+        .filter-toolbar-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .filter-label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .filter-select-wrap {
+            position: relative;
+        }
+
+        .filter-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 36px 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            min-width: 140px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .filter-select:focus {
+            border-color: var(--blue);
+        }
+
+        .select-chevron {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 40px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0 16px 0 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e293b;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(11, 104, 207, 0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        /* Row 3: Responsive Table */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            scrollbar-width: thin;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+            font-size: 13.5px;
+        }
+
+        /* Dynamic Table Headers */
+        .data-table thead.header-class tr {
+            background: linear-gradient(90deg, #02548f 0%, #0369a1 100%);
+        }
+
+        .data-table thead.header-subject tr {
+            background: linear-gradient(90deg, #055b66 0%, #087f8c 100%);
+        }
+
+        .data-table th {
+            padding: 13px 18px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .data-table th.th-num {
+            width: 50px;
+            text-align: center;
+        }
+
+        .data-table th.th-details {
+            text-align: center;
+            width: 130px;
+        }
+
+        .data-table tbody tr {
+            background: #ffffff;
+            transition: background-color 0.15s ease;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .data-table td {
+            padding: 13px 18px;
+            color: #1e293b;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf2f7;
+            white-space: nowrap;
+        }
+
+        .data-table td.td-num {
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .data-table td.td-details {
+            text-align: center;
+        }
+
+        /* Badges & Elements */
+        .code-text {
+            font-weight: 600;
+            color: #0f172a;
+            letter-spacing: 0.2px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .pill-badge.blue {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .pill-badge.blue i {
+            font-size: 12px;
+        }
+
+        /* Teacher Flex */
+        .teacher-col {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .teacher-name {
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        /* Subject Column */
+        .subject-col {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .subject-icon {
+            font-size: 14px;
+            color: #0284c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+        }
+
+        /* Status Pills */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pill.active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-pill.inactive {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* View Details Button */
+        .btn-details {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: none;
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-details:hover {
+            background: #0284c7;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Row 4: Table Footer & Pagination */
+        .table-footer {
+            padding: 16px 4px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-btn {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border-radius: 8px;
+            border: 1px solid #dce4ee;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .page-btn:hover:not(.disabled):not(.active) {
+            background: #f1f5fa;
+            border-color: #cbd5e1;
+            color: var(--blue);
+        }
+
+        .page-btn.active {
+            background: var(--class-blue);
+            border-color: var(--class-blue);
+            color: #ffffff;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-ellipsis {
+            padding: 0 4px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        /* ========================================================
+       MODALS (View Details, Add Item)
+       ======================================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: modalFadeIn 0.2s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #02548f 0%, #0369a1 100%);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-body {
+            padding: 20px 22px;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 14px 22px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .details-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .details-item-full {
+            grid-column: 1 / -1;
+        }
+
+        .details-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .details-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Form Fields in Add Modal */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 13.5px;
+            color: #0f172a;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(11, 104, 207, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ========================================================
+       FOOTER SECTION (Exact Copy from index.html)
+       ======================================================== */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e7eef7;
+            padding: 32px 0 24px;
+            color: var(--slate);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1.2fr 1.2fr 1.2fr 2fr;
+            gap: 40px;
+            margin-bottom: 28px;
+        }
+
+        .footer-brand h3 {
+            font-size: 18px;
+            font-weight: 850;
+            color: var(--navy);
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 320px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f5fa;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        .social-btn.fb {
+            background: #1877f2;
+            color: #ffffff;
+        }
+
+        .social-btn.ig {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            color: #ffffff;
+        }
+
+        .social-btn.yt {
+            background: #ff0000;
+            color: #ffffff;
+        }
+
+        .social-btn.li {
+            background: #0a66c2;
+            color: #ffffff;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer-col h4 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            color: var(--slate);
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.15s, transform 0.15s;
+        }
+
+        .footer-col a:hover {
+            color: var(--blue);
+            transform: translateX(2px);
+        }
+
+        .footer-col .chevron {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .footer-newsletter p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #dce4ee;
+            border-radius: 8px;
+            padding: 4px;
+            transition: border-color 0.2s;
+        }
+
+        .newsletter-form:focus-within {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(11, 104, 207, 0.12);
+        }
+
+        .newsletter-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .newsletter-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            border: none;
+            background: var(--blue);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .newsletter-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .newsletter-btn:hover {
+            background: #004fae;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #edf2f7;
+            padding-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-bottom-links a {
+            color: #64748b;
+            transition: color 0.15s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--blue);
+        }
+
+        /* Floating Quick Actions */
+        .floating-actions {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 900;
+        }
+
+        .float-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .float-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .float-btn.phone {
+            background: var(--blue);
+        }
+
+        .float-btn.mail {
+            background: #0c74dc;
+        }
+
+        .float-btn.scroll-top {
+            background: #94a3b8;
+        }
+
+        .float-btn.scroll-top:hover {
+            background: var(--navy);
+        }
+
+        .float-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            animation: toastIn 0.25s ease, toastOut 0.25s ease 2.75s forwards;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+        }
+
+        /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+        @media (max-width: 1100px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-newsletter {
+                grid-column: span 3;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .wrap {
+                width: calc(100% - 32px);
+            }
+
+            .links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .banner-curve-badge {
+                display: none;
+            }
+
+            .hero-banner-inner {
+                min-height: 230px;
+            }
+
+            .hero-banner-img {
+                min-height: 230px;
+                aspect-ratio: auto;
+                object-fit: cover;
+                object-position: 80% center;
+            }
+
+            .section-header-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tab-pills-wrap {
+                width: 100%;
+            }
+
+            .tab-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .btn-add-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .filter-toolbar-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .filter-select {
+                flex: 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-newsletter {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================================
+       TOP NAVBAR (Identical to index.html)
+       ======================================================== -->
+    <header class="header">
+        <div class="wrap nav">
+            <a class="brand" href="index.html" aria-label="School Management System home">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+                    <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+                    <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+                    <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+                </svg>
+                <span>School Management<br />System</span>
+            </a>
+
+            <nav class="links" id="site-menu" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about-us.html">About</a>
+                <a href="features.html">Features</a>
+                <a href="benifit.html">Benefits</a>
+                <a class="active" href="module.html">Modules</a>
+                <a href="index.html#testimonials">Testimonials</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact-us.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn outline" href="admin/login.html"><i class="fa-solid fa-user"></i> &nbsp;Login</a>
+                <a class="btn" href="contact-us.html">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMobileNav()">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================
+       TOP HERO BANNER (assets/class-subject-landing.png)
+       ======================================================== -->
+    <section class="hero-banner" id="home">
+        <div class="hero-banner-inner">
+            <img src="assets/class-subject-landing.png" alt="Class & Subject Management" class="hero-banner-img"
+                onerror="this.onerror=null; this.src='../assets/class-subject-landing.png';" />
+
+            <div class="banner-text-overlay">
+                <div class="wrap banner-text-wrap">
+                    <div class="banner-copy">
+                        <!-- Breadcrumb Badge -->
+                        <div class="banner-breadcrumb">
+                            <i class="fa-solid fa-house"></i>
+                            <a href="index.html">Home</a>
+                            <span class="sep">›</span>
+                            <span class="current">Class &amp; Subject Management</span>
+                        </div>
+
+                        <!-- Main Heading with Golden Highlight -->
+                        <h1 class="banner-title">
+                            Class &amp; Subject<br>
+                            <span class="highlight">Management</span>
+                        </h1>
+
+                        <!-- Subtitle -->
+                        <p class="banner-desc">
+                            Create, manage and organize all classes and subjects in one place. View class-wise subjects,
+                            assigned teachers and student details easily.
+                        </p>
+
+                        <!-- Yellow Underline Bar -->
+                        <div class="banner-accent-line"></div>
+                    </div>
+
+                    <!-- Floating Badges on the Curved Gradient Swoosh -->
+                    <div class="banner-curve-badge badge-top" title="Layered Classes">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="banner-curve-badge badge-bottom" title="Subjects & Curriculum">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+    <main class="main-content">
+        <div class="wrap">
+
+            <!-- 4 KPI / Metric Cards (Exact match to mockup) -->
+            <section class="metrics-grid" id="metricsGrid">
+                <!-- Card 1: Total Classes (Blue) -->
+                <div class="metric-card">
+                    <div class="card-accent-bar blue"></div>
+                    <div class="metric-icon-box blue">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-number" id="metricTotalClasses">12</span>
+                        <span class="metric-label">Total Classes</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Total Subjects (Green) -->
+                <div class="metric-card">
+                    <div class="card-accent-bar green"></div>
+                    <div class="metric-icon-box green">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-number" id="metricTotalSubjects">48</span>
+                        <span class="metric-label">Total Subjects</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Active Records (Orange) -->
+                <div class="metric-card">
+                    <div class="card-accent-bar orange"></div>
+                    <div class="metric-icon-box orange">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-number" id="metricActiveRecords">58</span>
+                        <span class="metric-label">Active Records</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Inactive Records (Pink) -->
+                <div class="metric-card">
+                    <div class="card-accent-bar pink"></div>
+                    <div class="metric-icon-box pink">
+                        <i class="fa-solid fa-circle-pause"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-number" id="metricInactiveRecords">2</span>
+                        <span class="metric-label">Inactive Records</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Table Container Card -->
+            <section class="table-container-card">
+
+                <!-- Row 1: Section Tab Switcher & Right Action Button -->
+                <div class="section-header-row">
+                    <div class="tab-pills-wrap">
+                        <button type="button" class="tab-btn tab-class active" id="tabClassBtn"
+                            onclick="switchTab('class')">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Class Management</span>
+                        </button>
+
+                        <button type="button" class="tab-btn tab-subject" id="tabSubjectBtn"
+                            onclick="switchTab('subject')">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Subject Management</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Filter Toolbar (Class, Status, Search) -->
+                <div class="filter-toolbar-row">
+                    <!-- Class Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label" for="filterClass">Class:</label>
+                        <div class="filter-select-wrap">
+                            <select class="filter-select" id="filterClass" onchange="handleFilterChange()">
+                                <option value="all">All Classes</option>
+                                <option value="Class 1">Class 1</option>
+                                <option value="Class 2">Class 2</option>
+                                <option value="Class 3">Class 3</option>
+                                <option value="Class 4">Class 4</option>
+                                <option value="Class 5">Class 5</option>
+                                <option value="Class 6">Class 6</option>
+                                <option value="Class 7">Class 7</option>
+                                <option value="Class 8">Class 8</option>
+                                <option value="Class 9">Class 9</option>
+                                <option value="Class 10">Class 10</option>
+                                <option value="Class 11">Class 11</option>
+                                <option value="Class 12">Class 12</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-chevron"></i>
+                        </div>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label" for="filterStatus">Status:</label>
+                        <div class="filter-select-wrap">
+                            <select class="filter-select" id="filterStatus" onchange="handleFilterChange()">
+                                <option value="all">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-chevron"></i>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="search-input-wrap">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" id="searchInput"
+                            placeholder="Search by class name, class code or teacher..." oninput="handleSearchInput()">
+                    </div>
+                </div>
+
+                <!-- Row 3: Responsive Data Table -->
+                <div class="table-responsive">
+                    <table class="data-table" id="dataTable">
+                        <thead id="tableHead" class="header-class">
+                            <!-- Injected by JavaScript -->
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Injected by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Row 4: Table Footer & Pagination -->
+                <div class="table-footer">
+                    <div class="footer-count" id="footerCount">
+                        Showing 1 to 5 of 12 classes
+                    </div>
+
+                    <div class="pagination-controls" id="paginationControls">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================================
+       MODALS
+       ======================================================== -->
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay" id="viewModal" onclick="closeModalOnOverlay(event, 'viewModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span id="viewModalTitle">Record Details</span>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeModal('viewModal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="viewModalBody">
+                <!-- Injected by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" style="padding: 8px 20px; font-size: 13px;"
+                    onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="addModal" onclick="closeModalOnOverlay(event, 'addModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-plus"></i>
+                    <span id="addModalTitle">Add New Class</span>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeModal('addModal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="addForm" onsubmit="handleAddItem(event)">
+                <div class="modal-body" id="addModalBody">
+                    <!-- Form fields dynamically populated -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn outline" style="padding: 8px 18px; font-size: 13px;"
+                        onclick="closeModal('addModal')">Cancel</button>
+                    <button type="submit" class="btn" style="padding: 8px 22px; font-size: 13px;">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========================================================
+       FOOTER SECTION (Exact from index.html)
+       ======================================================== -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+
+                <!-- Col 1: Brand & Socials -->
+                <div class="footer-brand">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                        <svg viewBox="0 0 48 48" fill="none" style="width: 38px; height: 38px;">
+                            <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+                            <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+                            <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+                            <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+                        </svg>
+                        <h3 style="margin-bottom: 0;">School Management<br>System</h3>
+                    </div>
+                    <p>A complete and modern school management solution to simplify administration, academics,
+                        communication, and more.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-btn fb" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn ig" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-btn li" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Product -->
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+                        <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+                        <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+                        <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+                        <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Solutions -->
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+                        <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a>
+                        </li>
+                        <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+                        <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+                        <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Help -->
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+                        <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+                        <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+                        <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+                        <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 5: Newsletter -->
+                <div class="footer-col footer-newsletter">
+                    <h4>Subscribe to Our Newsletter</h4>
+                    <p>Get the latest updates, features, and school management tips.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); showToast('Thank you for subscribing to our newsletter!'); this.reset();">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email" required
+                            aria-label="Email address" />
+                        <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2026 Fordian Technologies. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick Actions -->
+    <div class="floating-actions" aria-label="Floating quick actions">
+        <a href="tel:+918927656368" class="float-btn phone" title="Call Us">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+        </a>
+        <a href="mailto:sales@schoolsystem.com" class="float-btn mail" title="Email Us">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+        </a>
+        <button type="button" class="float-btn scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Back to Top">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- ========================================================
+       JAVASCRIPT DATA & LOGIC
+       ======================================================== -->
+    <script>
+        /* Teacher Avatar Registry */
+        const TEACHER_PHOTOS = {
+            'Neha Sharma': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=faces',
+            'Rohit Kumar': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces',
+            'Priya Singh': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces',
+            'Amit Verma': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces',
+            'Sneha Patel': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
+            'Deepak Sahoo': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces',
+            'Mitali Nayak': 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=faces',
+            'Kunal Rout': 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces'
+        };
+
+        function getTeacherPhoto(name) {
+            return TEACHER_PHOTOS[name] || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop&crop=faces';
+        }
+
+        /* 1. Classes loaded from the backend API */
+        const initialClasses = [
+            { id: 1, name: 'Class 1', code: 'CLS001', teacher: 'Neha Sharma', subjects: 5, students: 42, status: 'Active' },
+            { id: 2, name: 'Class 2', code: 'CLS002', teacher: 'Rohit Kumar', subjects: 5, students: 45, status: 'Active' },
+            { id: 3, name: 'Class 3', code: 'CLS003', teacher: 'Priya Singh', subjects: 6, students: 40, status: 'Active' },
+            { id: 4, name: 'Class 4', code: 'CLS004', teacher: 'Amit Verma', subjects: 6, students: 41, status: 'Inactive' },
+            { id: 5, name: 'Class 5', code: 'CLS005', teacher: 'Sneha Patel', subjects: 7, students: 38, status: 'Active' },
+            { id: 6, name: 'Class 6', code: 'CLS006', teacher: 'Deepak Sahoo', subjects: 7, students: 44, status: 'Active' },
+            { id: 7, name: 'Class 7', code: 'CLS007', teacher: 'Mitali Nayak', subjects: 8, students: 39, status: 'Active' },
+            { id: 8, name: 'Class 8', code: 'CLS008', teacher: 'Kunal Rout', subjects: 8, students: 42, status: 'Active' },
+            { id: 9, name: 'Class 9', code: 'CLS009', teacher: 'Neha Sharma', subjects: 8, students: 46, status: 'Active' },
+            { id: 10, name: 'Class 10', code: 'CLS010', teacher: 'Rohit Kumar', subjects: 8, students: 45, status: 'Active' },
+            { id: 11, name: 'Class 11', code: 'CLS011', teacher: 'Priya Singh', subjects: 6, students: 36, status: 'Active' },
+            { id: 12, name: 'Class 12', code: 'CLS012', teacher: 'Sneha Patel', subjects: 6, students: 38, status: 'Active' }
+        ];
+        let classesData = [...initialClasses];
+        let classesApiLoading = false;
+        let classesApiError = '';
+        const CLASSES_API_URL = 'http://localhost:5000/api/classes';
+        const TEACHERS_API_URL = 'http://localhost:5000/api/teachers';
+        let classTeachers = [];
+        let teachersApiLoading = false;
+        let teachersApiError = '';
+
+        /* 2. Subjects Dataset loaded from MySQL backend */
+        const SUBJECTS_API_URL = 'http://localhost:5000/api/subjects';
+        const initialSubjects = [
+            { id: 1, name: 'Mathematics', code: 'SUB001', class: 'Class 1', section: 'All', icon: 'math', teacher: 'Neha Sharma', status: 'Active' },
+            { id: 2, name: 'Science', code: 'SUB002', class: 'Class 1', section: 'A', icon: 'science', teacher: 'Rohit Kumar', status: 'Active' },
+            { id: 3, name: 'English', code: 'SUB003', class: 'Class 1', section: 'B', icon: 'english', teacher: 'Priya Singh', status: 'Active' },
+            { id: 4, name: 'Social Science', code: 'SUB004', class: 'Class 2', section: 'All', icon: 'social', teacher: 'Amit Verma', status: 'Inactive' },
+            { id: 5, name: 'Computer Science', code: 'SUB005', class: 'Class 2', section: 'A', icon: 'computer', teacher: 'Sneha Patel', status: 'Active' },
+            { id: 6, name: 'Hindi', code: 'SUB006', class: 'Class 2', section: 'B', icon: 'language', teacher: 'Deepak Sahoo', status: 'Active' },
+            { id: 7, name: 'Environmental Studies', code: 'SUB007', class: 'Class 3', section: 'All', icon: 'science', teacher: 'Mitali Nayak', status: 'Active' },
+            { id: 8, name: 'Art & Craft', code: 'SUB008', class: 'Class 3', section: 'A', icon: 'art', teacher: 'Kunal Rout', status: 'Active' }
+        ];
+        let subjectsData = [...initialSubjects];
+        let subjectsApiLoading = false;
+        let subjectsApiError = '';
+
+        /* Application State */
+        let currentTab = 'class'; // 'class' or 'subject'
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let searchQuery = '';
+        let selectedClassFilter = 'all';
+        let selectedStatusFilter = 'all';
+
+        function renderSubjectIcon(iconType) {
+            switch (iconType) {
+                case 'math':
+                    return '<span class="subject-icon" style="font-weight:800; font-size:13px; font-family:serif;">√x</span>';
+                case 'science':
+                    return '<span class="subject-icon"><i class="fa-solid fa-flask"></i></span>';
+                case 'english':
+                    return '<span class="subject-icon"><i class="fa-solid fa-book-open"></i></span>';
+                case 'social':
+                    return '<span class="subject-icon"><i class="fa-solid fa-users"></i></span>';
+                case 'computer':
+                    return '<span class="subject-icon"><i class="fa-solid fa-laptop-code"></i></span>';
+                case 'art':
+                    return '<span class="subject-icon"><i class="fa-solid fa-palette"></i></span>';
+                case 'language':
+                    return '<span class="subject-icon"><i class="fa-solid fa-language"></i></span>';
+                default:
+                    return '<span class="subject-icon"><i class="fa-solid fa-book"></i></span>';
+            }
+        }
+
+        async function fetchAdminApi(url, options = {}) {
+            const token = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
+            const headers = { ...options.headers };
+            if (token && token !== 'null' && token !== 'undefined') {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
+            const response = await fetch(url, { ...options, headers });
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'School API request failed');
+            }
+
+            return result;
+        }
+
+        function renderKPIs() {
+            const totalClassesEl = document.getElementById('metricTotalClasses');
+            const totalSubjectsEl = document.getElementById('metricTotalSubjects');
+            const activeRecordsEl = document.getElementById('metricActiveRecords');
+            const inactiveRecordsEl = document.getElementById('metricInactiveRecords');
+
+            const totalClasses = classesData.length;
+            const totalSubjects = subjectsData.length;
+            const activeRecords = classesData.filter(c => String(c.status).toLowerCase() === 'active').length +
+                subjectsData.filter(s => String(s.status).toLowerCase() === 'active').length;
+            const inactiveRecords = classesData.filter(c => String(c.status).toLowerCase() === 'inactive').length +
+                subjectsData.filter(s => String(s.status).toLowerCase() === 'inactive').length;
+
+            if (totalClassesEl) totalClassesEl.textContent = totalClasses;
+            if (totalSubjectsEl) totalSubjectsEl.textContent = totalSubjects;
+            if (activeRecordsEl) activeRecordsEl.textContent = activeRecords;
+            if (inactiveRecordsEl) inactiveRecordsEl.textContent = inactiveRecords;
+        }
+
+        async function loadClassesFromApi() {
+            classesApiLoading = true;
+            classesApiError = '';
+            renderTable();
+
+            try {
+                const result = await fetchAdminApi(CLASSES_API_URL);
+                if (Array.isArray(result.data) && result.data.length > 0) {
+                    classesData = result.data.map(classRecord => ({
+                        id: classRecord.id,
+                        name: String(classRecord.name || '').trim().replace(/^class\b/i, 'Class'),
+                        code: String(classRecord.code || classRecord.class_code || ''),
+                        section: String(classRecord.section || 'A'),
+                        teacher: String(classRecord.teacher || ''),
+                        subjects: Number(classRecord.subjects) || 0,
+                        students: Number(classRecord.students) || 0,
+                        status: String(classRecord.status || 'Active').toLowerCase() === 'inactive' ? 'Inactive' : 'Active'
+                    }));
+                } else if (Array.isArray(initialClasses) && initialClasses.length > 0) {
+                    classesData = [...initialClasses];
+                }
+            } catch (error) {
+                console.warn('Unable to load classes from API, using default list:', error);
+                if (Array.isArray(initialClasses) && initialClasses.length > 0) {
+                    classesData = [...initialClasses];
+                }
+                classesApiError = '';
+            } finally {
+                classesApiLoading = false;
+                renderKPIs();
+                renderTable();
+            }
+        }
+
+        async function loadSubjectsFromApi() {
+            subjectsApiLoading = true;
+            subjectsApiError = '';
+            renderTable();
+
+            try {
+                const result = await fetchAdminApi(SUBJECTS_API_URL);
+                if (Array.isArray(result.data) && result.data.length > 0) {
+                    subjectsData = result.data.map(subRecord => ({
+                        id: subRecord.id,
+                        name: String(subRecord.name || '').trim(),
+                        code: String(subRecord.code || ''),
+                        class: String(subRecord.class || subRecord.class_name || 'Class 1'),
+                        section: String(subRecord.section || 'All'),
+                        icon: String(subRecord.icon || 'science'),
+                        teacher: String(subRecord.teacher || ''),
+                        status: String(subRecord.status || 'Active').toLowerCase() === 'inactive' ? 'Inactive' : 'Active'
+                    }));
+                } else if (Array.isArray(initialSubjects) && initialSubjects.length > 0) {
+                    subjectsData = [...initialSubjects];
+                }
+            } catch (error) {
+                console.warn('Unable to load subjects from API, using default list:', error);
+                if (Array.isArray(initialSubjects) && initialSubjects.length > 0) {
+                    subjectsData = [...initialSubjects];
+                }
+                subjectsApiError = '';
+            } finally {
+                subjectsApiLoading = false;
+                renderKPIs();
+                renderTable();
+            }
+        }
+
+        function renderClassTeacherOptions(select) {
+            if (!select) return;
+
+            const selectedTeacher = select.value;
+            select.innerHTML = '';
+            const placeholder = new Option(
+                teachersApiLoading ? 'Loading teachers...' : 'Select a teacher',
+                ''
+            );
+            placeholder.disabled = teachersApiLoading;
+            select.add(placeholder);
+
+            classTeachers.forEach(teacher => {
+                const details = [teacher.department, teacher.subject].filter(Boolean).join(' · ');
+                select.add(new Option(
+                    details ? `${teacher.name} (${details})` : teacher.name,
+                    teacher.name
+                ));
+            });
+
+            if (!teachersApiLoading && classTeachers.length === 0) {
+                placeholder.textContent = 'No teachers found';
+                placeholder.disabled = true;
+            }
+            select.value = classTeachers.some(teacher => teacher.name === selectedTeacher) ? selectedTeacher : '';
+        }
+
+        async function loadClassTeachersFromApi() {
+            teachersApiLoading = true;
+            teachersApiError = '';
+            try {
+                const firstPage = await fetchAdminApi(`${TEACHERS_API_URL}?limit=100&page=1`);
+                const teachers = Array.isArray(firstPage.teachers) ? [...firstPage.teachers] : [];
+                const totalPages = Number(firstPage.pages) || 1;
+                for (let page = 2; page <= totalPages; page += 1) {
+                    try {
+                        const pageResult = await fetchAdminApi(`${TEACHERS_API_URL}?limit=100&page=${page}`);
+                        if (Array.isArray(pageResult.teachers)) {
+                            teachers.push(...pageResult.teachers);
+                        }
+                    } catch (err) {
+                        console.warn(`Teacher page ${page} fetch error:`, err);
+                    }
+                }
+
+                if (teachers.length > 0) {
+                    classTeachers = teachers
+                        .filter(teacher => typeof teacher.name === 'string' && teacher.name.trim())
+                        .map(teacher => ({
+                            name: teacher.name.trim(),
+                            department: String(teacher.department || ''),
+                            subject: String(teacher.subject || '')
+                        }));
+                } else {
+                    classTeachers = Object.keys(TEACHER_PHOTOS).map(name => ({
+                        name,
+                        department: 'General',
+                        subject: 'All'
+                    }));
+                }
+            } catch (error) {
+                console.warn('Unable to load class teachers from the API, using default list:', error);
+                classTeachers = Object.keys(TEACHER_PHOTOS).map(name => ({
+                    name,
+                    department: 'General',
+                    subject: 'All'
+                }));
+                teachersApiError = '';
+            } finally {
+                teachersApiLoading = false;
+                renderClassTeacherOptions(document.getElementById('newClassTeacher'));
+                renderClassTeacherOptions(document.getElementById('newSubTeacher'));
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadClassesFromApi();
+            loadSubjectsFromApi();
+            loadClassTeachersFromApi();
+        });
+
+        /* Switch Tabs */
+        function switchTab(tab) {
+            if (currentTab === tab) return;
+            currentTab = tab;
+            currentPage = 1;
+            searchQuery = '';
+            selectedClassFilter = 'all';
+            selectedStatusFilter = 'all';
+
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterClass').value = 'all';
+            document.getElementById('filterStatus').value = 'all';
+
+            const tabClassBtn = document.getElementById('tabClassBtn');
+            const tabSubjectBtn = document.getElementById('tabSubjectBtn');
+            const searchInput = document.getElementById('searchInput');
+
+            if (tab === 'class') {
+                tabClassBtn.classList.add('active');
+                tabSubjectBtn.classList.remove('active');
+                searchInput.placeholder = 'Search by class name, class code or teacher...';
+            } else {
+                tabSubjectBtn.classList.add('active');
+                tabClassBtn.classList.remove('active');
+                searchInput.placeholder = 'Search by subject name or code...';
+            }
+
+            renderTable();
+        }
+
+        /* Filter Data */
+        function getFilteredData() {
+            if (currentTab === 'class') {
+                return classesData.filter(item => {
+                    if (selectedClassFilter !== 'all' && item.name !== selectedClassFilter) return false;
+                    if (selectedStatusFilter !== 'all' && item.status !== selectedStatusFilter) return false;
+                    if (searchQuery) {
+                        const q = searchQuery.toLowerCase();
+                        const matchName = item.name && item.name.toLowerCase().includes(q);
+                        const matchCode = item.code && item.code.toLowerCase().includes(q);
+                        const matchTeacher = item.teacher && item.teacher.toLowerCase().includes(q);
+                        const matchSection = item.section && item.section.toLowerCase().includes(q);
+                        if (!matchName && !matchCode && !matchTeacher && !matchSection) return false;
+                    }
+                    return true;
+                });
+            } else {
+                return subjectsData.filter(item => {
+                    if (selectedClassFilter !== 'all' && item.class !== selectedClassFilter) return false;
+                    if (selectedStatusFilter !== 'all' && item.status !== selectedStatusFilter) return false;
+                    if (searchQuery) {
+                        const q = searchQuery.toLowerCase();
+                        const matchName = item.name && item.name.toLowerCase().includes(q);
+                        const matchCode = item.code && item.code.toLowerCase().includes(q);
+                        const matchTeacher = item.teacher && item.teacher.toLowerCase().includes(q);
+                        const matchClass = item.class && item.class.toLowerCase().includes(q);
+                        const matchSection = item.section && item.section.toLowerCase().includes(q);
+                        if (!matchName && !matchCode && !matchTeacher && !matchClass && !matchSection) return false;
+                    }
+                    return true;
+                });
+            }
+        }
+
+        /* Render Table */
+        function renderTable() {
+            const tableHead = document.getElementById('tableHead');
+            const tableBody = document.getElementById('tableBody');
+            const footerCount = document.getElementById('footerCount');
+
+            const data = getFilteredData();
+            const totalItems = data.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+            const pageData = data.slice(startIndex, endIndex);
+
+            // Render Headers
+            if (currentTab === 'class') {
+                tableHead.className = 'header-class';
+                tableHead.innerHTML = `
+          <tr>
+            <th class="th-num">#</th>
+            <th>Class Name</th>
+            <th>Class Code</th>
+            <th>Class Teacher</th>
+            <th>Total Subjects</th>
+            <th>Total Students</th>
+            <th>Status</th>
+            <th class="th-details">Details</th>
+          </tr>
+        `;
+            } else {
+                tableHead.className = 'header-subject';
+                tableHead.innerHTML = `
+          <tr>
+            <th class="th-num">#</th>
+            <th>Subject Name</th>
+            <th>Subject Code</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Assigned Teacher</th>
+            <th>Status</th>
+            <th class="th-details">Details</th>
+          </tr>
+        `;
+            }
+
+            // Render Rows
+            if (pageData.length === 0) {
+                const emptyMessage = (currentTab === 'class' ? classesApiLoading : subjectsApiLoading)
+                    ? `<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Loading ${currentTab === 'class' ? 'classes' : 'subjects'}...`
+                    : (currentTab === 'class' ? classesApiError : subjectsApiError)
+                        ? `Unable to load ${currentTab === 'class' ? 'classes' : 'subjects'}: ${escapeHtml(currentTab === 'class' ? classesApiError : subjectsApiError)}`
+                        : 'No records found matching your filters.';
+                tableBody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 40px; color: #94a3b8;">
+              ${emptyMessage}
+            </td>
+          </tr>
+        `;
+            } else {
+                let rowsHtml = '';
+                pageData.forEach((row, index) => {
+                    const rowNum = startIndex + index + 1;
+                    const statusClass = row.status.toLowerCase() === 'active' ? 'active' : 'inactive';
+
+                    if (currentTab === 'class') {
+                        rowsHtml += `
+              <tr>
+                <td class="td-num">${rowNum}</td>
+                <td>
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(row.name)}
+                  </span>
+                </td>
+                <td class="code-text">${escapeHtml(row.code)}</td>
+                <td>
+                  <div class="teacher-col">
+                    <img src="${getTeacherPhoto(row.teacher)}" alt="${escapeHtml(row.teacher)}" class="teacher-avatar">
+                    <span class="teacher-name">${escapeHtml(row.teacher)}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-book-open"></i> ${row.subjects}
+                  </span>
+                </td>
+                <td>
+                  <span class="pill-badge blue">
+                    <i class="fa-solid fa-users"></i> ${row.students}
+                  </span>
+                </td>
+                <td>
+                  <span class="status-pill ${statusClass}">
+                    <span class="status-dot"></span> ${row.status}
+                  </span>
+                </td>
+                <td class="td-details">
+                  <button class="btn-details" onclick="viewClass(${row.id})">
+                    <i class="fa-solid fa-eye"></i> View Details
+                  </button>
+                </td>
+              </tr>
+            `;
+                    } else {
+                        rowsHtml += `
+              <tr>
+                <td class="td-num">${rowNum}</td>
+                <td>
+                  <div class="subject-col">
+                    ${renderSubjectIcon(row.icon)}
+                    <span>${escapeHtml(row.name)}</span>
+                  </div>
+                </td>
+                <td class="code-text">${escapeHtml(row.code)}</td>
+                <td>
+                  <span class="pill-badge blue">${escapeHtml(row.class || 'All')}</span>
+                </td>
+                <td>
+                  <span class="pill-badge blue">${escapeHtml(row.section || 'All')}</span>
+                </td>
+                <td>
+                  <div class="teacher-col">
+                    <img src="${getTeacherPhoto(row.teacher)}" alt="${escapeHtml(row.teacher)}" class="teacher-avatar">
+                    <span class="teacher-name">${escapeHtml(row.teacher)}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="status-pill ${statusClass}">
+                    <span class="status-dot"></span> ${row.status}
+                  </span>
+                </td>
+                <td class="td-details">
+                  <button class="btn-details" onclick="viewSubject(${row.id})">
+                    <i class="fa-solid fa-eye"></i> View Details
+                  </button>
+                </td>
+              </tr>
+            `;
+                    }
+                });
+                tableBody.innerHTML = rowsHtml;
+            }
+
+            // Footer counter
+            const unit = currentTab === 'class' ? 'classes' : 'subjects';
+            footerCount.textContent = totalItems === 0
+                ? `Showing 0 to 0 of 0 ${unit}`
+                : `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} ${unit}`;
+
+            renderPagination(totalPages);
+        }
+
+        /* Render Pagination Controls (Matching mockup: « < 1 2 3 4 5 ... 12 > ») */
+        function renderPagination(totalPages) {
+            const controls = document.getElementById('paginationControls');
+            let html = '';
+
+            // First Page «
+            html += `
+        <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="goToPage(1)" title="First Page">
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+      `;
+
+            // Previous <
+            html += `
+        <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="goToPage(${currentPage - 1})" title="Previous Page">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      `;
+
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) {
+                    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+                }
+            } else {
+                html += `<button class="page-btn ${currentPage === 1 ? 'active' : ''}" onclick="goToPage(1)">1</button>`;
+                html += `<button class="page-btn ${currentPage === 2 ? 'active' : ''}" onclick="goToPage(2)">2</button>`;
+                html += `<button class="page-btn ${currentPage === 3 ? 'active' : ''}" onclick="goToPage(3)">3</button>`;
+                html += `<button class="page-btn ${currentPage === 4 ? 'active' : ''}" onclick="goToPage(4)">4</button>`;
+                html += `<button class="page-btn ${currentPage === 5 ? 'active' : ''}" onclick="goToPage(5)">5</button>`;
+                html += `<span class="page-ellipsis">...</span>`;
+                html += `<button class="page-btn ${currentPage === totalPages ? 'active' : ''}" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+
+            // Next >
+            html += `
+        <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="goToPage(${currentPage + 1})" title="Next Page">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      `;
+
+            // Last »
+            html += `
+        <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="goToPage(${totalPages})" title="Last Page">
+          <i class="fa-solid fa-angles-right"></i>
+        </button>
+      `;
+
+            controls.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const data = getFilteredData();
+            const totalPages = Math.ceil(data.length / itemsPerPage) || 1;
+            if (page >= 1 && page <= totalPages && page !== currentPage) {
+                currentPage = page;
+                renderTable();
+            }
+        }
+
+        /* Search & Filter Handlers */
+        function handleSearchInput() {
+            searchQuery = document.getElementById('searchInput').value.trim();
+            currentPage = 1;
+            renderTable();
+        }
+
+        function handleFilterChange() {
+            selectedClassFilter = document.getElementById('filterClass').value;
+            selectedStatusFilter = document.getElementById('filterStatus').value;
+            currentPage = 1;
+            renderTable();
+        }
+
+        /* Modal Operations */
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function closeModalOnOverlay(e, modalId) {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal(modalId);
+            }
+        }
+
+        function viewClass(id) {
+            const cls = classesData.find(c => c.id === id);
+            if (!cls) return;
+
+            document.getElementById('viewModalTitle').textContent = `Class Details: ${cls.name}`;
+            const statusBadge = cls.status === 'Active'
+                ? '<span class="status-pill active"><span class="status-dot"></span> Active</span>'
+                : '<span class="status-pill inactive"><span class="status-dot"></span> Inactive</span>';
+
+            document.getElementById('viewModalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+          <div style="width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg, #0260a8, #0ea5e9); display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:4px;">${escapeHtml(cls.name)}</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:#64748b;">Code: ${cls.code}</span>
+              ${statusBadge}
+            </div>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="details-item">
+            <div class="details-label">Class Teacher</div>
+            <div class="teacher-col" style="margin-top:4px;">
+              <img src="${getTeacherPhoto(cls.teacher)}" class="teacher-avatar" alt="">
+              <span class="teacher-name">${escapeHtml(cls.teacher)}</span>
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Total Subjects</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-book-open"></i> ${cls.subjects} Subjects
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Total Students</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-users"></i> ${cls.students} Enrolled
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Academic Year</div>
+            <div class="details-value" style="margin-top:6px;">2026 - 2027</div>
+          </div>
+        </div>
+      `;
+
+            openModal('viewModal');
+        }
+
+        function viewSubject(id) {
+            const sub = subjectsData.find(s => s.id === id);
+            if (!sub) return;
+
+            document.getElementById('viewModalTitle').textContent = `Subject Details: ${sub.name}`;
+            const statusBadge = sub.status === 'Active'
+                ? '<span class="status-pill active"><span class="status-dot"></span> Active</span>'
+                : '<span class="status-pill inactive"><span class="status-dot"></span> Inactive</span>';
+
+            document.getElementById('viewModalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+          <div style="width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg, #057a85, #14b8a6); display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">
+            ${renderSubjectIcon(sub.icon)}
+          </div>
+          <div>
+            <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:4px;">${escapeHtml(sub.name)}</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:#64748b;">Code: ${sub.code}</span>
+              ${statusBadge}
+            </div>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="details-item">
+            <div class="details-label">Assigned Teacher</div>
+            <div class="teacher-col" style="margin-top:4px;">
+              <img src="${getTeacherPhoto(sub.teacher)}" class="teacher-avatar" alt="">
+              <span class="teacher-name">${escapeHtml(sub.teacher)}</span>
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Grade / Class</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(sub.class)}
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Section</div>
+            <div class="details-value" style="color:#0284c7; margin-top:6px;">
+              <span class="pill-badge blue">${escapeHtml(sub.section || 'All')}</span>
+            </div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Subject Type</div>
+            <div class="details-value" style="margin-top:6px;">Theory & Practical</div>
+          </div>
+          <div class="details-item">
+            <div class="details-label">Weekly Periods</div>
+            <div class="details-value" style="margin-top:6px;">5 Periods / Week</div>
+          </div>
+        </div>
+      `;
+
+            openModal('viewModal');
+        }
+
+        function openAddModal() {
+            const isClass = currentTab === 'class';
+            document.getElementById('addModalTitle').textContent = isClass ? 'Add New Class' : 'Add New Subject';
+
+            if (isClass) {
+                const nextClassCode = 'CLS' + String(classesData.length + 1).padStart(3, '0');
+                document.getElementById('addModalBody').innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Class Name *</label>
+              <input type="text" id="newClassName" class="form-control" placeholder="e.g. Class 6" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Class Code *</label>
+              <input type="text" id="newClassCode" class="form-control" value="${nextClassCode}" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Section *</label>
+              <select id="newClassSection" class="form-control" required>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+                <option value="All">All Sections</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Class Teacher *</label>
+              <select id="newClassTeacher" class="form-control" required>
+                <option value="">Loading teachers...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total Subjects</label>
+              <input type="number" id="newClassSubjects" class="form-control" value="6" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Students</label>
+              <input type="number" id="newClassStudents" class="form-control" value="40" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="newClassStatus" class="form-control">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        `;
+                renderClassTeacherOptions(document.getElementById('newClassTeacher'));
+            } else {
+                const nextSubCode = 'SUB' + String(subjectsData.length + 1).padStart(3, '0');
+                const classOptionsHtml = classesData.length
+                    ? [...new Set(classesData.map(c => c.name))].map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
+                    : `<option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4">Class 4</option><option value="Class 5">Class 5</option>`;
+
+                document.getElementById('addModalBody').innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Subject Name *</label>
+              <input type="text" id="newSubName" class="form-control" placeholder="e.g. Economics" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject Code *</label>
+              <input type="text" id="newSubCode" class="form-control" value="${nextSubCode}" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Class *</label>
+              <select id="newSubClass" class="form-control" required>
+                ${classOptionsHtml}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Section *</label>
+              <select id="newSubSection" class="form-control" required>
+                <option value="All">All Sections</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assigned Teacher *</label>
+            <select id="newSubTeacher" class="form-control" required>
+              <option value="">Loading teachers...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="newSubStatus" class="form-control">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        `;
+                renderClassTeacherOptions(document.getElementById('newSubTeacher'));
+            }
+
+            openModal('addModal');
+        }
+
+        async function handleAddItem(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]') || e.submitter;
+            const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            }
+
+            try {
+                if (currentTab === 'class') {
+                    const name = document.getElementById('newClassName').value.trim();
+                    const code = document.getElementById('newClassCode').value.trim();
+                    const section = document.getElementById('newClassSection') ? document.getElementById('newClassSection').value : 'A';
+                    const teacher = document.getElementById('newClassTeacher').value;
+                    const subjects = parseInt(document.getElementById('newClassSubjects').value, 10) || 6;
+                    const students = parseInt(document.getElementById('newClassStudents').value, 10) || 40;
+                    const status = document.getElementById('newClassStatus').value;
+
+                    try {
+                        const token = localStorage.getItem('token') || sessionStorage.getItem('token') || '';
+                        const headers = { 'Content-Type': 'application/json' };
+                        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+                        const res = await fetch(CLASSES_API_URL, {
+                            method: 'POST',
+                            headers,
+                            body: JSON.stringify({ name, code, section, teacher, subjects, students, status })
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.success) {
+                            throw new Error(data.message || 'Failed to add class');
+                        }
+                        await loadClassesFromApi();
+                        showToast(`Class "${name}" added successfully!`);
+                    } catch (apiErr) {
+                        console.warn('API add class failed, adding locally:', apiErr);
+                        const newId = classesData.length ? Math.max(...classesData.map(c => c.id)) + 1 : 1;
+                        classesData.push({ id: newId, name, code, section, teacher, subjects, students, status });
+                        renderKPIs();
+                        showToast(`Class "${name}" added locally.`);
+                    }
+                } else {
+                    const name = document.getElementById('newSubName').value.trim();
+                    const code = document.getElementById('newSubCode').value.trim();
+                    const cls = document.getElementById('newSubClass').value;
+                    const section = document.getElementById('newSubSection') ? document.getElementById('newSubSection').value : 'All';
+                    const teacher = document.getElementById('newSubTeacher').value;
+                    const status = document.getElementById('newSubStatus').value;
+
+                    try {
+                        const token = localStorage.getItem('token') || sessionStorage.getItem('token') || '';
+                        const headers = { 'Content-Type': 'application/json' };
+                        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+                        const res = await fetch(SUBJECTS_API_URL, {
+                            method: 'POST',
+                            headers,
+                            body: JSON.stringify({ name, code, className: cls, section, icon: 'science', teacher, status })
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.success) {
+                            throw new Error(data.message || 'Failed to add subject');
+                        }
+                        await loadSubjectsFromApi();
+                        showToast(`Subject "${name}" added successfully!`);
+                    } catch (apiErr) {
+                        console.warn('API add subject failed, adding locally:', apiErr);
+                        const newId = subjectsData.length ? Math.max(...subjectsData.map(s => s.id)) + 1 : 1;
+                        subjectsData.push({ id: newId, name, code, class: cls, section, icon: 'science', teacher, status });
+                        renderKPIs();
+                        showToast(`Subject "${name}" added locally.`);
+                    }
+                }
+
+                closeModal('addModal');
+                renderTable();
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            }
+        }
+
+        /* Toast Notification */
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #38bdf8;"></i> <span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 3000);
+        }
+
+        function toggleMobileNav() {
+            const menu = document.getElementById('site-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+            if (menu.style.display === 'flex') {
+                menu.style.flexDirection = 'column';
+                menu.style.position = 'absolute';
+                menu.style.top = '68px';
+                menu.style.left = '0';
+                menu.style.right = '0';
+                menu.style.background = '#ffffff';
+                menu.style.padding = '16px';
+                menu.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+
+</html>

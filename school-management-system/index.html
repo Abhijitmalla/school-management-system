@@ -297,7 +297,7 @@
 
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       padding: 14px 12px;
       background: #fff;
       border-radius: 18px;
@@ -422,87 +422,195 @@
     }
 
     .section-title {
-      font-size: 24px;
+      font-size: 28px;
+      font-weight: 850;
       line-height: 1.2;
       color: var(--navy);
-      margin: 8px 0 1px;
+      margin: 8px 0 6px;
     }
 
     .section-sub {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 13px;
+      margin: 0 0 22px;
+      color: #64748b;
+      font-size: 15px;
     }
 
     .module-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 13px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
     }
 
     .module {
-      border-radius: 15px;
-      padding: 12px 10px 13px;
-      min-height: 108px;
+      border-radius: 16px;
+      padding: 18px 14px 16px;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid transparent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .module:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(18, 43, 73, 0.09);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 10px;
     }
 
     .module .ico {
-      font-size: 27px;
+      font-size: 30px;
       line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .module-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: currentColor;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .module-arrow svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      transition: transform 0.2s ease;
+    }
+
+    .module:hover .module-arrow {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .module:hover .module-arrow svg {
+      transform: translateX(2px);
     }
 
     .module h3 {
-      font-size: 14px;
-      margin: 1px 0 2px;
+      font-size: 15.5px;
+      line-height: 1.25;
+      margin: 4px 0 6px;
       color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
     .module p {
-      font-size: 12px;
-      line-height: 1.25;
+      font-size: 13px;
+      line-height: 1.45;
       margin: 0;
+      color: #475569;
     }
 
-    .module:nth-child(1),
-    .module:nth-child(6) {
+    .module:nth-child(1) {
       background: #eeebff;
+      border-color: #e0d9fc;
     }
 
-    .module:nth-child(1) .ico,
-    .module:nth-child(6) .ico {
+    .module:nth-child(1) .module-arrow {
       color: #6749d5;
+    }
+
+    .module:nth-child(1):hover {
+      border-color: #c4b5fd;
     }
 
     .module:nth-child(2) {
       background: #e3f3ff;
+      border-color: #cbe7fc;
     }
 
-    .module:nth-child(2) .ico {
-      color: #1482e5;
+    .module:nth-child(2) .module-arrow {
+      color: #0284c7;
+    }
+
+    .module:nth-child(2):hover {
+      border-color: #93c5fd;
     }
 
     .module:nth-child(3) {
-      background: #e5f8e9;
+      background: #e0f7f6;
+      border-color: #c6f0ee;
     }
 
-    .module:nth-child(3) .ico {
-      color: #15a34a;
+    .module:nth-child(3) .module-arrow {
+      color: #0d8b8d;
+    }
+
+    .module:nth-child(3):hover {
+      border-color: #5eead4;
     }
 
     .module:nth-child(4) {
-      background: #fff5df;
+      background: #e5f8e9;
+      border-color: #cef1d4;
     }
 
-    .module:nth-child(4) .ico {
-      color: #e8a700;
+    .module:nth-child(4) .module-arrow {
+      color: #15a34a;
+    }
+
+    .module:nth-child(4):hover {
+      border-color: #86efac;
     }
 
     .module:nth-child(5) {
-      background: #fff0f2;
+      background: #fff5df;
+      border-color: #fae8c3;
     }
 
-    .module:nth-child(5) .ico {
-      color: #e84c62;
+    .module:nth-child(5) .module-arrow {
+      color: #d97706;
+    }
+
+    .module:nth-child(5):hover {
+      border-color: #fde047;
+    }
+
+    .module:nth-child(6) {
+      background: #fff0f2;
+      border-color: #fce1e4;
+    }
+
+    .module:nth-child(6) .module-arrow {
+      color: #e11d48;
+    }
+
+    .module:nth-child(6):hover {
+      border-color: #fda4af;
+    }
+
+    .module:nth-child(7) {
+      background: #f3e8ff;
+      border-color: #e6d3f8;
+    }
+
+    .module:nth-child(7) .module-arrow {
+      color: #9333ea;
+    }
+
+    .module:nth-child(7):hover {
+      border-color: #d8b4fe;
     }
 
     /* =========================================================
@@ -2105,6 +2213,10 @@
         gap: 10px;
       }
 
+      .module:last-child {
+        grid-column: span 2;
+      }
+
       .module {
         min-height: 106px;
         padding: 14px 10px;
@@ -2122,14 +2234,14 @@
       }
 
       .module h3 {
-        font-size: 14px;
-        font-weight: 750;
-        margin-bottom: 2px;
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 4px;
       }
 
       .module p {
-        font-size: 11px;
-        line-height: 1.35;
+        font-size: 12.5px;
+        line-height: 1.4;
       }
 
       /* Testimonials Section */
@@ -2410,6 +2522,11 @@
         flex-shrink: 0;
       }
 
+      .quick-item:last-child {
+        grid-column: span 2;
+        justify-content: center;
+      }
+
       .hero-ctas {
         flex-direction: column;
       }
@@ -2473,11 +2590,12 @@
       }
 
       .module h3 {
-        font-size: 13px;
+        font-size: 14px;
+        font-weight: 800;
       }
 
       .module p {
-        font-size: 10.5px;
+        font-size: 12px;
       }
     }
 
@@ -2509,10 +2627,9 @@
       <nav class="links" id="site-menu" aria-label="Main navigation">
         <a class="active" href="#home">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
           href="benifit.html">Benefits</a>
-          <a href="./module.html">Modules</a>
-          <a href="#testimonials">Testimonials</a>
-          <a href="./pricing.html">Pricing</a><a
-          href="contact-us.html">Contact</a>
+        <a href="./module.html">Modules</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="./pricing.html">Pricing</a><a href="contact-us.html">Contact</a>
       </nav>
       <div class="nav-actions">
         <a class="btn outline" href="#contact">♟ &nbsp;Login</a><a class="btn" href="contact-us.html">Get Started</a>
@@ -2542,35 +2659,49 @@
           </div>
         </div>
         <div class="hero-visual">
-          <img src="assets/school_students_hero.jpg" alt="Students standing together in front of their school" />
+          <img src="assets/school_students_hero.webp" alt="Students standing together in front of their school" />
         </div>
       </div>
     </section>
     <section class="quick wrap" id="features" aria-label="Platform features">
       <div class="quick-grid">
-        <div class="quick-item">
+        <a href="student-management-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
           <span class="ico">♟</span>Student<br />Management
+        </a>
+        <div class="quick-item">
+          <a href="./teacher-management-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
+
+            <span class="ico">👩‍🏫</span>Teacher<br />Management
+          </a>
         </div>
         <div class="quick-item">
-          <span class="ico">👩‍🏫</span>Teacher<br />Management
+          <a href="./class-subject-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
+            <span class="ico">📚</span>Class &amp; Subject<br />Management
+          </a>
         </div>
         <div class="quick-item">
-          <span class="ico">☑</span>Attendance<br />Tracking
+          <a href="./attendance-management-landing.html" class="quick-item"
+            style="color: inherit; text-decoration: none;">
+            <span class="ico">☑</span>Attendance<br />Management
+          </a>
         </div>
         <div class="quick-item">
-          <span class="ico">🪙</span>Fee<br />Management
+          <a href="./fee-management-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
+
+            <span class="ico">🪙</span>Fees<br />Management
+          </a>
         </div>
         <div class="quick-item">
-          <span class="ico">▤</span>Exam &amp; Result<br />Management
+                    <a href="./exam-result-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
+
+          <span class="ico">▤</span>Examination &amp;<br />Results
+                    </a>
         </div>
         <div class="quick-item">
-          <span class="ico">🚌</span>Transport<br />Management
-        </div>
-        <div class="quick-item">
-          <span class="ico">📢</span>Notice &amp;<br />Communication
-        </div>
-        <div class="quick-item">
-          <span class="ico">▥</span>Reports &amp;<br />Analytics
+                    <a href="./timetable-landing.html" class="quick-item" style="color: inherit; text-decoration: none;">
+
+          <span class="ico">🗓</span>Timetable<br />Management
+                    </a>
         </div>
       </div>
     </section>
@@ -2618,36 +2749,117 @@
         Powerful modules to manage every aspect of your school
       </p>
       <div class="module-grid">
-        <article class="module">
-          <div class="ico">🎓</div>
-          <h3>Students</h3>
+        <!-- 1: Student Management -->
+        <a href="student-management-landing.html" class="module" aria-label="Student Management Module">
+          <div class="module-header">
+            <span class="ico">🎓</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Student Management</h3>
           <p>Admission, profiles<br />and records</p>
-        </article>
-        <article class="module">
-          <div class="ico">♟</div>
-          <h3>Teachers</h3>
+        </a>
+
+        <!-- 2: Teacher Management -->
+        <a href="teacher-management-landing.html" class="module" aria-label="Teacher Management Module">
+          <div class="module-header">
+            <span class="ico">👩‍🏫</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Teacher Management</h3>
           <p>Profiles, classes<br />and subjects</p>
-        </article>
-        <article class="module">
-          <div class="ico">▦</div>
-          <h3>Attendance</h3>
+        </a>
+
+        <!-- 3: Class & Subject Management -->
+        <a href="class-subject-landing.html" class="module" aria-label="Class & Subject Management Module">
+          <div class="module-header">
+            <span class="ico">📚</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Class &amp; Subject Management</h3>
+          <p>Classes, sections<br />and allocations</p>
+        </a>
+
+        <!-- 4: Attendance Management -->
+        <a href="./attendance-management-landing.html" class="module" aria-label="Attendance Management Module">
+          <div class="module-header">
+            <span class="ico">☑</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Attendance Management</h3>
           <p>Daily, monthly<br />and reports</p>
-        </article>
-        <article class="module">
-          <div class="ico">🪙</div>
-          <h3>Fees</h3>
+        </a>
+
+        <!-- 5: Fees Management -->
+        <a href="fee-management-landing.html" class="module" aria-label="Fees Management Module">
+          <div class="module-header">
+            <span class="ico">🪙</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Fees Management</h3>
           <p>Fee collection,<br />receipts and dues</p>
-        </article>
-        <article class="module">
-          <div class="ico">▤</div>
-          <h3>Exams</h3>
-          <p>Timetables, marks<br />and results</p>
-        </article>
-        <article class="module">
-          <div class="ico">🚌</div>
-          <h3>Transport</h3>
-          <p>Routes, vehicles<br />and tracking</p>
-        </article>
+        </a>
+
+        <!-- 6: Examination & Results -->
+        <a href="exam-result-landing.html" class="module" aria-label="Examination & Results Module">
+          <div class="module-header">
+            <span class="ico">▤</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Examination &amp; Results</h3>
+          <p>Schedules, marks<br />and report cards</p>
+        </a>
+
+        <!-- 7: Timetable Management -->
+        <a href="module.html" class="module" aria-label="Timetable Management Module">
+          <div class="module-header">
+            <span class="ico">🗓</span>
+            <span class="module-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+          <h3>Timetable Management</h3>
+          <p>Class routines,<br />periods &amp; schedules</p>
+        </a>
       </div>
     </section>
     <section class="testimonials" id="testimonials">
@@ -2874,7 +3086,8 @@
       <div class="partners-container">
         <!-- Prev & Next Arrow Buttons -->
         <button class="partners-nav-btn prev" id="partnersPrev" aria-label="Previous partners slide">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+            stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
@@ -2888,7 +3101,8 @@
                 <div class="honeycomb-row top-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
@@ -2896,7 +3110,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/school_of_india.png" alt="School of India Bangalore" loading="lazy" />
@@ -2904,7 +3119,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
@@ -2916,28 +3132,40 @@
                 <div class="honeycomb-row mid-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
-                      <img src="assets/delhi_progressive_school.png" alt="Delhi Progressive School Bhubaneswar" loading="lazy" />
+                      <img src="assets/delhi_progressive_school.png" alt="Delhi Progressive School Bhubaneswar"
+                        loading="lazy" />
                     </div>
                   </div>
 
                   <!-- Center Hexagon -->
                   <div class="partner-hex-card center-hex">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="center-hex-body">
                       <div class="center-hex-handshake">
                         <svg viewBox="0 0 64 48" fill="none">
-                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
-                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
-                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <path
+                            d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5"
+                            fill="#0e2a56" />
+                          <path
+                            d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5"
+                            fill="#0e2a56" />
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
                         </svg>
                       </div>
                       <span class="center-hex-tag">Our Trusted</span>
@@ -2946,7 +3174,7 @@
                         <span class="decor-line"></span>
                         <span class="decor-cap">
                           <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
                           </svg>
                         </span>
                         <span class="decor-line"></span>
@@ -2956,7 +3184,8 @@
 
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
@@ -2968,7 +3197,8 @@
                 <div class="honeycomb-row bottom-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ssvm_kids_casa.png" alt="SSVM Kids Casa" loading="lazy" />
@@ -2976,7 +3206,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
@@ -2984,10 +3215,12 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
-                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School" loading="lazy" />
+                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School"
+                        loading="lazy" />
                     </div>
                   </div>
                 </div>
@@ -3001,15 +3234,18 @@
                 <div class="honeycomb-row top-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
-                      <img src="assets/delhi_public_school_bengaluru_south.png" alt="Delhi Public School Bengaluru South" loading="lazy" />
+                      <img src="assets/delhi_public_school_bengaluru_south.png"
+                        alt="Delhi Public School Bengaluru South" loading="lazy" />
                     </div>
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
@@ -3017,7 +3253,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
@@ -3029,28 +3266,40 @@
                 <div class="honeycomb-row mid-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
-                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy for Excellence" loading="lazy" />
+                      <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy for Excellence"
+                        loading="lazy" />
                     </div>
                   </div>
 
                   <!-- Center Hexagon -->
                   <div class="partner-hex-card center-hex">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="center-hex-body">
                       <div class="center-hex-handshake">
                         <svg viewBox="0 0 64 48" fill="none">
-                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
-                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
-                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <path
+                            d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5"
+                            fill="#0e2a56" />
+                          <path
+                            d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5"
+                            fill="#0e2a56" />
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
                         </svg>
                       </div>
                       <span class="center-hex-tag">Our Trusted</span>
@@ -3059,7 +3308,7 @@
                         <span class="decor-line"></span>
                         <span class="decor-cap">
                           <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
                           </svg>
                         </span>
                         <span class="decor-line"></span>
@@ -3069,7 +3318,8 @@
 
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ruh_continuum_school.png" alt="RUH Continuum School" loading="lazy" />
@@ -3081,7 +3331,8 @@
                 <div class="honeycomb-row bottom-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
@@ -3089,15 +3340,18 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
-                      <img src="assets/delhi_public_school_bengaluru_west.png" alt="Delhi Public School Bengaluru West" loading="lazy" />
+                      <img src="assets/delhi_public_school_bengaluru_west.png" alt="Delhi Public School Bengaluru West"
+                        loading="lazy" />
                     </div>
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/reeds_world_school.png" alt="REEDS World School" loading="lazy" />
@@ -3114,7 +3368,8 @@
                 <div class="honeycomb-row top-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ms_dhoni_global_school.png" alt="M S Dhoni Global School" loading="lazy" />
@@ -3122,7 +3377,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/ustm.png" alt="USTM Unveiling Excellence" loading="lazy" />
@@ -3130,7 +3386,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/vishwa_vidyapeeth.png" alt="Vishwa Vidyapeeth" loading="lazy" />
@@ -3142,7 +3399,8 @@
                 <div class="honeycomb-row mid-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/yello_preschool.png" alt="Yello Preschool" loading="lazy" />
@@ -3152,18 +3410,28 @@
                   <!-- Center Hexagon -->
                   <div class="partner-hex-card center-hex">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="center-hex-body">
                       <div class="center-hex-handshake">
                         <svg viewBox="0 0 64 48" fill="none">
-                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5" stroke-linecap="round" />
-                          <path d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5" fill="#0e2a56"/>
-                          <path d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5" fill="#0e2a56"/>
-                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="32" y1="2" x2="32" y2="7" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="22" y1="5" x2="25" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <line x1="42" y1="5" x2="39" y2="9" stroke="#0e2a56" stroke-width="2.5"
+                            stroke-linecap="round" />
+                          <path
+                            d="M12 25L20 17C21.5 15.5 24 15.5 25.5 17L30.5 22C31.5 23 31.5 24.5 30.5 25.5L25.5 30.5C24.5 31.5 23 31.5 22 30.5L16 24.5"
+                            fill="#0e2a56" />
+                          <path
+                            d="M52 25L44 17C42.5 15.5 40 15.5 38.5 17L33.5 22C32.5 23 32.5 24.5 33.5 25.5L38.5 30.5C39.5 31.5 41 31.5 42 30.5L48 24.5"
+                            fill="#0e2a56" />
+                          <line x1="26" y1="26" x2="38" y2="26" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
+                          <line x1="28" y1="23" x2="36" y2="23" stroke="#ffffff" stroke-width="1.8"
+                            stroke-linecap="round" />
                         </svg>
                       </div>
                       <span class="center-hex-tag">Our Trusted</span>
@@ -3172,7 +3440,7 @@
                         <span class="decor-line"></span>
                         <span class="decor-cap">
                           <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
                           </svg>
                         </span>
                         <span class="decor-line"></span>
@@ -3182,7 +3450,8 @@
 
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/school_of_india.png" alt="School of India" loading="lazy" />
@@ -3194,7 +3463,8 @@
                 <div class="honeycomb-row bottom-row">
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/saandeepani_academy.png" alt="Saandeepani Academy" loading="lazy" />
@@ -3202,7 +3472,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/nagarjuna_vidyaniketan.png" alt="Nagarjuna Vidyaniketan" loading="lazy" />
@@ -3210,7 +3481,8 @@
                   </div>
                   <div class="partner-hex-card">
                     <svg class="hex-shape-svg" viewBox="0 0 240 200" preserveAspectRatio="none">
-                      <path d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
+                      <path
+                        d="M 54.0 14.4 Q 60.0 4.0 72.0 4.0 L 168.0 4.0 Q 180.0 4.0 186.0 14.4 L 230.0 89.6 Q 236.0 100.0 230.0 110.4 L 186.0 185.6 Q 180.0 196.0 168.0 196.0 L 72.0 196.0 Q 60.0 196.0 54.0 185.6 L 10.0 110.4 Q 4.0 100.0 10.0 89.6 Z" />
                     </svg>
                     <div class="partner-card-body">
                       <img src="assets/st_marys_public_school.png" alt="St. Mary's Public School" loading="lazy" />
@@ -3224,7 +3496,8 @@
 
         <!-- Next Arrow Button -->
         <button class="partners-nav-btn next" id="partnersNext" aria-label="Next partners slide">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+            stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
@@ -3419,31 +3692,36 @@
             </div>
           </a>
           <p class="footer-tagline">
-            A complete and modern school management solution to simplify administration, academics, communication, and more.
+            A complete and modern school management solution to simplify administration, academics, communication, and
+            more.
           </p>
           <div class="footer-socials" aria-label="Social media channels">
             <!-- Facebook -->
             <a href="#" class="social-btn fb" aria-label="Facebook">
               <svg viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </a>
             <!-- Instagram -->
             <a href="#" class="social-btn ig" aria-label="Instagram">
               <svg viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
               </svg>
             </a>
             <!-- YouTube -->
             <a href="#" class="social-btn yt" aria-label="YouTube">
               <svg viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
               </svg>
             </a>
             <!-- LinkedIn -->
             <a href="#" class="social-btn li" aria-label="LinkedIn">
               <svg viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
           </div>
@@ -3453,7 +3731,6 @@
         <div class="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="features.html"><span class="chevron">›</span> Feature Tour</a></li>
             <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
             <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
             <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
@@ -3490,8 +3767,10 @@
         <div class="footer-col footer-newsletter">
           <h4>Subscribe to Our Newsletter</h4>
           <p>Get the latest updates, features, and school management tips.</p>
-          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
-            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+          <form class="newsletter-form" id="newsletterForm"
+            onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required
+              aria-label="Email address for newsletter" />
             <button type="submit" class="newsletter-btn" aria-label="Subscribe">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

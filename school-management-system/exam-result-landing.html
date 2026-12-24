@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examination & Result | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-dark: #0f52ba;
+      --primary-light: #eaf2ff;
+      --navy: #0b1f3b;
+      --navy-light: #123d77;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --table-header: #0b3b82;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 3px rgba(18, 43, 73, 0.04);
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.05);
+      --shadow-md: 0 6px 20px rgba(18, 43, 73, 0.08);
+      --shadow-lg: 0 12px 36px rgba(18, 43, 73, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      padding-top: 68px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Wrap helper matching index.html */
+    .wrap {
+      width: min(1400px, calc(100% - 64px));
+      margin: auto;
+    }
+
+    /* ========================================================
+       TOP HEADER (Exact match to index.html)
+       ======================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 68px;
+      background: #ffffffed;
+      border-bottom: 1px solid #e7eef7;
+      z-index: 950;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .header.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: #101b50;
+      font-size: 16px;
+      line-height: 1.05;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #101a3b;
+      text-decoration: none;
+      transition: 0.2s;
+      font-family: "Segoe UI", Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .links a:hover,
+    .links a.active {
+      background: #eaf3ff;
+      color: #075cc3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-actions .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      border: 1px solid #0862ce;
+      background: #0862ce;
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      box-shadow: 0 3px 8px #0058b51c;
+      transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .nav-actions .btn:hover {
+      background: #004fae;
+      transform: translateY(-1px);
+    }
+
+    .nav-actions .btn.outline {
+      background: white;
+      color: #075cc3;
+      border: 1px solid #0862ce;
+    }
+
+    .nav-actions .btn.outline:hover {
+      background: #eff6ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: #101b50;
+      font-size: 26px;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ========================================================
+       TOP HERO BANNER (Full-width image with overlaid text)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      background: linear-gradient(135deg, #094eb2 0%, #17388e 100%);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(7, 38, 86, 0.62) 0%, rgba(7, 38, 86, 0.36) 48%, transparent 76%);
+      pointer-events: none;
+    }
+
+    .hero-banner-img {
+      grid-area: 1 / 1;
+      align-self: start;
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 230px;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .banner-text-wrap {
+      grid-area: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      z-index: 3;
+      padding: 42px 0;
+    }
+
+    .banner-copy {
+      max-width: 580px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .banner-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .banner-breadcrumb i {
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .banner-breadcrumb a {
+      color: #475569;
+      transition: color 0.15s;
+    }
+
+    .banner-breadcrumb a:hover {
+      color: var(--primary);
+    }
+
+    .banner-breadcrumb .sep {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    .banner-breadcrumb .current {
+      color: var(--navy);
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 850;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-yellow {
+      color: #facc15;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 500px;
+    }
+
+    .hero-accent-bar {
+      width: 50px;
+      height: 4px;
+      background: #facc15;
+      border-radius: 9999px;
+      margin-top: 14px;
+    }
+
+    /* ========================================================
+       PAGE MAIN CONTAINER (Full-Width Responsive)
+       ======================================================== */
+    .page-container {
+      width: min(1400px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       1. KPI STAT CARDS (4 in a row)
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .stat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.blue {
+      background: #eaf2ff;
+      color: var(--primary);
+    }
+
+    .stat-icon-wrap.yellow {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .stat-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .stat-icon-wrap.red {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-size: 25px;
+      font-weight: 850;
+      color: #0b1f3b;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 750;
+      background: #dcfce7;
+      color: #15803d;
+      z-index: 2;
+      align-self: flex-start;
+    }
+
+    .stat-card-wave {
+      position: absolute;
+      bottom: -6px;
+      right: -10px;
+      width: 90px;
+      height: 45px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ========================================================
+       2. SUB-TABS NAVIGATION (5 Pill Buttons)
+       ======================================================== */
+    .subtabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+
+    .subtab-btn i {
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .subtab-btn:hover {
+      color: var(--primary);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .subtab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       3. MAIN CONTENT LAYOUT
+       ======================================================== */
+    .top-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 22px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    /* Common Card Wrapper */
+    .section-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .full-width-card {
+      width: 100%;
+    }
+
+    .card-header-clean {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-with-icon {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-with-icon i {
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .title-with-icon h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .view-all-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s, transform 0.15s;
+    }
+
+    .view-all-link:hover {
+      color: var(--primary-dark);
+      transform: translateX(2px);
+    }
+
+    /* ========================================================
+       4. UPCOMING EXAMS SECTION (3 Cards Grid)
+       ======================================================== */
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .upcoming-exam-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .upcoming-exam-card:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ue-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .ue-icon-box.blue {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .ue-icon-box.purple {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border: 1px solid #ddd6fe;
+    }
+
+    .ue-icon-box.orange {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+    }
+
+    .ue-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ue-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ue-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .ue-date i {
+      font-size: 11px;
+    }
+
+    .ue-class-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+      width: fit-content;
+      border: 1px solid transparent;
+    }
+
+    .ue-class-pill.blue {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .ue-class-pill.purple {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border-color: #ddd6fe;
+    }
+
+    .ue-class-pill.orange {
+      background: #fff7ed;
+      color: #ea580c;
+      border-color: #fed7aa;
+    }
+
+    /* ========================================================
+       5. LATEST RESULTS TABLE & FILTERS
+       ======================================================== */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 145px 145px 145px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .filter-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 32px 0 12px;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      font-size: 10px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 36px;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      font-size: 13px;
+      color: #1e293b;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* Table Wrapper (Desktop View) */
+    .table-wrapper {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .results-table thead th {
+      background: var(--table-header);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 14px;
+      white-space: nowrap;
+      letter-spacing: 0.1px;
+    }
+
+    .results-table thead th:first-child {
+      padding-left: 18px;
+      width: 48px;
+      text-align: center;
+    }
+
+    .results-table thead th:last-child {
+      padding-right: 18px;
+      text-align: center;
+    }
+
+    .results-table tbody tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background 0.15s ease;
+    }
+
+    .results-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .results-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .results-table tbody td {
+      padding: 14px 14px;
+      font-size: 13px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    .results-table tbody td:first-child {
+      padding-left: 18px;
+      text-align: center;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .results-table tbody td:last-child {
+      padding-right: 18px;
+      text-align: center;
+    }
+
+    .exam-name-cell {
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .type-badge.unit-test {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .type-badge.final-exam {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .type-badge.term-exam {
+      background: #eff6ff;
+      color: #1d72f2;
+    }
+
+    .date-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .date-cell i {
+      font-size: 12px;
+    }
+
+    .pass-rate-bold {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-badge.published {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-badge.published i {
+      font-size: 11px;
+    }
+
+    .btn-view-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-view-pill:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Exam Cards (Zero Horizontal Scrollbar) */
+    .mobile-exam-cards {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .mobile-exam-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf4;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .mec-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mec-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mec-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .mec-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mec-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+
+    .mec-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mec-meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .mec-meta-val {
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    /* ========================================================
+       6. SIDEBAR CARDS (Result Analytics)
+       ======================================================== */
+    /* Side Card 1: Result Analytics */
+    .side-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-card-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .side-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .year-pill-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .analytics-body {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 0;
+    }
+
+    .donut-gauge-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+    }
+
+    .donut-gauge-wrap svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center-copy {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct-bold {
+      font-size: 21px;
+      font-weight: 850;
+      color: #0b1f3b;
+      line-height: 1.1;
+    }
+
+    .donut-sub-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .analytics-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .analytics-stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .stat-dot-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.green {
+      background: #16a34a;
+    }
+
+    .legend-dot.red {
+      background: #ef4444;
+    }
+
+    .legend-dot.blue {
+      background: var(--primary);
+    }
+
+    .stat-val-bold {
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    /* ========================================================
+       7. FOOTER (Exact match to index.html)
+       ======================================================== */
+    .site-footer,
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 56px 0 28px;
+      color: #475569;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .social-btn.yt {
+      background: #ff0000;
+    }
+
+    .social-btn.li {
+      background: #0a66c2;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy);
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    .footer-col a .chevron {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ========================================================
+       MODAL STYLES
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 31, 59, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(11, 31, 59, 0.25);
+      position: relative;
+      animation: modalScale 0.2s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      color: #ef4444;
+      border-color: #fecaca;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      color: #0f172a;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5fa;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .top-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .search-box {
+        grid-column: span 2;
+      }
+      .upcoming-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .links {
+        gap: 2px;
+      }
+
+      .links a {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 60px;
+      }
+
+      .wrap {
+        width: calc(100% - 32px);
+        max-width: 100%;
+      }
+
+      .page-container {
+        width: calc(100% - 24px);
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .header {
+        height: 60px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 35px;
+        height: 35px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: #101b50;
+        font-size: 20px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 0 0 16px 16px;
+        border-bottom: 2px solid #dce8f5;
+        gap: 4px;
+        z-index: 1000;
+      }
+
+      .links.open {
+        display: flex;
+        animation: slideDownNav 0.22s ease-out;
+      }
+
+      @keyframes slideDownNav {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .links a {
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        color: #101a3b;
+      }
+
+      .links a:hover,
+      .links a.active {
+        background: #eef6ff;
+        color: #0862ce;
+      }
+
+      .nav-actions {
+        display: flex;
+        margin-left: auto;
+        gap: 8px;
+      }
+
+      .nav-actions .btn.outline {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 13px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+      .banner-copy {
+        max-width: 100%;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .stat-card {
+        min-width: 0;
+        padding: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .stat-main {
+        min-width: 0;
+        gap: 8px;
+      }
+      .stat-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 18px;
+      }
+      .stat-info {
+        min-width: 0;
+      }
+      .stat-number {
+        font-size: 21px;
+      }
+      .stat-title {
+        font-size: 11px;
+      }
+      .stat-trend-pill {
+        align-self: flex-end;
+        padding: 3px 8px;
+        font-size: 10px;
+      }
+      .subtab-btn {
+        flex: 1 1 calc(50% - 6px);
+        justify-content: center;
+        padding: 10px 16px;
+        font-size: 13px;
+        min-width: 0;
+        white-space: normal;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .search-box {
+        grid-column: span 1;
+      }
+
+      /* STRICTLY ZERO HORIZONTAL SCROLLBAR IN TABLE */
+      .table-wrapper {
+        border: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+      }
+      .desktop-table {
+        display: none !important;
+      }
+      .mobile-exam-cards {
+        display: flex !important;
+      }
+
+      .analytics-body {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      .analytics-stats-list {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+      @media (max-width: 480px) {
+      .brand span {
+        font-size: 11.5px;
+      }
+
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP HEADER (Exact match to index.html)
+       ======================================================== -->
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="School Management System home"><svg viewBox="0 0 48 48" fill="none"
+          aria-hidden="true">
+          <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+          <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+          <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+          <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+        </svg><span>School Management<br />System</span></a>
+      <nav class="links" id="site-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
+          href="benifit.html">Benefits</a>
+        <a class="active" href="./module.html">Modules</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="./pricing.html">Pricing</a><a href="contact-us.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn outline" href="admin/login.html">♟ &nbsp;Login</a><a class="btn" href="contact-us.html">Get Started</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       TOP HERO BANNER (Full-width background image)
+       ======================================================== -->
+  <section class="hero-banner">
+    <img 
+      src="assets/exam-result-landing.png" 
+      alt="Examination & Result" 
+      class="hero-banner-img"
+      onerror="this.onerror=null; this.src='admin/assets/exam-result-landing.png';" 
+    />
+    <div class="wrap banner-text-wrap">
+      <div class="banner-copy">
+        <div class="banner-breadcrumb">
+          <i class="fa-solid fa-house"></i>
+          <a href="index.html">Home</a>
+          <span class="sep">&gt;</span>
+          <span class="current">Examination & Result</span>
+        </div>
+        <h1 class="hero-title">
+          Examination &amp; <span class="highlight-yellow">Result</span>
+        </h1>
+        <p class="hero-subtitle">
+          Conduct exams, manage question papers, enter marks and publish results — all in one place.
+        </p>
+        <div class="hero-accent-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE MAIN CONTAINER
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. KPI STAT CARDS (4 in a row) -->
+    <section class="stats-row" aria-label="Key Performance Indicators">
+      <!-- Card 1 -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap blue">
+            <i class="fa-regular fa-calendar-check"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statTotalExams">12</span>
+            <span class="stat-title">Total Exams</span>
+          </div>
+        </div>
+        <div class="stat-trend-pill">
+          <i class="fa-solid fa-arrow-up"></i> +20%
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#1d72f2" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap yellow">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">1,250</span>
+            <span class="stat-title">Total Students</span>
+          </div>
+        </div>
+        <div class="stat-trend-pill">
+          <i class="fa-solid fa-arrow-up"></i> +12%
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap green">
+            <i class="fa-regular fa-file-lines"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statPublishedResults">8</span>
+            <span class="stat-title">Published Results</span>
+          </div>
+        </div>
+        <div class="stat-trend-pill">
+          <i class="fa-solid fa-arrow-up"></i> +33%
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap red">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">92.5%</span>
+            <span class="stat-title">Overall Pass Rate</span>
+          </div>
+        </div>
+        <div class="stat-trend-pill">
+          <i class="fa-solid fa-arrow-up"></i> +5.6%
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#ef4444" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. SUB-TABS NAVIGATION (Pills) -->
+    <nav class="subtabs-container" aria-label="Exam sub modules">
+      <button class="subtab-btn active" id="tabExams" onclick="switchSubTab('exams')">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Exams</span>
+      </button>
+      <button class="subtab-btn" id="tabPapers" onclick="switchSubTab('papers')">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Question Papers</span>
+      </button>
+      <button class="subtab-btn" id="tabMarks" onclick="switchSubTab('marks')">
+        <i class="fa-solid fa-pen"></i>
+        <span>Mark Entry</span>
+      </button>
+      <button class="subtab-btn" id="tabResults" onclick="switchSubTab('results')">
+        <i class="fa-solid fa-award"></i>
+        <span>Results</span>
+      </button>
+      <button class="subtab-btn" id="tabReports" onclick="switchSubTab('reports')">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Exam Reports</span>
+      </button>
+    </nav>
+
+    <!-- 3. TOP ROW: UPCOMING EXAMS & RESULT ANALYTICS -->
+    <div class="top-cards-grid">
+
+      <!-- Card A: Upcoming Exams -->
+      <section class="section-card" aria-label="Upcoming Exams">
+        <div class="card-header-clean">
+          <div class="title-with-icon">
+            <i class="fa-regular fa-calendar-days"></i>
+            <h3>Upcoming Exams</h3>
+          </div>
+          <a href="#" class="view-all-link" onclick="showToast('Viewing all upcoming scheduled examinations'); return false;">
+            View All <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="upcoming-grid">
+          <!-- Exam 1 -->
+          <div class="upcoming-exam-card" onclick="openUpcomingDetails('Unit Test – 2', '05 Aug – 07 Aug 2026', 'Class: 1 – 10')">
+            <div class="ue-icon-box blue">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <div class="ue-info">
+              <h4 class="ue-title">Unit Test – 2</h4>
+              <div class="ue-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span>05 Aug – 07 Aug 2026</span>
+              </div>
+              <div class="ue-class-pill blue">Class: 1 – 10</div>
+            </div>
+          </div>
+
+          <!-- Exam 2 -->
+          <div class="upcoming-exam-card" onclick="openUpcomingDetails('Quarterly Examination', '15 Jun – 25 Jun 2026', 'Class: 1 – 10')">
+            <div class="ue-icon-box purple">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="ue-info">
+              <h4 class="ue-title">Quarterly Examination</h4>
+              <div class="ue-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span>15 Jun – 25 Jun 2026</span>
+              </div>
+              <div class="ue-class-pill purple">Class: 1 – 10</div>
+            </div>
+          </div>
+
+          <!-- Exam 3 -->
+          <div class="upcoming-exam-card" onclick="openUpcomingDetails('Half Yearly Examination', '10 Sep – 20 Sep 2026', 'Class: 1 – 10')">
+            <div class="ue-icon-box orange">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="ue-info">
+              <h4 class="ue-title">Half Yearly Examination</h4>
+              <div class="ue-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span>10 Sep – 20 Sep 2026</span>
+              </div>
+              <div class="ue-class-pill orange">Class: 1 – 10</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card B: Result Analytics -->
+      <section class="section-card side-card" aria-label="Result Analytics">
+        <svg class="side-card-wave" viewBox="0 0 150 60" fill="none">
+          <path d="M0,0 C60,40 100,5 150,20 L150,0 Z" fill="#e2efff" opacity="0.8" />
+          <path d="M30,0 C75,45 115,10 150,32 L150,0 Z" fill="#c2ddff" opacity="0.6" />
+        </svg>
+
+        <div class="card-header-clean">
+          <div class="title-with-icon">
+            <i class="fa-solid fa-chart-column"></i>
+            <h3>Result Analytics</h3>
+          </div>
+          <select class="year-pill-select" onchange="showToast('Updated analytics for ' + this.value)">
+            <option value="2026-2027">2026 – 2027</option>
+            <option value="2025-2026">2025 – 2026</option>
+          </select>
+        </div>
+
+        <div class="analytics-body">
+          <!-- Donut Gauge Chart (92.5%) -->
+          <div class="donut-gauge-wrap">
+            <svg viewBox="0 0 100 100">
+              <!-- Background Circle (Gray) -->
+              <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="12" fill="none" />
+              <!-- Failed Arc (Red ~7.5%) -->
+              <circle cx="50" cy="50" r="40" stroke="#ef4444" stroke-width="12" fill="none"
+                stroke-dasharray="251.2" stroke-dashoffset="0" stroke-linecap="round" />
+              <!-- Passed Arc (Green 92.5% = 232.36) -->
+              <circle cx="50" cy="50" r="40" stroke="#16a34a" stroke-width="12" fill="none"
+                stroke-dasharray="251.2" stroke-dashoffset="18.84" stroke-linecap="round" />
+            </svg>
+            <div class="donut-center-copy">
+              <span class="donut-pct-bold">92.5%</span>
+              <span class="donut-sub-label">Overall Pass</span>
+            </div>
+          </div>
+
+          <!-- Breakdown Stats List -->
+          <div class="analytics-stats-list">
+            <div class="analytics-stat-item">
+              <div class="stat-dot-label">
+                <span class="legend-dot green"></span>
+                <span>Passed</span>
+              </div>
+              <div class="stat-val-bold">: 1,156 &nbsp;<span style="color:#64748b; font-weight:600;">(92.5%)</span></div>
+            </div>
+
+            <div class="analytics-stat-item">
+              <div class="stat-dot-label">
+                <span class="legend-dot red"></span>
+                <span>Failed</span>
+              </div>
+              <div class="stat-val-bold">: 94 &nbsp;<span style="color:#64748b; font-weight:600;">(7.5%)</span></div>
+            </div>
+
+            <div class="analytics-stat-item">
+              <div class="stat-dot-label">
+                <span class="legend-dot blue"></span>
+                <span>Total</span>
+              </div>
+              <div class="stat-val-bold">: 1,250 &nbsp;<span style="color:#64748b; font-weight:600;">(100%)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. BOTTOM FULL-WIDTH ROW: LATEST RESULTS -->
+    <section class="section-card full-width-card" aria-label="Latest Results">
+      <div class="card-header-clean">
+        <div class="title-with-icon">
+          <i class="fa-solid fa-award"></i>
+          <h3>Latest Results</h3>
+        </div>
+        <a href="#" class="view-all-link" onclick="showToast('Viewing full historical published results archive'); return false;">
+          View All <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
+        <!-- Academic Year -->
+        <div class="filter-group">
+          <select class="filter-select" id="academicYearSelect" onchange="applyFilters()">
+            <option value="all">📅 2026 – 2027</option>
+            <option value="2025-2026">📅 2025 – 2026</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </div>
+
+        <!-- Class -->
+        <div class="filter-group">
+          <select class="filter-select" id="classSelect" onchange="applyFilters()">
+            <option value="all">All Classes</option>
+            <option value="1-10">Classes 1 – 10</option>
+            <option value="10">Class 10</option>
+            <option value="9">Class 9</option>
+            <option value="8">Class 8</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </div>
+
+        <!-- Exam Type -->
+        <div class="filter-group">
+          <select class="filter-select" id="examTypeSelect" onchange="applyFilters()">
+            <option value="all">All Types</option>
+            <option value="Unit Test">Unit Test</option>
+            <option value="Final Exam">Final Exam</option>
+            <option value="Term Exam">Term Exam</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron"></i>
+        </div>
+
+        <!-- Search box -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" class="search-input" id="examSearchInput" placeholder="Search by exam name..." oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <!-- Table Container (Strictly Zero Horizontal Scrollbar on Mobile) -->
+      <div class="table-wrapper">
+        <!-- Desktop Table (Visible > 768px) -->
+        <table class="results-table desktop-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Exam Name</th>
+              <th>Class</th>
+              <th>Exam Type</th>
+              <th>Result Date</th>
+              <th>Pass %</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody">
+            <!-- Rendered dynamically via JavaScript -->
+          </tbody>
+        </table>
+
+        <!-- Mobile Exam Cards (Visible <= 768px) -->
+        <div class="mobile-exam-cards" id="mobileExamCards">
+          <!-- Rendered dynamically via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER (Exact match to index.html)
+       ======================================================== -->
+  <footer class="site-footer footer">
+    <div class="wrap">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand Info & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); showToast('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="currentYear">2026</span> Fordian Technologies. All Rights Reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       MODAL 1: VIEW EXAM RESULT DETAILS
+       ======================================================== -->
+  <div class="modal-overlay" id="viewResultModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-award" style="color:var(--primary); font-size:20px;"></i>
+          <h3 class="modal-title" id="mResTitle">Examination Result Details</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('viewResultModal')" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="mResBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('viewResultModal')">Close</button>
+        <button class="btn" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Print Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check" style="color:#4ade80; font-size:16px;"></i>
+    <span id="toastMsg">Action executed successfully</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC
+       ======================================================== -->
+  <script>
+    // Initial Examination Results Data matching the design
+    const examResultsData = [
+      {
+        id: 1,
+        name: "Unit Test – 1",
+        class: "1 – 10",
+        type: "Unit Test",
+        typeClass: "unit-test",
+        date: "12 May 2026",
+        passRate: "94.2%",
+        status: "Published",
+        academicYear: "2026 – 2027",
+        totalAppeared: 1250,
+        passed: 1177,
+        failed: 73,
+        subjects: [
+          { name: "Mathematics", avg: "95.4%" },
+          { name: "Science", avg: "93.8%" },
+          { name: "English", avg: "96.2%" },
+          { name: "Social Science", avg: "92.6%" },
+          { name: "Hindi", avg: "91.5%" },
+          { name: "Computer Science", avg: "98.0%" }
+        ]
+      },
+      {
+        id: 2,
+        name: "Annual Examination",
+        class: "1 – 10",
+        type: "Final Exam",
+        typeClass: "final-exam",
+        date: "25 Mar 2026",
+        passRate: "92.5%",
+        status: "Published",
+        academicYear: "2026 – 2027",
+        totalAppeared: 1250,
+        passed: 1156,
+        failed: 94,
+        subjects: [
+          { name: "Mathematics", avg: "92.0%" },
+          { name: "Science", avg: "91.5%" },
+          { name: "English", avg: "95.0%" },
+          { name: "Social Science", avg: "93.4%" },
+          { name: "Hindi", avg: "89.2%" },
+          { name: "Computer Science", avg: "97.5%" }
+        ]
+      },
+      {
+        id: 3,
+        name: "Quarterly Examination",
+        class: "1 – 10",
+        type: "Term Exam",
+        typeClass: "term-exam",
+        date: "25 Jun 2026",
+        passRate: "91.8%",
+        status: "Published",
+        academicYear: "2026 – 2027",
+        totalAppeared: 1250,
+        passed: 1148,
+        failed: 102,
+        subjects: [
+          { name: "Mathematics", avg: "90.8%" },
+          { name: "Science", avg: "91.2%" },
+          { name: "English", avg: "94.0%" },
+          { name: "Social Science", avg: "92.5%" },
+          { name: "Hindi", avg: "90.0%" },
+          { name: "Computer Science", avg: "96.0%" }
+        ]
+      },
+      {
+        id: 4,
+        name: "Half Yearly Examination",
+        class: "1 – 10",
+        type: "Term Exam",
+        typeClass: "term-exam",
+        date: "20 Sep 2026",
+        passRate: "90.6%",
+        status: "Published",
+        academicYear: "2026 – 2027",
+        totalAppeared: 1250,
+        passed: 1132,
+        failed: 118,
+        subjects: [
+          { name: "Mathematics", avg: "89.5%" },
+          { name: "Science", avg: "90.4%" },
+          { name: "English", avg: "93.8%" },
+          { name: "Social Science", avg: "91.0%" },
+          { name: "Hindi", avg: "88.6%" },
+          { name: "Computer Science", avg: "95.2%" }
+        ]
+      }
+    ];
+
+    let filteredExams = [...examResultsData];
+
+    // Render Table and Mobile Cards
+    function renderExamsTable(data) {
+      const tbody = document.getElementById('resultsTableBody');
+      const mobileCards = document.getElementById('mobileExamCards');
+
+      if (!tbody || !mobileCards) return;
+
+      tbody.innerHTML = '';
+      mobileCards.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center; padding:30px; color:#64748b;">
+              <i class="fa-solid fa-magnifying-glass" style="font-size:24px; margin-bottom:8px; display:block; color:#cbd5e1;"></i>
+              No examinations found matching your filter criteria.
+            </td>
+          </tr>
+        `;
+        mobileCards.innerHTML = `
+          <div style="text-align:center; padding:30px; background:#ffffff; border-radius:16px; border:1px solid #e2e8f0; color:#64748b;">
+            No examinations found matching your search.
+          </div>
+        `;
+        return;
+      }
+
+      data.forEach((exam, idx) => {
+        // 1. Desktop Table Row
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="exam-name-cell">${exam.name}</td>
+          <td>${exam.class}</td>
+          <td><span class="type-badge ${exam.typeClass}">${exam.type}</span></td>
+          <td><span class="date-cell"><i class="fa-regular fa-calendar"></i> ${exam.date}</span></td>
+          <td class="pass-rate-bold">${exam.passRate}</td>
+          <td><span class="status-badge published"><i class="fa-solid fa-check"></i> ${exam.status}</span></td>
+          <td>
+            <button class="btn-view-pill" onclick="openResultDetails(${exam.id})" title="View Result Details">
+              <i class="fa-regular fa-eye"></i> View
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // 2. Mobile Card (Zero scrollbar)
+        const card = document.createElement('div');
+        card.className = 'mobile-exam-card';
+        card.innerHTML = `
+          <div class="mec-top-row">
+            <div class="mec-title-wrap">
+              <span class="mec-name">${exam.name}</span>
+              <div class="mec-badges">
+                <span class="type-badge ${exam.typeClass}">${exam.type}</span>
+                <span style="font-size:12px; color:#64748b; font-weight:600;">Class: ${exam.class}</span>
+              </div>
+            </div>
+            <span class="status-badge published"><i class="fa-solid fa-check"></i> ${exam.status}</span>
+          </div>
+
+          <div class="mec-meta-row">
+            <div class="mec-meta-item">
+              <span class="mec-meta-label">Result Date</span>
+              <span class="mec-meta-val"><i class="fa-regular fa-calendar" style="color:var(--primary); font-size:11px;"></i> ${exam.date}</span>
+            </div>
+            <div class="mec-meta-item">
+              <span class="mec-meta-label">Pass Rate</span>
+              <span class="mec-meta-val" style="color:#16a34a;">${exam.passRate}</span>
+            </div>
+          </div>
+
+          <button class="btn-view-pill" style="width:100%; justify-content:center; padding:9px;" onclick="openResultDetails(${exam.id})">
+            <i class="fa-regular fa-eye"></i> View Result Details
+          </button>
+        `;
+        mobileCards.appendChild(card);
+      });
+    }
+
+    // Live Filter Handler
+    function applyFilters() {
+      const yearVal = document.getElementById('academicYearSelect').value;
+      const classVal = document.getElementById('classSelect').value;
+      const typeVal = document.getElementById('examTypeSelect').value;
+      const searchVal = document.getElementById('examSearchInput').value.trim().toLowerCase();
+
+      filteredExams = examResultsData.filter(item => {
+        const matchYear = (yearVal === 'all') || (item.academicYear.includes('2026'));
+        const matchClass = (classVal === 'all') || (item.class === classVal) || (item.class === "1 – 10");
+        const matchType = (typeVal === 'all') || (item.type === typeVal);
+        const matchSearch = (!searchVal) || item.name.toLowerCase().includes(searchVal);
+
+        return matchYear && matchClass && matchType && matchSearch;
+      });
+
+      renderExamsTable(filteredExams);
+    }
+
+    // Subtab Switcher
+    function switchSubTab(key) {
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = {
+        'exams': 'tabExams',
+        'papers': 'tabPapers',
+        'marks': 'tabMarks',
+        'results': 'tabResults',
+        'reports': 'tabReports'
+      }[key];
+
+      if (activeBtn) {
+        document.getElementById(activeBtn).classList.add('active');
+      }
+
+      const labelMap = {
+        'exams': 'Exams Overview',
+        'papers': 'Question Papers Archive',
+        'marks': 'Mark Entry Module',
+        'results': 'Exam Results & Analytics',
+        'reports': 'Comprehensive Exam Reports'
+      };
+
+      showToast(`Switched view to ${labelMap[key]}`);
+    }
+
+    // Open Modal by ID
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('active');
+    }
+
+    // Close Modal by ID
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('active');
+    }
+
+    // Open Result Details Modal
+    function openResultDetails(id) {
+      const exam = examResultsData.find(e => e.id === id);
+      if (!exam) return;
+
+      const title = document.getElementById('mResTitle');
+      const body = document.getElementById('mResBody');
+
+      if (title) title.textContent = `${exam.name} – Result Summary`;
+
+      if (body) {
+        body.innerHTML = `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div>
+                <span class="type-badge ${exam.typeClass}">${exam.type}</span>
+                <span style="font-size:12px; color:#64748b; margin-left:6px;">Academic Year: ${exam.academicYear}</span>
+              </div>
+              <span class="status-badge published"><i class="fa-solid fa-check"></i> ${exam.status}</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:12px; text-align:center;">
+              <div style="background:#ffffff; border:1px solid #e2eaf4; padding:10px; border-radius:10px;">
+                <span style="font-size:11px; color:#64748b; font-weight:600;">Appeared</span>
+                <div style="font-size:18px; font-weight:800; color:#0b1f3b;">${exam.totalAppeared.toLocaleString()}</div>
+              </div>
+              <div style="background:#ffffff; border:1px solid #e2eaf4; padding:10px; border-radius:10px;">
+                <span style="font-size:11px; color:#16a34a; font-weight:600;">Passed</span>
+                <div style="font-size:18px; font-weight:800; color:#16a34a;">${exam.passed.toLocaleString()}</div>
+              </div>
+              <div style="background:#ffffff; border:1px solid #e2eaf4; padding:10px; border-radius:10px;">
+                <span style="font-size:11px; color:#ef4444; font-weight:600;">Failed</span>
+                <div style="font-size:18px; font-weight:800; color:#ef4444;">${exam.failed.toLocaleString()}</div>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="font-size:14px; font-weight:800; color:#0b1f3b; margin-top:8px;">Subject-wise Average Scores</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            ${exam.subjects.map(s => `
+              <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:10px 14px; border-radius:10px;">
+                <span style="font-size:13px; font-weight:700; color:#334155;">${s.name}</span>
+                <span style="font-size:13px; font-weight:800; color:var(--primary);">${s.avg}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      openModal('viewResultModal');
+    }
+
+    // Open Upcoming Details Modal
+    function openUpcomingDetails(title, period, classes) {
+      showToast(`${title} is scheduled for ${period} across ${classes}.`);
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.add('show');
+        toastTimer = setTimeout(() => {
+          box.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    // Mobile navigation toggle (match index.html)
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation"
+        );
+        menuButton.textContent = open ? "×" : "☰";
+      });
+      menu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        })
+      );
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          menu &&
+          menu.classList.contains("open") &&
+          !menu.contains(e.target) &&
+          !menuButton.contains(e.target)
+        ) {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }
+      });
+    }
+
+    // Close Modals on Outer Overlay Click or ESC
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('active'));
+      }
+    });
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExamsTable(filteredExams);
+      const yr = document.getElementById('currentYear');
+      if (yr) yr.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Management | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #101b50;
+      --blue: #0b68cf;
+      --blue-hover: #0756b1;
+      --gold: #fbb034;
+      --ink: #101a3b;
+      --slate: #475569;
+      --muted: #64748b;
+      --line: #e2eaf4;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --pink: #e11d48;
+      --pink-bg: #ffe4e6;
+      --purple: #9333ea;
+      --purple-bg: #f3e8ff;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding-top: 68px;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', "Segoe UI", Arial, sans-serif;
+      background: var(--bg-body);
+      overflow-x: clip;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1400px, calc(100% - 64px));
+      margin: auto;
+    }
+
+    /* ========================================================
+       TOP HEADER (Exact match to index.html)
+       ======================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 68px;
+      background: #ffffffed;
+      border-bottom: 1px solid #e7eef7;
+      z-index: 950;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .header.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: #101b50;
+      font-size: 16px;
+      line-height: 1.05;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #101a3b;
+      text-decoration: none;
+      transition: 0.2s;
+      font-family: "Segoe UI", Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .links a:hover,
+    .links a.active {
+      background: #eaf3ff;
+      color: #075cc3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      border: 1px solid #0862ce;
+      background: #0862ce;
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      box-shadow: 0 3px 8px #0058b51c;
+      transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .btn:hover {
+      background: #004fae;
+      transform: translateY(-1px);
+    }
+
+    .btn.outline {
+      background: white;
+      color: #075cc3;
+      border: 1px solid #0862ce;
+    }
+
+    .btn.outline:hover {
+      background: #eff6ff;
+    }
+
+    .nav-actions .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      border: 1px solid #0862ce;
+      background: #0862ce;
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      box-shadow: 0 3px 8px #0058b51c;
+      transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .nav-actions .btn:hover {
+      background: #004fae;
+      transform: translateY(-1px);
+    }
+
+    .nav-actions .btn.outline {
+      background: white;
+      color: #075cc3;
+      border: 1px solid #0862ce;
+    }
+
+    .nav-actions .btn.outline:hover {
+      background: #eff6ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: #101b50;
+      font-size: 26px;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ========================================================
+       TOP HERO BANNER (Full-width background image)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+    }
+
+    .hero-banner-img {
+      grid-area: 1 / 1;
+      align-self: start;
+      display: block;
+      width: 100%;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .banner-text-wrap {
+      grid-area: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      padding: 50px 0;
+    }
+
+    .banner-copy {
+      max-width: 540px;
+    }
+
+    .banner-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--navy);
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner-breadcrumb i {
+      color: var(--blue);
+      font-size: 12px;
+    }
+
+    .banner-breadcrumb a {
+      color: #475569;
+      transition: color 0.15s;
+    }
+
+    .banner-breadcrumb a:hover {
+      color: var(--blue);
+    }
+
+    .banner-breadcrumb .sep {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .banner-breadcrumb .current {
+      color: var(--navy);
+      font-weight: 750;
+    }
+
+    .banner-title {
+      font-size: clamp(34px, 4.2vw, 48px);
+      font-weight: 850;
+      color: #ffffff;
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+    }
+
+    .banner-title .highlight {
+      color: var(--gold);
+    }
+
+    .banner-desc {
+      font-size: 15.5px;
+      color: #dbeafe;
+      line-height: 1.5;
+      font-weight: 500;
+      max-width: 510px;
+    }
+
+    /* ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== */
+    .main-content {
+      padding: 36px 0 24px;
+    }
+
+    /* ========================================================
+       5 KPI / METRIC CARDS
+       ======================================================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 3px 12px rgba(18, 43, 73, 0.04);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(18, 43, 73, 0.08);
+    }
+
+    .card-accent-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .card-accent-bar.blue {
+      background: linear-gradient(90deg, #0b68cf, #60a5fa);
+    }
+
+    .card-accent-bar.green {
+      background: linear-gradient(90deg, #16a34a, #86efac);
+    }
+
+    .card-accent-bar.pink {
+      background: linear-gradient(90deg, #e11d48, #f472b6);
+    }
+
+    .card-accent-bar.amber {
+      background: linear-gradient(90deg, #d97706, #fde047);
+    }
+
+    .card-accent-bar.purple {
+      background: linear-gradient(90deg, #9333ea, #c084fc);
+    }
+
+    .metric-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .metric-icon-box.blue {
+      background: #e0f0fe;
+      color: #0b68cf;
+    }
+
+    .metric-icon-box.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .metric-icon-box.pink {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .metric-icon-box.amber {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .metric-icon-box.purple {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .metric-number {
+      font-size: 27px;
+      font-weight: 850;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    /* ========================================================
+       TEACHERS LIST HEADER & FILTER BAR
+       ======================================================== */
+    .teachers-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .teachers-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .teachers-title-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #e0f0fe;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .teachers-title-wrap h2 {
+      font-size: 22px;
+      font-weight: 850;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    /* Filter Card */
+    .filter-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 190px 180px 160px 1fr 46px;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .filter-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .filter-item i.filter-ico {
+      position: absolute;
+      left: 12px;
+      color: #64748b;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 10px 32px 10px 36px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: border-color 0.2s;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      background-color: #ffffff;
+    }
+
+    .filter-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .filter-search-box i.search-ico {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background-color: #ffffff;
+    }
+
+    .btn-search-go {
+      height: 42px;
+      width: 46px;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(11, 104, 207, 0.25);
+    }
+
+    .btn-search-go:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================
+       TEACHERS TABLE CARD
+       ======================================================== */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(18, 43, 73, 0.04);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .teachers-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .teachers-table thead tr {
+      background: #0963ce;
+      color: #ffffff;
+    }
+
+    .teachers-table th {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .teachers-table th:first-child {
+      padding-left: 20px;
+      width: 45px;
+    }
+
+    .teachers-table tbody tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background 0.15s ease;
+    }
+
+    .teachers-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .teachers-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .teachers-table td {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #334155;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .teachers-table td:first-child {
+      padding-left: 20px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .emp-id-badge {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 13.5px;
+    }
+
+    .teacher-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .teacher-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #dce8f5;
+      flex-shrink: 0;
+    }
+
+    .teacher-name {
+      font-weight: 750;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .dept-cell {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .subjects-cell {
+      color: #475569;
+      font-size: 13px;
+    }
+
+    /* Gender Pill */
+    .gender-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 650;
+      font-size: 13px;
+    }
+
+    .gender-pill.female {
+      color: #e11d48;
+    }
+
+    .gender-pill.male {
+      color: #0284c7;
+    }
+
+    /* Phone Link */
+    .phone-cell {
+      color: #16a34a;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phone-cell i {
+      font-size: 11.5px;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-badge.active {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-badge.on-leave {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .status-badge.inactive {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .status-badge i {
+      font-size: 7px;
+    }
+
+    /* View Details Button */
+    .btn-details {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      color: var(--blue);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .btn-details:hover {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(11, 104, 207, 0.25);
+    }
+
+    /* ========================================================
+       PAGINATION BAR
+       ======================================================== */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #ffffff;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .pagination-info {
+      font-size: 13.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(.active):not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #f8fafc;
+    }
+
+    .page-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-dots {
+      padding: 0 4px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .empty-state i {
+      font-size: 42px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    /* ========================================================
+       TEACHER PROFILE MODAL
+       ======================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 27, 80, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 20px 48px rgba(16, 27, 80, 0.25);
+      overflow: hidden;
+      animation: modalSlideUp 0.25s ease;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0963ce 0%, #0c74dc 100%);
+      padding: 20px 24px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #edf2f7;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #bfdbfe;
+    }
+
+    .profile-meta h4 {
+      font-size: 20px;
+      font-weight: 850;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-tag.blue {
+      background: #e0f0fe;
+      color: #0b68cf;
+    }
+
+    .badge-tag.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-tag.amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .detail-item {
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .modal-footer {
+      padding: 16px 28px;
+      background: #f8fafc;
+      border-top: 1px solid #edf2f7;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* ========================================================
+       SITE FOOTER (Exact copy from index.html)
+       ======================================================== */
+    .site-footer,
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding: 56px 0 28px;
+      color: #475569;
+      margin-top: 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    /* Col 1: Brand */
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      color: var(--navy, #0f172a);
+      text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--blue, #0d6efd);
+    }
+
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted, #64748b);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb {
+      background: #1877f2;
+    }
+
+    .social-btn.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .social-btn.yt {
+      background: #ff0000;
+    }
+
+    .social-btn.li {
+      background: #0a66c2;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Footer Columns */
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy, #0f172a);
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-col a:hover {
+      color: var(--blue, #0d6efd);
+      transform: translateX(2px);
+    }
+
+    .footer-col a .chevron {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Col 5: Newsletter */
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--muted, #64748b);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--blue, #0d6efd);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--ink, #1e293b);
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--blue, #0d6efd);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: #004fae;
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Bottom Copyright Bar */
+    .footer-bottom {
+      border-top: 1px solid var(--border, #e2e8f0);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted, #64748b);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--muted, #64748b);
+      transition: color 0.2s ease;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--blue, #0d6efd);
+    }
+
+    .footer-bottom-links span {
+      color: #cbd5e1;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr 1fr 1fr 46px;
+      }
+
+      .filter-search-box {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .links {
+        gap: 2px;
+      }
+
+      .links a {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .banner-text-wrap {
+        padding: 36px 0;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .filter-search-box {
+        grid-column: span 2;
+      }
+
+      .btn-search-go {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 60px;
+      }
+
+      .wrap {
+        width: calc(100% - 32px);
+        max-width: 100%;
+      }
+
+      .header {
+        height: 60px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 35px;
+        height: 35px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: #101b50;
+        font-size: 20px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 0 0 16px 16px;
+        border-bottom: 2px solid #dce8f5;
+        gap: 4px;
+        z-index: 1000;
+      }
+
+      .links.open {
+        display: flex;
+        animation: slideDownNav 0.22s ease-out;
+      }
+
+      @keyframes slideDownNav {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .links a {
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        color: #101a3b;
+      }
+
+      .links a:hover,
+      .links a.active {
+        background: #eef6ff;
+        color: #0862ce;
+      }
+
+      .nav-actions {
+        display: flex;
+        margin-left: auto;
+        gap: 8px;
+      }
+
+      .nav-actions .btn.outline {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 13px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .main-content {
+        padding: 24px 0 16px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .metric-card {
+        padding: 14px 12px;
+        gap: 12px;
+      }
+
+      .metric-icon-box {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+      }
+
+      .metric-number {
+        font-size: 23px;
+      }
+
+      .metric-label {
+        font-size: 12px;
+      }
+
+      .filter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-search-box {
+        grid-column: span 1;
+      }
+
+      .teachers-header-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-newsletter {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 18px;
+      }
+
+      .footer-bottom-links {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand span {
+        font-size: 11.5px;
+      }
+
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP NAVBAR (Matching index.html)
+       ======================================================== -->
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="School Management System home"><svg viewBox="0 0 48 48" fill="none"
+          aria-hidden="true">
+          <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+          <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+          <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+          <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+        </svg><span>School Management<br />System</span></a>
+      <nav class="links" id="site-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
+          href="benifit.html">Benefits</a>
+        <a class="active" href="./module.html">Modules</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="./pricing.html">Pricing</a><a href="contact-us.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn outline" href="admin/login.html">♟ &nbsp;Login</a><a class="btn" href="contact-us.html">Get
+          Started</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       TOP HERO BANNER (Full-width image with overlaid text)
+       ======================================================== -->
+  <section class="hero-banner">
+    <img src="./assets/teacher_management_banner-landing-backup.webp"
+      alt="Teacher Management - Manage your school teachers easily" class="hero-banner-img"
+      onerror="this.onerror=null; this.src='../assets/teacher_management_banner-landing-backup.webp';" />
+    <div class="wrap banner-text-wrap">
+      <div class="banner-copy">
+        <!-- Breadcrumb Badge -->
+        <div class="banner-breadcrumb">
+          <i class="fa-solid fa-house"></i>
+          <a href="index.html">Home</a>
+          <span class="sep">›</span>
+          <span class="current">Teacher Management</span>
+        </div>
+
+        <!-- Main Title with Gold Accent -->
+        <h1 class="banner-title">
+          Teacher <span class="highlight">Management</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="banner-desc">
+          Manage, view and organize all teaching staff details in one place. Filter by department, subject and status to
+          find records quickly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+  <main class="main-content">
+    <div class="wrap">
+
+      <!-- 5 KPI / Metric Cards -->
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon-box blue">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="metric-info">
+            <div class="metric-number" id="metricTotal">0</div>
+            <div class="metric-label">Total Teachers</div>
+          </div>
+          <div class="card-accent-bar blue"></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box green">
+            <i class="fa-solid fa-mars"></i>
+          </div>
+          <div class="metric-info">
+            <div class="metric-number" id="metricMale">0</div>
+            <div class="metric-label">Male Teachers</div>
+          </div>
+          <div class="card-accent-bar green"></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box pink">
+            <i class="fa-solid fa-venus"></i>
+          </div>
+          <div class="metric-info">
+            <div class="metric-number" id="metricFemale">0</div>
+            <div class="metric-label">Female Teachers</div>
+          </div>
+          <div class="card-accent-bar pink"></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box amber">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div class="metric-info">
+            <div class="metric-number" id="metricActive">0</div>
+            <div class="metric-label">Active Teachers</div>
+          </div>
+          <div class="card-accent-bar amber"></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box purple">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <div class="metric-info">
+            <div class="metric-number" id="metricOnLeave">0</div>
+            <div class="metric-label">On Leave</div>
+          </div>
+          <div class="card-accent-bar purple"></div>
+        </div>
+      </section>
+
+      <!-- Teachers List Header -->
+      <div class="teachers-header-bar">
+        <div class="teachers-title-wrap">
+          <div class="teachers-title-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h2>Teachers List</h2>
+        </div>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <section class="filter-card">
+        <div class="filter-item">
+          <i class="fa-solid fa-building-columns filter-ico"></i>
+          <select id="deptFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Departments</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="English">English</option>
+            <option value="Social Science">Social Science</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Arts">Arts</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <i class="fa-solid fa-book-open filter-ico"></i>
+          <select id="subjectFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Subjects</option>
+            <option value="Algebra">Algebra</option>
+            <option value="Geometry">Geometry</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Grammar">Grammar</option>
+            <option value="Literature">Literature</option>
+            <option value="History">History</option>
+            <option value="Civics">Civics</option>
+            <option value="Programming">Programming</option>
+            <option value="Hindi Literature">Hindi Literature</option>
+            <option value="Biology">Biology</option>
+            <option value="Drawing">Drawing</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <i class="fa-solid fa-chart-simple filter-ico"></i>
+          <select id="statusFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="On Leave">On Leave</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="filter-search-box">
+          <i class="fa-solid fa-magnifying-glass search-ico"></i>
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Search by teacher name, email, phone or employee ID..." oninput="applyFilters()" />
+        </div>
+
+        <button class="btn-search-go" onclick="applyFilters()" title="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </section>
+
+      <!-- Teachers Table Card -->
+      <section class="table-card">
+        <div class="table-responsive">
+          <table class="teachers-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Emp. ID</th>
+                <th>Teacher Name</th>
+                <th>Department</th>
+                <th>Subjects</th>
+                <th>Gender</th>
+                <th>Joining Date</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="teachersTableBody">
+              <!-- Rendered dynamically by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-bar">
+          <div class="pagination-info" id="paginationInfo">
+            Showing 1 to 8 of 78 teachers
+          </div>
+          <div class="pagination-controls">
+            <button class="page-btn" disabled>&laquo;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn" onclick="alert('Viewing Page 2')">2</button>
+            <button class="page-btn" onclick="alert('Viewing Page 3')">3</button>
+            <button class="page-btn" onclick="alert('Viewing Page 4')">4</button>
+            <button class="page-btn" onclick="alert('Viewing Page 5')">5</button>
+            <span class="page-dots">...</span>
+            <button class="page-btn" onclick="alert('Viewing Page 10')">10</button>
+            <button class="page-btn" onclick="alert('Viewing Page 2')">&raquo;</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================
+       MODAL 1: TEACHER PROFILE DETAILS (View Details)
+       ======================================================== -->
+  <div class="modal-overlay" id="teacherModal" onclick="closeModalOnOverlay(event, 'teacherModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-id-card"></i> Teacher Profile Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('teacherModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="teacherModalContent">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        <button class="btn" onclick="closeModal('teacherModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SITE FOOTER (Exact match to index.html)
+       ======================================================== -->
+  <footer class="site-footer footer">
+    <div class="wrap">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand Info & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and
+            more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm"
+            onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required
+              aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       JAVASCRIPT: Dynamic Data, Filter, Search, Modals
+       ======================================================== -->
+  <script>
+    // 8 Exact Teachers matching design screenshot
+    const initialTeachers = [
+      {
+        id: 1,
+        empId: "TCH1001",
+        name: "Neha Sharma",
+        gender: "Female",
+        dept: "Mathematics",
+        subjects: "Algebra, Geometry",
+        joiningDate: "10 Apr 2022",
+        contact: "+91 98765 43210",
+        email: "neha.sharma@school.com",
+        status: "Active",
+        qualification: "M.Sc. Mathematics, B.Ed.",
+        experience: "6 Years",
+        address: "Flat 204, Royal Palms, Civil Lines",
+        photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 2,
+        empId: "TCH1002",
+        name: "Rohit Kumar",
+        gender: "Male",
+        dept: "Science",
+        subjects: "Physics, Chemistry",
+        joiningDate: "15 Jun 2021",
+        contact: "+91 98765 43211",
+        email: "rohit.kumar@school.com",
+        status: "Active",
+        qualification: "M.Sc. Physics, M.Ed.",
+        experience: "8 Years",
+        address: "Plot 45, Green Park Avenue",
+        photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 3,
+        empId: "TCH1003",
+        name: "Priya Singh",
+        gender: "Female",
+        dept: "English",
+        subjects: "Grammar, Literature",
+        joiningDate: "20 Aug 2022",
+        contact: "+91 98765 43212",
+        email: "priya.singh@school.com",
+        status: "Active",
+        qualification: "M.A. English Literature, B.Ed.",
+        experience: "5 Years",
+        address: "B-12, Sunrise Residency, Vasant Vihar",
+        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 4,
+        empId: "TCH1004",
+        name: "Amit Verma",
+        gender: "Male",
+        dept: "Social Science",
+        subjects: "History, Civics",
+        joiningDate: "12 Jan 2023",
+        contact: "+91 98765 43213",
+        email: "amit.verma@school.com",
+        status: "On Leave",
+        qualification: "M.A. History, B.Ed.",
+        experience: "4 Years",
+        address: "Flat 102, Shanti Kunj, Model Town",
+        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 5,
+        empId: "TCH1005",
+        name: "Sneha Patel",
+        gender: "Female",
+        dept: "Computer Science",
+        subjects: "Programming, IT",
+        joiningDate: "05 Mar 2022",
+        contact: "+91 98765 43214",
+        email: "sneha.patel@school.com",
+        status: "Active",
+        qualification: "B.Tech CSE, MCA",
+        experience: "7 Years",
+        address: "Plot 88, Cyber City Enclave",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 6,
+        empId: "TCH1006",
+        name: "Deepak Sahoo",
+        gender: "Male",
+        dept: "Hindi",
+        subjects: "Hindi Literature",
+        joiningDate: "18 Sep 2021",
+        contact: "+91 98765 43215",
+        email: "deepak.sahoo@school.com",
+        status: "Active",
+        qualification: "M.A. Hindi, B.Ed.",
+        experience: "9 Years",
+        address: "Plot 302, Saheed Nagar",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 7,
+        empId: "TCH1007",
+        name: "Mitali Nayak",
+        gender: "Female",
+        dept: "Science",
+        subjects: "Biology, EVS",
+        joiningDate: "27 Nov 2022",
+        contact: "+91 98765 43216",
+        email: "mitali.nayak@school.com",
+        status: "Active",
+        qualification: "M.Sc. Botany, B.Ed.",
+        experience: "4 Years",
+        address: "Flat 401, Niladri Vihar",
+        photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&fit=crop&crop=faces"
+      },
+      {
+        id: 8,
+        empId: "TCH1008",
+        name: "Kunal Rout",
+        gender: "Male",
+        dept: "Arts",
+        subjects: "Drawing, Craft",
+        joiningDate: "14 Feb 2023",
+        contact: "+91 98765 43217",
+        email: "kunal.rout@school.com",
+        status: "Active",
+        qualification: "B.F.A. Fine Arts",
+        experience: "3 Years",
+        address: "Plot 114, Jaydev Vihar",
+        photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=120&h=120&fit=crop&crop=faces"
+      }
+    ];
+
+    let teachersData = [];
+    const teachersApiUrl = 'http://localhost:5000/api/teachers';
+
+    function getFallbackAvatar(name, gender) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'TR';
+      const bg = gender === 'Female' ? '%23ffe4e6' : '%23e0f2fe';
+      const fg = gender === 'Female' ? '%23e11d48' : '%230284c7';
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><text x="50" y="58" font-size="34" font-weight="bold" fill="${fg}" text-anchor="middle" font-family="Arial">${initials}</text></svg>`;
+    }
+
+    function normalizeTeacher(teacher) {
+      const name = String(teacher.name || '');
+      const gender = String(teacher.gender || 'Not specified');
+      const statusValue = String(teacher.status || 'Active').toLowerCase();
+      const status = statusValue === 'on leave' || statusValue === 'on-leave'
+        ? 'On Leave'
+        : statusValue === 'inactive' ? 'Inactive' : 'Active';
+      const photo = teacher.photo
+        ? (/^https?:\/\//i.test(teacher.photo) ? teacher.photo : `http://localhost:5000${teacher.photo.startsWith('/') ? '' : '/'}${teacher.photo}`)
+        : getFallbackAvatar(name, gender);
+
+      return {
+        id: String(teacher.id || teacher.teacherCode || ''),
+        empId: String(teacher.teacherCode || teacher.teacher_code || teacher.id || ''),
+        name,
+        gender,
+        dept: String(teacher.department || 'General'),
+        subjects: String(teacher.subject || 'Not specified'),
+        joiningDate: String(teacher.joiningDate || teacher.joining_date || 'Not provided'),
+        contact: String(teacher.phone || 'Not provided'),
+        email: String(teacher.email || ''),
+        status,
+        qualification: String(teacher.qualification || 'Not provided'),
+        experience: String(teacher.experience || 'Not provided'),
+        address: String(teacher.address || 'Not provided'),
+        photo
+      };
+    }
+
+    function updateTeacherMetrics() {
+      document.getElementById('metricTotal').textContent = teachersData.length;
+      document.getElementById('metricMale').textContent = teachersData.filter(t => t.gender.toLowerCase() === 'male').length;
+      document.getElementById('metricFemale').textContent = teachersData.filter(t => t.gender.toLowerCase() === 'female').length;
+      document.getElementById('metricActive').textContent = teachersData.filter(t => t.status === 'Active').length;
+      document.getElementById('metricOnLeave').textContent = teachersData.filter(t => t.status === 'On Leave').length;
+    }
+
+    function renderTeachers(list) {
+      const tbody = document.getElementById('teachersTableBody');
+      const info = document.getElementById('paginationInfo');
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10">
+              <div class="empty-state">
+                <i class="fa-solid fa-user-slash"></i>
+                <h4 style="font-size: 16px; font-weight: 750; color: #101b50; margin-bottom: 4px;">No Teachers Found</h4>
+                <p style="font-size: 13px;">Try adjusting your department, subject, or search keywords.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        info.textContent = `Showing 0 to 0 of ${teachersData.length} teachers`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((t, idx) => {
+        const genderClass = t.gender.toLowerCase() === 'female' ? 'female' : 'male';
+        const genderIcon = t.gender.toLowerCase() === 'female' ? 'fa-venus' : 'fa-mars';
+        const statusClass = t.status === 'Active' ? 'active' : (t.status === 'On Leave' ? 'on-leave' : 'inactive');
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><span class="emp-id-badge">${t.empId}</span></td>
+            <td>
+              <div class="teacher-name-cell">
+                <img 
+                  src="${t.photo}" 
+                  alt="${t.name}" 
+                  class="teacher-avatar"
+                />
+                <span class="teacher-name">${t.name}</span>
+              </div>
+            </td>
+            <td class="dept-cell">${t.dept}</td>
+            <td class="subjects-cell">${t.subjects}</td>
+            <td>
+              <span class="gender-pill ${genderClass}">
+                <i class="fa-solid ${genderIcon}"></i> ${t.gender}
+              </span>
+            </td>
+            <td>${t.joiningDate}</td>
+            <td>
+              <span class="phone-cell">
+                <i class="fa-solid fa-phone"></i> ${t.contact}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge ${statusClass}">
+                <i class="fa-solid fa-circle"></i> ${t.status}
+              </span>
+            </td>
+            <td>
+              <button class="btn-details" onclick="openTeacherModal('${t.empId}')">
+                <i class="fa-regular fa-eye"></i> View Details
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.teacher-avatar').forEach((img, index) => {
+        img.addEventListener('error', () => {
+          img.src = getFallbackAvatar(list[index].name, list[index].gender);
+        }, { once: true });
+      });
+
+      info.textContent = `Showing 1 to ${list.length} of ${teachersData.length} teachers`;
+    }
+
+    function applyFilters() {
+      const deptVal = document.getElementById('deptFilter').value.toLowerCase().trim();
+      const subjectVal = document.getElementById('subjectFilter').value.toLowerCase().trim();
+      const statusVal = document.getElementById('statusFilter').value.toLowerCase().trim();
+      const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtered = teachersData.filter(t => {
+        const matchDept = !deptVal || t.dept.toLowerCase() === deptVal;
+        const matchSubject = !subjectVal || t.subjects.toLowerCase().includes(subjectVal);
+        const matchStatus = !statusVal || t.status.toLowerCase() === statusVal;
+        const matchSearch = !searchVal ||
+          t.name.toLowerCase().includes(searchVal) ||
+          t.empId.toLowerCase().includes(searchVal) ||
+          t.contact.includes(searchVal) ||
+          t.email.toLowerCase().includes(searchVal) ||
+          t.dept.toLowerCase().includes(searchVal);
+
+        return matchDept && matchSubject && matchStatus && matchSearch;
+      });
+
+      renderTeachers(filtered);
+    }
+
+    function openTeacherModal(empId) {
+      const teacher = teachersData.find(t => t.empId === empId);
+      if (!teacher) return;
+
+      const modalContent = document.getElementById('teacherModalContent');
+      const statusClass = teacher.status === 'Active' ? 'green' : (teacher.status === 'On Leave' ? 'amber' : 'blue');
+
+      modalContent.innerHTML = `
+        <div class="profile-hero">
+          <img 
+            src="${teacher.photo}" 
+            alt="${teacher.name}" 
+            class="profile-avatar-lg"
+          />
+          <div class="profile-meta">
+            <h4>${teacher.name}</h4>
+            <div style="font-size: 13.5px; color: #64748b; font-weight: 600;">Emp ID: <strong>${teacher.empId}</strong> &bull; Dept: <strong>${teacher.dept}</strong></div>
+            <div class="profile-tags">
+              <span class="badge-tag blue"><i class="fa-solid fa-chalkboard-user"></i> ${teacher.dept}</span>
+              <span class="badge-tag ${statusClass}"><i class="fa-solid fa-circle" style="font-size: 8px;"></i> ${teacher.status}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-label">Gender</div>
+            <div class="detail-value">${teacher.gender}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Joining Date</div>
+            <div class="detail-value">${teacher.joiningDate}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Subjects Taught</div>
+            <div class="detail-value" style="color: #0b68cf;">${teacher.subjects}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Contact Phone</div>
+            <div class="detail-value" style="color: #16a34a;"><i class="fa-solid fa-phone"></i> ${teacher.contact}</div>
+          </div>
+          <div class="detail-item" style="grid-column: span 2;">
+            <div class="detail-label">Email Address</div>
+            <div class="detail-value">${teacher.email}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Highest Qualification</div>
+            <div class="detail-value">${teacher.qualification}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Teaching Experience</div>
+            <div class="detail-value">${teacher.experience}</div>
+          </div>
+          <div class="detail-item" style="grid-column: span 2;">
+            <div class="detail-label">Residential Address</div>
+            <div class="detail-value">${teacher.address}</div>
+          </div>
+        </div>
+      `;
+
+      const avatar = modalContent.querySelector('.profile-avatar-lg');
+      avatar.addEventListener('error', () => {
+        avatar.src = getFallbackAvatar(teacher.name, teacher.gender);
+      }, { once: true });
+
+      document.getElementById('teacherModal').classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function closeModalOnOverlay(e, modalId) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeModal(modalId);
+      }
+    }
+
+    // Mobile nav toggle matching index.html
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation"
+        );
+        menuButton.textContent = open ? "×" : "☰";
+      });
+
+      const menuLinks = document.querySelectorAll("#site-menu a");
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (menu.classList.contains("open")) {
+            menu.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+            menuButton.textContent = "☰";
+          }
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          menu &&
+          menu.classList.contains("open") &&
+          !menu.contains(e.target) &&
+          !menuButton.contains(e.target)
+        ) {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }
+      });
+    }
+
+    async function loadTeachers() {
+      const tbody = document.getElementById('teachersTableBody');
+      const info = document.getElementById('paginationInfo');
+      tbody.innerHTML = `
+        <tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b;">
+          <i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Loading teachers...
+        </td></tr>
+      `;
+
+      try {
+        const token = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
+        const headers = {};
+        if (token && token !== 'null' && token !== 'undefined') {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const response = await fetch(`${teachersApiUrl}?limit=200&sortBy=id&order=ASC`, { headers });
+        const result = await response.json();
+
+        if (response.ok && result.success && Array.isArray(result.teachers) && result.teachers.length > 0) {
+          teachersData = result.teachers.map(normalizeTeacher);
+        } else if (Array.isArray(initialTeachers) && initialTeachers.length > 0) {
+          teachersData = initialTeachers.map(normalizeTeacher);
+        } else {
+          teachersData = [];
+        }
+        updateTeacherMetrics();
+        applyFilters();
+      } catch (error) {
+        console.warn('Unable to load teachers from API, using default list:', error);
+        if (Array.isArray(initialTeachers) && initialTeachers.length > 0) {
+          teachersData = initialTeachers.map(normalizeTeacher);
+        } else {
+          teachersData = [];
+        }
+        updateTeacherMetrics();
+        applyFilters();
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', loadTeachers);
+  </script>
+</body>
+
+</html>

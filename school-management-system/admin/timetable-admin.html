@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable Management | Student Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --navy: #0b1f3b;
+      --navy-dark: #07152b;
+      --navy-light: #162a4d;
+      --table-header: #0b3b82;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --warning: #f97316;
+      --warning-bg: #ffedd5;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --purple: #8b5cf6;
+      --purple-bg: #f3e8ff;
+      --shadow-xs: 0 1px 3px rgba(18, 43, 73, 0.04);
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.06);
+      --shadow-md: 0 6px 18px rgba(18, 43, 73, 0.08);
+      --shadow-lg: 0 12px 30px rgba(18, 43, 73, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       TOP HEADER BAR (Matching admin navigation)
+       ======================================================== */
+    .top-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      height: 70px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #1d72f2 0%, #0284c7 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(29, 114, 242, 0.28);
+    }
+
+    .brand-logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    /* Top Navigation Tabs */
+    .top-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-tab i {
+      font-size: 14px;
+      color: #475569;
+      transition: color 0.2s ease;
+    }
+
+    .top-tab:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .top-tab:hover i {
+      color: var(--primary);
+    }
+
+    .top-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.32);
+    }
+
+    .top-tab.active i {
+      color: #ffffff;
+    }
+
+    /* Header Right Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .user-profile:hover {
+      background: #f1f5fa;
+    }
+
+    .user-avatar-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .user-chevron {
+      color: #64748b;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    .mobile-tabs-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5fa;
+      color: var(--navy);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Dropdown Menus */
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 52px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .dropdown-panel.active {
+      display: block;
+      animation: dropdownFadeIn 0.18s ease-out;
+    }
+
+    @keyframes dropdownFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #notifPanel {
+      right: 140px;
+      width: 320px;
+    }
+
+    #userDropdown {
+      right: 0;
+      width: 260px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .user-drop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 10px;
+    }
+
+    .user-drop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-drop-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .user-drop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b1f3b;
+    }
+
+    .user-drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .user-drop-email {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .user-drop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .user-drop-item:hover {
+      background: #f1f5fa;
+      color: var(--primary);
+    }
+
+    .user-drop-divider {
+      height: 1px;
+      background: #e2eaf4;
+      margin: 8px 0;
+    }
+
+    .user-logout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .user-logout-btn:hover {
+      background: #fecaca;
+      border-color: #fca5a5;
+    }
+
+    /* ========================================================
+       PAGE MAIN CONTAINER (Full-Width Responsive)
+       ======================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 20px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       1. HERO BANNER (Matches uploaded reference image)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b50b8 0%, #17388e 100%);
+      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.14);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      z-index: 1;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px 42px;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .highlight-yellow {
+      color: #facc15;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 540px;
+    }
+
+    .hero-accent-bar {
+      width: 50px;
+      height: 4px;
+      background: #facc15;
+      border-radius: 9999px;
+      margin-top: 14px;
+    }
+
+    /* ========================================================
+       2. KPI METRIC STAT CARDS (4 in a row matching mockup)
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.blue {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .stat-icon-wrap.yellow {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .stat-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .stat-icon-wrap.red {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 850;
+      color: #0b1f3b;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-card-wave {
+      position: absolute;
+      bottom: -6px;
+      right: -10px;
+      width: 90px;
+      height: 45px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ========================================================
+       3. SUB-TABS NAVIGATION (Pill buttons row)
+       ======================================================== */
+    .subtabs-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subtabs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .subtab-btn i {
+      font-size: 15px;
+      color: #64748b;
+      transition: color 0.2s ease;
+    }
+
+    .subtab-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .subtab-btn:hover i {
+      color: var(--primary);
+    }
+
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      color: #ffffff;
+      border-color: #1d72f2;
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.3);
+    }
+
+    .subtab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       4. TWO-COLUMN LAYOUT (Timetable Grid + Sidebar)
+       ======================================================== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* Common Card Wrapper */
+    .section-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .card-header-clean {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-with-icon {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .title-icon-box.blue {
+      background: #eaf2ff;
+      color: var(--primary);
+    }
+
+    .title-with-icon h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Primary Action Button (+ Create Timetable) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--primary);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 114, 242, 0.28);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(29, 114, 242, 0.38);
+      transform: translateY(-1px);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 145px 125px 125px 145px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .filter-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 32px 0 12px;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      font-size: 10px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 38px;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      background: #ffffff;
+      outline: none;
+      color: #0f172a;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    /* ========================================================
+       5. TIMETABLE TABLE STYLES (Matching Provided Mockup)
+       ======================================================== */
+    .table-wrapper {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2eaf4;
+    }
+
+    .timetable-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    /* Deep Blue Table Header */
+    .timetable-table thead tr {
+      background: var(--table-header);
+    }
+
+    .timetable-table thead th {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 750;
+      padding: 14px 10px;
+      letter-spacing: 0.2px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .timetable-table thead th:first-child {
+      width: 135px;
+    }
+
+    .timetable-table thead th:last-child {
+      border-right: none;
+    }
+
+    .timetable-table tbody tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background 0.15s ease;
+    }
+
+    .timetable-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .timetable-table tbody td {
+      padding: 10px 8px;
+      vertical-align: middle;
+      border-right: 1px solid #f1f5f9;
+    }
+
+    .timetable-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .timetable-table tbody td.time-cell {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: #0f172a;
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* Subject Pills in Timetable Cells */
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 750;
+      width: 100%;
+      max-width: 120px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .subject-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      filter: brightness(0.97);
+    }
+
+    /* Subject Color Variants matching reference */
+    .subject-pill.maths {
+      background: #eff6ff;
+      color: #1d72f2;
+      border-color: #bfdbfe;
+    }
+
+    .subject-pill.science {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+
+    .subject-pill.english {
+      background: #fef3c7;
+      color: #d97706;
+      border-color: #fde68a;
+    }
+
+    .subject-pill.computer {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border-color: #ddd6fe;
+    }
+
+    .subject-pill.social {
+      background: #fce7f3;
+      color: #db2777;
+      border-color: #fbcfe8;
+    }
+
+    .subject-pill.hindi {
+      background: #ffedd5;
+      color: #ea580c;
+      border-color: #fed7aa;
+    }
+
+    .subject-pill.pe {
+      background: #e0f2fe;
+      color: #0284c7;
+      border-color: #bae6fd;
+    }
+
+    .subject-pill.art {
+      background: #fef9c3;
+      color: #ca8a04;
+      border-color: #fef08a;
+    }
+
+    .subject-pill.activity {
+      background: #ede9fe;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    /* Short Break Row */
+    .break-row {
+      background: #f8fafc;
+    }
+
+    .break-cell {
+      padding: 9px !important;
+      text-align: center;
+    }
+
+    .break-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 20px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #0369a1;
+      font-size: 12.5px;
+      font-weight: 750;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* ========================================================
+       6. SIDEBAR CARDS (Today's Schedule + Quick Actions)
+       ======================================================== */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Card 1: Today's Schedule */
+    .schedule-date-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .schedule-item:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .sched-time-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .sched-time-wrap i {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .sched-subject-wrap {
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .sched-teacher-name {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: #0f172a;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Card 2: Quick Actions (2x2 Grid) */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .qa-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .qa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .qa-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qa-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    /* QA Button Color Themes */
+    .qa-btn.green {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .qa-btn.green .qa-icon-wrap {
+      background: #ffffff;
+      color: #16a34a;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.12);
+    }
+
+    .qa-btn.blue {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .qa-btn.blue .qa-icon-wrap {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 114, 242, 0.12);
+    }
+
+    .qa-btn.purple {
+      background: #faf5ff;
+      border-color: #e9d5ff;
+    }
+    .qa-btn.purple .qa-icon-wrap {
+      background: #ffffff;
+      color: #9333ea;
+      box-shadow: 0 2px 6px rgba(147, 51, 234, 0.12);
+    }
+
+    .qa-btn.amber {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .qa-btn.amber .qa-icon-wrap {
+      background: #ffffff;
+      color: #d97706;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12);
+    }
+
+    /* ========================================================
+       7. MOBILE DAY VIEW (Zero Horizontal Scrollbar)
+       ======================================================== */
+    .mobile-timetable-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .day-selector-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .day-selector-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill-btn {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 750;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(29, 114, 242, 0.28);
+    }
+
+    .mobile-period-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-period-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .mpc-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mpc-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mpc-teacher {
+      font-size: 13px;
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    .mpc-room {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* ========================================================
+       8. MODAL WINDOWS
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 31, 59, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(11, 31, 59, 0.25);
+      position: relative;
+      animation: modalScale 0.2s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      color: #ef4444;
+      border-color: #fecaca;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      color: #0f172a;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5fa;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .search-box {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 0 16px;
+      }
+      .page-container {
+        padding: 16px;
+      }
+      .hero-banner {
+        height: 190px;
+      }
+      .hero-content {
+        padding: 20px;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .hero-subtitle {
+        font-size: 13px;
+      }
+      .top-nav-tabs {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        flex-direction: column;
+        padding: 14px 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      .top-nav-tabs.show {
+        display: flex;
+      }
+      .mobile-tabs-toggle {
+        display: flex;
+      }
+      /* Hide desktop table, show mobile day selector cards (strictly zero horizontal scrollbar) */
+      .desktop-table-wrap {
+        display: none !important;
+      }
+      .mobile-timetable-wrap {
+        display: flex !important;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .quick-actions-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        grid-column: span 1;
+      }
+    }
+
+    @media print {
+      .top-header,
+      .subtabs-container,
+      .sidebar-column,
+      .btn-primary,
+      .filter-bar,
+      .modal-overlay,
+      .toast-box {
+        display: none !important;
+      }
+      .content-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .page-container {
+        padding: 0 !important;
+      }
+      .section-card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP HEADER BAR (Matching admin navigation)
+       ======================================================== -->
+  <header class="top-header">
+    <a href="../index.html" class="brand-section" title="Return to School Website">
+      <div class="brand-logo-icon">
+        <!-- Graduation Cap SVG -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v3.5c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4V13L12 16.5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Student Management</span>
+        <span class="brand-sub">System</span>
+      </div>
+    </a>
+
+    <!-- Top Navigation Tabs (Timetable Active) -->
+    <nav class="top-nav-tabs" id="topNavTabs">
+      <a href="index.html" class="top-tab" title="Dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="student-management.html" class="top-tab" title="Student Management">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Student Management</span>
+      </a>
+      <a href="teacher-management.html" class="top-tab" title="Teacher Management">
+        <i class="fa-solid fa-user"></i>
+        <span>Teacher Management</span>
+      </a>
+      <a href="class-subject.html" class="top-tab" title="Class & Subject">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Class & Subject</span>
+      </a>
+      <a href="attendance.html" class="top-tab" title="Attendance">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="fee-admin.html" class="top-tab" title="Fees">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <span>Fees</span>
+      </a>
+      <a href="exam-result.html" class="top-tab" title="Examination & Results">
+        <i class="fa-solid fa-award"></i>
+        <span>Examination & Results</span>
+      </a>
+      <a href="timetable-admin.html" class="top-tab active" title="Timetable">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable</span>
+      </a>
+    </nav>
+
+    <!-- Right Icons & User Profile -->
+    <div class="header-actions">
+      <button class="icon-btn" id="notifBtn" title="Notifications" type="button" onclick="toggleNotificationPanel()">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+
+      <!-- Profile -->
+      <div class="user-profile" id="userProfileBtn" onclick="toggleUserDropdown()">
+        <div class="user-avatar-wrap">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+            <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+            <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+            <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+            <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+            <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+            <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+        <i class="fa-solid fa-chevron-down user-chevron"></i>
+      </div>
+
+      <button
+        class="mobile-tabs-toggle"
+        id="mobileTabsToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        onclick="toggleMobileNav()"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- User Profile Dropdown -->
+      <div class="dropdown-panel" id="userDropdown">
+        <div class="user-drop-header">
+          <div class="user-drop-avatar">
+            <svg viewBox="0 0 36 36" width="40" height="40" fill="none">
+              <circle cx="18" cy="18" r="18" fill="#1e3a8a"/>
+              <circle cx="18" cy="13" r="6" fill="#fcd34d"/>
+              <path d="M12 12c0-3.5 2.5-6 6-6s6 2.5 6 6c0 1-.5 2-1 2s-1.5-2-5-2-4.5 1-5 2c-.5 0-1-1-1-2z" fill="#3b2d18"/>
+              <path d="M12 30c0-5 3-7 6-7s6 2 6 7z" fill="#0f172a"/>
+              <polygon points="18,23 16.5,29 18,33 19.5,29" fill="#38bdf8"/>
+              <polygon points="15.5,23 18,25.5 17,23" fill="#ffffff"/>
+              <polygon points="20.5,23 18,25.5 19,23" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="user-drop-info">
+            <span class="user-drop-name">Admin</span>
+            <span class="user-drop-badge"><i class="fa-solid fa-shield-halved"></i> Super Admin</span>
+            <span class="user-drop-email">admin@schoolsystem.edu</span>
+          </div>
+        </div>
+
+        <div class="user-drop-divider"></div>
+
+        <a href="index.html" class="user-drop-item">
+          <i class="fa-solid fa-gauge" style="color:var(--primary); width:18px;"></i>
+          <span>Admin Dashboard</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened Profile settings'); return false;">
+          <i class="fa-regular fa-user" style="color:#64748b; width:18px;"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="#" class="user-drop-item" onclick="showToast('Opened System Preferences'); return false;">
+          <i class="fa-solid fa-sliders" style="color:#64748b; width:18px;"></i>
+          <span>System Preferences</span>
+        </a>
+
+        <div class="user-drop-divider"></div>
+
+        <button class="user-logout-btn" onclick="confirmLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout (Super Admin)</span>
+        </button>
+      </div>
+
+      <!-- Notification Dropdown Panel -->
+      <div class="dropdown-panel" id="notifPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px; color:#0b1f3b;">Notifications</strong>
+          <span style="font-size:11px; color:#1d72f2; cursor:pointer;" onclick="showToast('All notifications marked as read')">Mark read</span>
+        </div>
+        <div style="font-size:12.5px; color:#334155; display:flex; flex-direction:column; gap:8px;">
+          <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-circle-check" style="color:#16a34a;"></i>
+            <span>Class 10-A Timetable updated successfully</span>
+          </div>
+          <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-calendar-check" style="color:#1d72f2;"></i>
+            <span>Teacher Ms. P. Das allocated to Science Lab</span>
+          </div>
+          <div style="padding:8px 10px; background:#f8fafc; border-radius:8px; display:flex; gap:8px; align-items:center;">
+            <i class="fa-solid fa-arrows-rotate" style="color:#f97316;"></i>
+            <span>Room 204 allocated for Art & Craft activity</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN PAGE CONTAINER
+       ======================================================== -->
+  <main class="page-container">
+
+    <!-- 1. HERO BANNER -->
+    <section class="hero-banner" aria-label="Timetable Management Banner">
+      <img 
+        src="assets/timetable-admin.png" 
+        alt="Timetable Management" 
+        class="hero-bg-img"
+        onerror="this.onerror=null; this.src='../assets/timetable-admin.png';"
+      >
+
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Timetable <span class="highlight-yellow">Management</span>
+        </h1>
+        <p class="hero-subtitle">
+          Create, manage and view class-wise timetables, subject schedules and teacher allocations easily.
+        </p>
+        <div class="hero-accent-bar"></div>
+      </div>
+    </section>
+
+    <!-- 2. KPI STAT CARDS (4 in a row) -->
+    <section class="stats-row" aria-label="Key Performance Indicators">
+      <!-- Card 1: Total Classes -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap blue">
+            <i class="fa-regular fa-calendar-days"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">32</span>
+            <span class="stat-title">Total Classes</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#0284c7" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 2: Total Students -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap yellow">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">1,250</span>
+            <span class="stat-title">Total Students</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#d97706" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 3: Total Teachers -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap green">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">48</span>
+            <span class="stat-title">Total Teachers</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Card 4: Total Timetable Entries -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap red">
+            <i class="fa-solid fa-table-cells"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">160</span>
+            <span class="stat-title">Total Timetable Entries</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#e11d48" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. SUB-TABS NAVIGATION (Pills) -->
+    <nav class="subtabs-container" aria-label="Timetable Sub Tabs">
+      <button class="subtab-btn active" id="tabClass" onclick="switchSubTab('class')">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Class Timetable</span>
+      </button>
+      <button class="subtab-btn" id="tabTeacher" onclick="switchSubTab('teacher')">
+        <i class="fa-regular fa-user"></i>
+        <span>Teacher Timetable</span>
+      </button>
+      <button class="subtab-btn" id="tabSubject" onclick="switchSubTab('subject')">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Subject Allocation</span>
+      </button>
+      <button class="subtab-btn" id="tabRoom" onclick="switchSubTab('room')">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Room Allocation</span>
+      </button>
+      <button class="subtab-btn" id="tabReports" onclick="switchSubTab('reports')">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Timetable Reports</span>
+      </button>
+    </nav>
+
+    <!-- 4. MAIN CONTENT TWO-COLUMN GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN: CLASS TIMETABLE -->
+      <section class="section-card" aria-label="Class Timetable Section">
+        <!-- Header with Title & Create Button -->
+        <div class="card-header-clean">
+          <div class="title-with-icon">
+            <div class="title-icon-box blue">
+              <i class="fa-regular fa-calendar-days"></i>
+            </div>
+            <h3 id="tableCardTitle">Class Timetable</h3>
+          </div>
+          <button class="btn-primary" type="button" onclick="openModal('createTimetableModal')">
+            <i class="fa-solid fa-plus"></i>
+            <span>Create Timetable</span>
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <!-- Academic Year -->
+          <div class="filter-group">
+            <select class="filter-select" id="academicYearSelect" onchange="filterTimetable()">
+              <option value="2026-2027">📅 2026 – 2027</option>
+              <option value="2025-2026">📅 2025 – 2026</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+
+          <!-- Class -->
+          <div class="filter-group">
+            <select class="filter-select" id="classSelect" onchange="filterTimetable()">
+              <option value="10">Class 10</option>
+              <option value="9">Class 9</option>
+              <option value="8">Class 8</option>
+              <option value="7">Class 7</option>
+              <option value="6">Class 6</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+
+          <!-- Section -->
+          <div class="filter-group">
+            <select class="filter-select" id="sectionSelect" onchange="filterTimetable()">
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+              <option value="C">Section C</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+
+          <!-- Days -->
+          <div class="filter-group">
+            <select class="filter-select" id="daysSelect" onchange="filterTimetable()">
+              <option value="all">Days: All Days</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+
+          <!-- Search Box -->
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input 
+              type="text" 
+              class="search-input" 
+              id="timetableSearch" 
+              placeholder="Search subject or teacher..." 
+              oninput="searchTimetable()"
+            >
+          </div>
+        </div>
+
+        <!-- Desktop Timetable Table -->
+        <div class="table-wrapper desktop-table-wrap">
+          <table class="timetable-table" id="timetableGrid">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row 1: 08:00 - 09:00 AM -->
+              <tr>
+                <td class="time-cell">08:00 – 09:00 AM</td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '08:00 – 09:00 AM', 'Room 101', 'Monday')">Maths</span></td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '08:00 – 09:00 AM', 'Physics Lab', 'Tuesday')">Science</span></td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '08:00 – 09:00 AM', 'Room 101', 'Wednesday')">Maths</span></td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '08:00 – 09:00 AM', 'Room 101', 'Thursday')">English</span></td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '08:00 – 09:00 AM', 'Room 101', 'Friday')">Maths</span></td>
+                <td><span class="subject-pill computer" onclick="showSlotDetails('Computer', 'Mr. S. Mishra', '08:00 – 09:00 AM', 'Computer Lab 1', 'Saturday')">Computer</span></td>
+              </tr>
+
+              <!-- Row 2: 09:00 - 10:00 AM -->
+              <tr>
+                <td class="time-cell">09:00 – 10:00 AM</td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '09:00 – 10:00 AM', 'Room 101', 'Monday')">English</span></td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '09:00 – 10:00 AM', 'Room 101', 'Tuesday')">Maths</span></td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '09:00 – 10:00 AM', 'Biology Lab', 'Wednesday')">Science</span></td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '09:00 – 10:00 AM', 'Room 101', 'Thursday')">Maths</span></td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '09:00 – 10:00 AM', 'Chemistry Lab', 'Friday')">Science</span></td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '09:00 – 10:00 AM', 'Room 101', 'Saturday')">English</span></td>
+              </tr>
+
+              <!-- Row 3: 10:00 - 11:00 AM -->
+              <tr>
+                <td class="time-cell">10:00 – 11:00 AM</td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '10:00 – 11:00 AM', 'Room 101', 'Monday')">Science</span></td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '10:00 – 11:00 AM', 'Room 101', 'Tuesday')">English</span></td>
+                <td><span class="subject-pill computer" onclick="showSlotDetails('Computer', 'Mr. S. Mishra', '10:00 – 11:00 AM', 'Computer Lab 2', 'Wednesday')">Computer</span></td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '10:00 – 11:00 AM', 'Room 101', 'Thursday')">Science</span></td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '10:00 – 11:00 AM', 'Room 101', 'Friday')">English</span></td>
+                <td><span class="subject-pill maths" onclick="showSlotDetails('Maths', 'Mr. R. Kumar', '10:00 – 11:00 AM', 'Room 101', 'Saturday')">Maths</span></td>
+              </tr>
+
+              <!-- Row 4: Short Break -->
+              <tr class="break-row">
+                <td class="time-cell" style="background:#f1f5f9; color:#0369a1;">11:00 – 11:20 AM</td>
+                <td colspan="6" class="break-cell">
+                  <div class="break-pill">
+                    <i class="fa-solid fa-mug-saucer"></i>
+                    <span>Short Break</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5: 11:20 - 12:20 PM -->
+              <tr>
+                <td class="time-cell">11:20 – 12:20 PM</td>
+                <td><span class="subject-pill social" onclick="showSlotDetails('Social Studies', 'Mr. D. Nayak', '11:20 – 12:20 PM', 'Room 101', 'Monday')">Social Studies</span></td>
+                <td><span class="subject-pill computer" onclick="showSlotDetails('Computer', 'Mr. S. Mishra', '11:20 – 12:20 PM', 'Computer Lab 1', 'Tuesday')">Computer</span></td>
+                <td><span class="subject-pill english" onclick="showSlotDetails('English', 'Ms. A. Behera', '11:20 – 12:20 PM', 'Room 101', 'Wednesday')">English</span></td>
+                <td><span class="subject-pill social" onclick="showSlotDetails('Social Studies', 'Mr. D. Nayak', '11:20 – 12:20 PM', 'Room 101', 'Thursday')">Social Studies</span></td>
+                <td><span class="subject-pill computer" onclick="showSlotDetails('Computer', 'Mr. S. Mishra', '11:20 – 12:20 PM', 'Computer Lab 2', 'Friday')">Computer</span></td>
+                <td><span class="subject-pill science" onclick="showSlotDetails('Science', 'Ms. P. Das', '11:20 – 12:20 PM', 'Physics Lab', 'Saturday')">Science</span></td>
+              </tr>
+
+              <!-- Row 6: 12:20 - 01:20 PM -->
+              <tr>
+                <td class="time-cell">12:20 – 01:20 PM</td>
+                <td><span class="subject-pill hindi" onclick="showSlotDetails('Hindi', 'Mr. B. Sharma', '12:20 – 01:20 PM', 'Room 101', 'Monday')">Hindi</span></td>
+                <td><span class="subject-pill social" onclick="showSlotDetails('Social Studies', 'Mr. D. Nayak', '12:20 – 01:20 PM', 'Room 101', 'Tuesday')">Social Studies</span></td>
+                <td><span class="subject-pill hindi" onclick="showSlotDetails('Hindi', 'Mr. B. Sharma', '12:20 – 01:20 PM', 'Room 101', 'Wednesday')">Hindi</span></td>
+                <td><span class="subject-pill computer" onclick="showSlotDetails('Computer', 'Mr. S. Mishra', '12:20 – 01:20 PM', 'Computer Lab 1', 'Thursday')">Computer</span></td>
+                <td><span class="subject-pill hindi" onclick="showSlotDetails('Hindi', 'Mr. B. Sharma', '12:20 – 01:20 PM', 'Room 101', 'Friday')">Hindi</span></td>
+                <td><span class="subject-pill social" onclick="showSlotDetails('Social Studies', 'Mr. D. Nayak', '12:20 – 01:20 PM', 'Room 101', 'Saturday')">Social Studies</span></td>
+              </tr>
+
+              <!-- Row 7: 01:20 - 02:20 PM -->
+              <tr>
+                <td class="time-cell">01:20 – 02:20 PM</td>
+                <td><span class="subject-pill pe" onclick="showSlotDetails('Physical Edu.', 'Coach S. Rout', '01:20 – 02:20 PM', 'School Playground', 'Monday')">Physical Edu.</span></td>
+                <td><span class="subject-pill art" onclick="showSlotDetails('Art & Craft', 'Ms. T. Mohanty', '01:20 – 02:20 PM', 'Art Room 204', 'Tuesday')">Art & Craft</span></td>
+                <td><span class="subject-pill pe" onclick="showSlotDetails('Physical Edu.', 'Coach S. Rout', '01:20 – 02:20 PM', 'School Playground', 'Wednesday')">Physical Edu.</span></td>
+                <td><span class="subject-pill art" onclick="showSlotDetails('Art & Craft', 'Ms. T. Mohanty', '01:20 – 02:20 PM', 'Art Room 204', 'Thursday')">Art & Craft</span></td>
+                <td><span class="subject-pill pe" onclick="showSlotDetails('Physical Edu.', 'Coach S. Rout', '01:20 – 02:20 PM', 'School Playground', 'Friday')">Physical Edu.</span></td>
+                <td><span class="subject-pill activity" onclick="showSlotDetails('Activity', 'Club Coordinators', '01:20 – 02:20 PM', 'Auditorium Hall', 'Saturday')">Activity</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Timetable View (Strictly Zero Horizontal Scrollbar) -->
+        <div class="mobile-timetable-wrap">
+          <div class="day-selector-pills">
+            <button class="day-pill-btn active" onclick="switchMobileDay('Monday', this)">Mon</button>
+            <button class="day-pill-btn" onclick="switchMobileDay('Tuesday', this)">Tue</button>
+            <button class="day-pill-btn" onclick="switchMobileDay('Wednesday', this)">Wed</button>
+            <button class="day-pill-btn" onclick="switchMobileDay('Thursday', this)">Thu</button>
+            <button class="day-pill-btn" onclick="switchMobileDay('Friday', this)">Fri</button>
+            <button class="day-pill-btn" onclick="switchMobileDay('Saturday', this)">Sat</button>
+          </div>
+
+          <div class="mobile-period-cards" id="mobileCardsList">
+            <!-- Rendered by JavaScript dynamically based on selected day -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: SIDEBAR (Today's Schedule + Quick Actions) -->
+      <aside class="sidebar-column">
+
+        <!-- Card 1: Today's Schedule -->
+        <div class="section-card" aria-label="Today's Schedule Card">
+          <div class="card-header-clean">
+            <div class="title-with-icon">
+              <div class="title-icon-box blue">
+                <i class="fa-regular fa-calendar-check"></i>
+              </div>
+              <h3>Today's Schedule</h3>
+            </div>
+            <select class="schedule-date-select" id="todayDateSelect" onchange="showToast('Viewing schedule for ' + this.value)">
+              <option value="Wed, 19 Nov 2026">Wed, 19 Nov 2026</option>
+              <option value="Thu, 20 Nov 2026">Thu, 20 Nov 2026</option>
+              <option value="Fri, 21 Nov 2026">Fri, 21 Nov 2026</option>
+            </select>
+          </div>
+
+          <div class="schedule-list">
+            <!-- Item 1 -->
+            <div class="schedule-item">
+              <div class="sched-time-wrap">
+                <i class="fa-regular fa-clock"></i>
+                <span>08:00 – 09:00 AM</span>
+              </div>
+              <div class="sched-subject-wrap">
+                <span class="subject-pill maths">Maths</span>
+              </div>
+              <span class="sched-teacher-name">Mr. R. Kumar</span>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="schedule-item">
+              <div class="sched-time-wrap">
+                <i class="fa-regular fa-clock"></i>
+                <span>09:00 – 10:00 AM</span>
+              </div>
+              <div class="sched-subject-wrap">
+                <span class="subject-pill science">Science</span>
+              </div>
+              <span class="sched-teacher-name">Ms. P. Das</span>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="schedule-item">
+              <div class="sched-time-wrap">
+                <i class="fa-regular fa-clock"></i>
+                <span>10:00 – 11:00 AM</span>
+              </div>
+              <div class="sched-subject-wrap">
+                <span class="subject-pill computer">Computer</span>
+              </div>
+              <span class="sched-teacher-name">Mr. S. Mishra</span>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="schedule-item">
+              <div class="sched-time-wrap">
+                <i class="fa-regular fa-clock"></i>
+                <span>11:20 – 12:20 PM</span>
+              </div>
+              <div class="sched-subject-wrap">
+                <span class="subject-pill english">English</span>
+              </div>
+              <span class="sched-teacher-name">Ms. A. Behera</span>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="schedule-item">
+              <div class="sched-time-wrap">
+                <i class="fa-regular fa-clock"></i>
+                <span>12:20 – 01:20 PM</span>
+              </div>
+              <div class="sched-subject-wrap">
+                <span class="subject-pill social">Social Studies</span>
+              </div>
+              <span class="sched-teacher-name">Mr. D. Nayak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Quick Actions -->
+        <div class="section-card" aria-label="Quick Actions Card">
+          <div class="card-header-clean">
+            <div class="title-with-icon">
+              <i class="fa-solid fa-bolt" style="color:var(--primary); font-size:18px;"></i>
+              <h3>Quick Actions</h3>
+            </div>
+          </div>
+
+          <div class="quick-actions-grid">
+            <!-- Action 1: Create Timetable -->
+            <button class="qa-btn green" type="button" onclick="openModal('createTimetableModal')">
+              <div class="qa-icon-wrap">
+                <i class="fa-regular fa-calendar-plus"></i>
+              </div>
+              <div class="qa-text-wrap">
+                <span class="qa-title">Create Timetable</span>
+              </div>
+            </button>
+
+            <!-- Action 2: Update Schedule -->
+            <button class="qa-btn blue" type="button" onclick="openModal('updateScheduleModal')">
+              <div class="qa-icon-wrap">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </div>
+              <div class="qa-text-wrap">
+                <span class="qa-title">Update Schedule</span>
+              </div>
+            </button>
+
+            <!-- Action 3: Copy Timetable -->
+            <button class="qa-btn purple" type="button" onclick="openModal('copyTimetableModal')">
+              <div class="qa-icon-wrap">
+                <i class="fa-regular fa-clone"></i>
+              </div>
+              <div class="qa-text-wrap">
+                <span class="qa-title">Copy Timetable</span>
+              </div>
+            </button>
+
+            <!-- Action 4: Print Timetable -->
+            <button class="qa-btn amber" type="button" onclick="window.print()">
+              <div class="qa-icon-wrap">
+                <i class="fa-solid fa-print"></i>
+              </div>
+              <div class="qa-text-wrap">
+                <span class="qa-title">Print Timetable</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       MODALS
+       ======================================================== -->
+
+  <!-- 1. CREATE TIMETABLE MODAL -->
+  <div class="modal-overlay" id="createTimetableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="title-icon-box blue">
+            <i class="fa-regular fa-calendar-plus"></i>
+          </div>
+          <h3 class="modal-title">Create New Timetable Entry</h3>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('createTimetableModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="createTimetableForm" onsubmit="handleCreateTimetable(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Academic Year</label>
+              <select class="form-select" required>
+                <option value="2026-2027">2026 – 2027</option>
+                <option value="2025-2026">2025 – 2026</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Day of Week</label>
+              <select class="form-select" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Class</label>
+              <select class="form-select" required>
+                <option value="10">Class 10</option>
+                <option value="9">Class 9</option>
+                <option value="8">Class 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Section</label>
+              <select class="form-select" required>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Time Slot</label>
+            <select class="form-select" required>
+              <option value="08:00 - 09:00 AM">08:00 – 09:00 AM (Period 1)</option>
+              <option value="09:00 - 10:00 AM">09:00 – 10:00 AM (Period 2)</option>
+              <option value="10:00 - 11:00 AM">10:00 – 11:00 AM (Period 3)</option>
+              <option value="11:20 - 12:20 PM">11:20 – 12:20 PM (Period 4)</option>
+              <option value="12:20 - 01:20 PM">12:20 – 01:20 PM (Period 5)</option>
+              <option value="01:20 - 02:20 PM">01:20 – 02:20 PM (Period 6)</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-select" required>
+                <option value="Maths">Mathematics</option>
+                <option value="Science">Science (Physics/Bio)</option>
+                <option value="English">English</option>
+                <option value="Computer">Computer Science</option>
+                <option value="Social Studies">Social Studies</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Physical Edu.">Physical Education</option>
+                <option value="Art & Craft">Art & Craft</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Assigned Teacher</label>
+              <select class="form-select" required>
+                <option value="Mr. R. Kumar">Mr. R. Kumar (Maths)</option>
+                <option value="Ms. P. Das">Ms. P. Das (Science)</option>
+                <option value="Ms. A. Behera">Ms. A. Behera (English)</option>
+                <option value="Mr. S. Mishra">Mr. S. Mishra (Computer)</option>
+                <option value="Mr. D. Nayak">Mr. D. Nayak (Social)</option>
+                <option value="Mr. B. Sharma">Mr. B. Sharma (Hindi)</option>
+                <option value="Coach S. Rout">Coach S. Rout (PE)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Room / Lab Allocation</label>
+            <input type="text" class="form-input" placeholder="e.g. Room 101, Computer Lab 1, Physics Lab" required value="Room 101">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('createTimetableModal')">Cancel</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-check"></i>
+            <span>Save Timetable Slot</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. UPDATE SCHEDULE MODAL -->
+  <div class="modal-overlay" id="updateScheduleModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="title-icon-box blue">
+            <i class="fa-regular fa-pen-to-square"></i>
+          </div>
+          <h3 class="modal-title">Update Schedule</h3>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('updateScheduleModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size:13px; color:#64748b;">
+          Adjust period timings, recess breaks, or swap subject slots for the selected class.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">Select Target Class</label>
+          <select class="form-select">
+            <option>Class 10 - Section A</option>
+            <option>Class 10 - Section B</option>
+            <option>Class 9 - Section A</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Current Slot to Replace</label>
+            <select class="form-select">
+              <option>Monday 08:00 AM - Maths (Mr. R. Kumar)</option>
+              <option>Tuesday 09:00 AM - Maths (Mr. R. Kumar)</option>
+              <option>Wednesday 10:00 AM - Computer (Mr. S. Mishra)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Replacement Subject</label>
+            <select class="form-select">
+              <option>Science (Ms. P. Das)</option>
+              <option>English (Ms. A. Behera)</option>
+              <option>Social Studies (Mr. D. Nayak)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Effective From Date</label>
+          <input type="date" class="form-input" value="2026-11-20">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('updateScheduleModal')">Cancel</button>
+        <button type="button" class="btn-primary" onclick="closeModal('updateScheduleModal'); showToast('Schedule updated successfully!')">
+          <i class="fa-solid fa-check"></i>
+          <span>Save Updates</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. COPY TIMETABLE MODAL -->
+  <div class="modal-overlay" id="copyTimetableModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="title-icon-box purple">
+            <i class="fa-regular fa-clone"></i>
+          </div>
+          <h3 class="modal-title">Copy Timetable</h3>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('copyTimetableModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size:13px; color:#64748b;">
+          Duplicate the timetable structure from one class section to another quickly to save time.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">Source Class &amp; Section</label>
+          <select class="form-select">
+            <option>Class 10 - Section A (Full 6 Days)</option>
+            <option>Class 9 - Section A</option>
+            <option>Class 8 - Section A</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Destination Class &amp; Section</label>
+          <select class="form-select">
+            <option>Class 10 - Section B</option>
+            <option>Class 10 - Section C</option>
+            <option>Class 9 - Section B</option>
+          </select>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2eaf4; padding:12px; border-radius:10px; font-size:12.5px; color:#334155;">
+          <i class="fa-solid fa-circle-info" style="color:var(--primary); margin-right:6px;"></i>
+          Teacher conflicts will be automatically checked and flagged if the destination shares common instructors.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('copyTimetableModal')">Cancel</button>
+        <button type="button" class="btn-primary" style="background:#8b5cf6;" onclick="closeModal('copyTimetableModal'); showToast('Timetable copied to Class 10-B!')">
+          <i class="fa-solid fa-clone"></i>
+          <span>Copy Structure</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SLOT DETAILS MODAL -->
+  <div class="modal-overlay" id="slotDetailModal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="title-icon-box blue">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="modal-title" id="mSlotSubject">Maths Details</h3>
+        </div>
+        <button class="modal-close-btn" type="button" onclick="closeModal('slotDetailModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="mSlotContent">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('slotDetailModal')">Close</button>
+        <button type="button" class="btn-primary" onclick="closeModal('slotDetailModal'); openModal('updateScheduleModal');">
+          <i class="fa-solid fa-pen"></i>
+          <span>Edit Slot</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC & INTERACTIONS
+       ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // Mobile Day-Wise Timetable Data
+    // ----------------------------------------------------
+    const weeklyScheduleData = {
+      Monday: [
+        { time: "08:00 – 09:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "09:00 – 10:00 AM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "10:00 – 11:00 AM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Room 101" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "Social Studies", type: "social", teacher: "Mr. D. Nayak", room: "Room 101" },
+        { time: "12:20 – 01:20 PM", subject: "Hindi", type: "hindi", teacher: "Mr. B. Sharma", room: "Room 101" },
+        { time: "01:20 – 02:20 PM", subject: "Physical Edu.", type: "pe", teacher: "Coach S. Rout", room: "Playground" }
+      ],
+      Tuesday: [
+        { time: "08:00 – 09:00 AM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Physics Lab" },
+        { time: "09:00 – 10:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "10:00 – 11:00 AM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "Computer", type: "computer", teacher: "Mr. S. Mishra", room: "Computer Lab 1" },
+        { time: "12:20 – 01:20 PM", subject: "Social Studies", type: "social", teacher: "Mr. D. Nayak", room: "Room 101" },
+        { time: "01:20 – 02:20 PM", subject: "Art & Craft", type: "art", teacher: "Ms. T. Mohanty", room: "Art Room 204" }
+      ],
+      Wednesday: [
+        { time: "08:00 – 09:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "09:00 – 10:00 AM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Biology Lab" },
+        { time: "10:00 – 11:00 AM", subject: "Computer", type: "computer", teacher: "Mr. S. Mishra", room: "Computer Lab 2" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "12:20 – 01:20 PM", subject: "Hindi", type: "hindi", teacher: "Mr. B. Sharma", room: "Room 101" },
+        { time: "01:20 – 02:20 PM", subject: "Physical Edu.", type: "pe", teacher: "Coach S. Rout", room: "Playground" }
+      ],
+      Thursday: [
+        { time: "08:00 – 09:00 AM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "09:00 – 10:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "10:00 – 11:00 AM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Room 101" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "Social Studies", type: "social", teacher: "Mr. D. Nayak", room: "Room 101" },
+        { time: "12:20 – 01:20 PM", subject: "Computer", type: "computer", teacher: "Mr. S. Mishra", room: "Computer Lab 1" },
+        { time: "01:20 – 02:20 PM", subject: "Art & Craft", type: "art", teacher: "Ms. T. Mohanty", room: "Art Room 204" }
+      ],
+      Friday: [
+        { time: "08:00 – 09:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "09:00 – 10:00 AM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Chemistry Lab" },
+        { time: "10:00 – 11:00 AM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "Computer", type: "computer", teacher: "Mr. S. Mishra", room: "Computer Lab 2" },
+        { time: "12:20 – 01:20 PM", subject: "Hindi", type: "hindi", teacher: "Mr. B. Sharma", room: "Room 101" },
+        { time: "01:20 – 02:20 PM", subject: "Physical Edu.", type: "pe", teacher: "Coach S. Rout", room: "Playground" }
+      ],
+      Saturday: [
+        { time: "08:00 – 09:00 AM", subject: "Computer", type: "computer", teacher: "Mr. S. Mishra", room: "Computer Lab 1" },
+        { time: "09:00 – 10:00 AM", subject: "English", type: "english", teacher: "Ms. A. Behera", room: "Room 101" },
+        { time: "10:00 – 11:00 AM", subject: "Maths", type: "maths", teacher: "Mr. R. Kumar", room: "Room 101" },
+        { time: "11:00 – 11:20 AM", subject: "Short Break", type: "break", teacher: "All Students", room: "Cafeteria" },
+        { time: "11:20 – 12:20 PM", subject: "Science", type: "science", teacher: "Ms. P. Das", room: "Physics Lab" },
+        { time: "12:20 – 01:20 PM", subject: "Social Studies", type: "social", teacher: "Mr. D. Nayak", room: "Room 101" },
+        { time: "01:20 – 02:20 PM", subject: "Activity", type: "activity", teacher: "Club Coordinators", room: "Auditorium" }
+      ]
+    };
+
+    // Render Mobile Cards for a given day
+    function renderMobileCards(day) {
+      const container = document.getElementById('mobileCardsList');
+      if (!container) return;
+
+      const periods = weeklyScheduleData[day] || [];
+      container.innerHTML = periods.map(p => {
+        if (p.type === 'break') {
+          return `
+            <div class="mobile-period-card" style="background:#f1f5f9; justify-content:center; text-align:center;">
+              <span class="break-pill"><i class="fa-solid fa-mug-saucer"></i> ${p.time} — ${p.subject}</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="mobile-period-card">
+            <div class="mpc-left">
+              <span class="mpc-time"><i class="fa-regular fa-clock"></i> ${p.time}</span>
+              <span class="mpc-teacher">${p.teacher}</span>
+              <span class="mpc-room"><i class="fa-solid fa-location-dot"></i> ${p.room}</span>
+            </div>
+            <div>
+              <span class="subject-pill ${p.type}" onclick="showSlotDetails('${p.subject}', '${p.teacher}', '${p.time}', '${p.room}', '${day}')">
+                ${p.subject}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Switch Day in Mobile View
+    function switchMobileDay(day, btn) {
+      document.querySelectorAll('.day-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMobileCards(day);
+    }
+
+    // Switch Sub-tabs
+    function switchSubTab(key) {
+      const map = {
+        class: { id: 'tabClass', title: 'Class Timetable' },
+        teacher: { id: 'tabTeacher', title: 'Teacher Timetable' },
+        subject: { id: 'tabSubject', title: 'Subject Allocation' },
+        room: { id: 'tabRoom', title: 'Room Allocation' },
+        reports: { id: 'tabReports', title: 'Timetable Reports' }
+      };
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeObj = map[key];
+      if (activeObj) {
+        const btn = document.getElementById(activeObj.id);
+        if (btn) btn.classList.add('active');
+        const heading = document.getElementById('tableCardTitle');
+        if (heading) heading.textContent = activeObj.title;
+        showToast(`Viewing ${activeObj.title}`);
+      }
+    }
+
+    // Show Slot Details in Modal
+    function showSlotDetails(subject, teacher, time, room, day) {
+      const titleElem = document.getElementById('mSlotSubject');
+      const bodyElem = document.getElementById('mSlotContent');
+      if (titleElem) titleElem.textContent = `${subject} – Slot Details`;
+      if (bodyElem) {
+        bodyElem.innerHTML = `
+          <div style="background:#f8fafc; border:1px solid #e2eaf4; padding:16px; border-radius:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; color:#64748b; font-weight:600;">Day: <strong>${day}</strong></span>
+              <span style="font-size:12px; color:#1d72f2; font-weight:700;"><i class="fa-regular fa-clock"></i> ${time}</span>
+            </div>
+            <div style="font-size:16px; font-weight:800; color:#0b1f3b;">${subject}</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;">
+              <div style="background:#ffffff; border:1px solid #e2e8f0; padding:10px; border-radius:8px;">
+                <span style="font-size:11px; color:#64748b; font-weight:600;">Assigned Teacher</span>
+                <div style="font-size:13px; font-weight:750; color:#0f172a; margin-top:2px;">${teacher}</div>
+              </div>
+              <div style="background:#ffffff; border:1px solid #e2e8f0; padding:10px; border-radius:8px;">
+                <span style="font-size:11px; color:#64748b; font-weight:600;">Room Allocation</span>
+                <div style="font-size:13px; font-weight:750; color:#0f172a; margin-top:2px;">${room}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      openModal('slotDetailModal');
+    }
+
+    // Filter Timetable (Class / Section / Day)
+    function filterTimetable() {
+      const cls = document.getElementById('classSelect').value;
+      const sec = document.getElementById('sectionSelect').value;
+      const day = document.getElementById('daysSelect').value;
+
+      showToast(`Showing Timetable for Class ${cls}-${sec}` + (day !== 'all' ? ` (${day})` : ''));
+      
+      // Update heading
+      const heading = document.getElementById('tableCardTitle');
+      if (heading) heading.textContent = `Class ${cls}-${sec} Timetable`;
+
+      // Highlight corresponding column if day selected
+      const table = document.getElementById('timetableGrid');
+      if (table && day !== 'all') {
+        const dayIdx = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].indexOf(day);
+        if (dayIdx >= 0) {
+          table.querySelectorAll('tbody td').forEach(td => td.style.opacity = '1');
+          table.querySelectorAll('tbody tr').forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length > dayIdx + 1) {
+              cells.forEach((c, idx) => {
+                if (idx > 0 && idx !== dayIdx + 1 && !row.classList.contains('break-row')) {
+                  c.style.opacity = '0.35';
+                } else {
+                  c.style.opacity = '1';
+                }
+              });
+            }
+          });
+        }
+      } else if (table) {
+        table.querySelectorAll('tbody td').forEach(td => td.style.opacity = '1');
+      }
+    }
+
+    // Search Timetable
+    function searchTimetable() {
+      const q = document.getElementById('timetableSearch').value.toLowerCase().trim();
+      const pills = document.querySelectorAll('.timetable-table .subject-pill');
+
+      pills.forEach(pill => {
+        const text = pill.textContent.toLowerCase();
+        if (!q) {
+          pill.style.opacity = '1';
+          pill.style.outline = 'none';
+        } else if (text.includes(q)) {
+          pill.style.opacity = '1';
+          pill.style.outline = '2px solid var(--primary)';
+        } else {
+          pill.style.opacity = '0.25';
+          pill.style.outline = 'none';
+        }
+      });
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('active');
+    }
+
+    // Handle create timetable form
+    function handleCreateTimetable(e) {
+      e.preventDefault();
+      closeModal('createTimetableModal');
+      showToast('New timetable slot saved and published successfully!');
+    }
+
+    // Toast Notification helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      if (!toast) return;
+
+      if (text) text.textContent = msg;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Header panels toggle
+    function toggleNotificationPanel() {
+      const notif = document.getElementById('notifPanel');
+      const user = document.getElementById('userDropdown');
+      if (user) user.classList.remove('active');
+      if (notif) notif.classList.toggle('active');
+    }
+
+    function toggleUserDropdown() {
+      const user = document.getElementById('userDropdown');
+      const notif = document.getElementById('notifPanel');
+      if (notif) notif.classList.remove('active');
+      if (user) user.classList.toggle('active');
+    }
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('topNavTabs');
+      if (nav) nav.classList.toggle('show');
+    }
+
+    function confirmLogout() {
+      if (confirm('Are you sure you want to log out from Super Admin?')) {
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      const notifPanel = document.getElementById('notifPanel');
+      const notifBtn = document.getElementById('notifBtn');
+      const userDropdown = document.getElementById('userDropdown');
+      const userProfileBtn = document.getElementById('userProfileBtn');
+
+      if (notifPanel && notifBtn && !notifPanel.contains(e.target) && !notifBtn.contains(e.target)) {
+        notifPanel.classList.remove('active');
+      }
+
+      if (userDropdown && userProfileBtn && !userDropdown.contains(e.target) && !userProfileBtn.contains(e.target)) {
+        userDropdown.classList.remove('active');
+      }
+    });
+
+    // Initialize Mobile Day Cards
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMobileCards('Monday');
+    });
+  </script>
+</body>
+
+</html>

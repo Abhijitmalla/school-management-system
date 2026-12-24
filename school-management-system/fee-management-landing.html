@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees Management | School Management System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1d72f2;
+      --primary-hover: #1562d4;
+      --primary-light: #eef5ff;
+      --primary-gradient: linear-gradient(135deg, #1d72f2 0%, #0095ff 100%);
+      --navy: #0b1f3b;
+      --navy-dark: #07152b;
+      --table-header: #0b3b82;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2eaf4;
+      --card-border: #e6edf5;
+      --bg-body: #f4f7fb;
+      --card-bg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #f97316;
+      --warning-bg: #ffedd5;
+      --warning-border: #fed7aa;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-border: #fde68a;
+      --purple: #8b5cf6;
+      --purple-bg: #faf5ff;
+      --purple-border: #e9d5ff;
+      --shadow-xs: 0 1px 3px rgba(18, 43, 73, 0.04);
+      --shadow-sm: 0 2px 8px rgba(18, 43, 73, 0.04);
+      --shadow-md: 0 4px 18px rgba(18, 43, 73, 0.06);
+      --shadow-lg: 0 10px 30px rgba(18, 43, 73, 0.1);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      padding-top: 68px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Wrap helper matching index.html */
+    .wrap {
+      width: min(1400px, calc(100% - 64px));
+      margin: auto;
+    }
+
+    /* ========================================================
+       TOP HEADER (Exact match to index.html)
+       ======================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 68px;
+      background: #ffffffed;
+      border-bottom: 1px solid #e7eef7;
+      z-index: 950;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .header.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: #101b50;
+      font-size: 16px;
+      line-height: 1.05;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #101a3b;
+      text-decoration: none;
+      transition: 0.2s;
+      font-family: "Segoe UI", Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .links a:hover,
+    .links a.active {
+      background: #eaf3ff;
+      color: #075cc3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-actions .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      border: 1px solid #0862ce;
+      background: #0862ce;
+      color: #fff;
+      font-weight: 750;
+      font-size: 13px;
+      box-shadow: 0 3px 8px #0058b51c;
+      transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .nav-actions .btn:hover {
+      background: #004fae;
+      transform: translateY(-1px);
+    }
+
+    .nav-actions .btn.outline {
+      background: white;
+      color: #075cc3;
+      border: 1px solid #0862ce;
+    }
+
+    .nav-actions .btn.outline:hover {
+      background: #eff6ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: #101b50;
+      font-size: 26px;
+      cursor: pointer;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ========================================================
+       TOP HERO BANNER (Full-width background image)
+       ======================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      background: #024b9e;
+    }
+
+    .hero-banner-img {
+      grid-area: 1 / 1;
+      align-self: start;
+      display: block;
+      width: 100%;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+      aspect-ratio: 2172 / 724;
+      object-fit: cover;
+    }
+
+    .banner-text-wrap {
+      grid-area: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      padding: 50px 0;
+    }
+
+    .banner-copy {
+      max-width: 580px;
+    }
+
+    .banner-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--navy);
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner-breadcrumb i {
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .banner-breadcrumb a {
+      color: #475569;
+      transition: color 0.15s;
+    }
+
+    .banner-breadcrumb a:hover {
+      color: var(--primary);
+    }
+
+    .banner-breadcrumb .sep {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .banner-breadcrumb .current {
+      color: var(--navy);
+      font-weight: 750;
+    }
+
+    .banner-title {
+      font-size: clamp(34px, 4.2vw, 48px);
+      font-weight: 850;
+      color: #ffffff;
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .banner-title .highlight {
+      color: #facc15;
+    }
+
+    .banner-desc {
+      font-size: 15.5px;
+      color: #dbeafe;
+      line-height: 1.5;
+      font-weight: 500;
+      max-width: 510px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .banner-bar {
+      width: 60px;
+      height: 4px;
+      background: #facc15;
+      border-radius: 2px;
+      margin-top: 14px;
+    }
+
+    /* ========================================================
+       MAIN CONTENT CONTAINER (Matches teacher-management-landing)
+       ======================================================== */
+    .main-content {
+      flex: 1;
+      padding: 36px 0 24px;
+      width: 100%;
+    }
+
+    .main-content .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       2. KPI METRIC STAT CARDS (4 in a row)
+       ======================================================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.blue {
+      background: #eaf2ff;
+      color: var(--primary);
+    }
+
+    .stat-icon-wrap.yellow {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .stat-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .stat-icon-wrap.red {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 850;
+      color: #0b1f3b;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.1px;
+    }
+
+    .stat-pct-pill.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .stat-pct-pill.red {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .stat-card-wave {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 90px;
+      height: 50px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    /* ========================================================
+       3. SUB-TABS NAVIGATION (Pills)
+       ======================================================== */
+    .subtabs-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subtabs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #e2eaf4;
+      background: #ffffff;
+      color: #475569;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+      user-select: none;
+      font-family: inherit;
+    }
+
+    .subtab-btn:hover {
+      color: var(--primary);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(29, 114, 242, 0.35);
+    }
+
+    .subtab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       4. TWO-COLUMN MAIN CONTENT GRID
+       ======================================================== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 24px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* ========================================================
+       LEFT COLUMN: RECENT FEE COLLECTIONS CARD
+       ======================================================== */
+    .fee-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fee-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 170px;
+      height: 65px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 65' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C65,45 110,8 170,22 L170,0 Z' fill='%23e2efff' opacity='0.75'/%3E%3Cpath d='M35,0 C85,50 125,12 170,36 L170,0 Z' fill='%23c2ddff' opacity='0.55'/%3E%3C/svg%3E") no-repeat top right;
+      background-size: 170px 65px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fee-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .fee-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #eaf2ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-main-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    .view-all-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .view-all-link:hover {
+      color: var(--primary-hover);
+      transform: translateX(2px);
+    }
+
+    /* Filter Controls Wrap */
+    .filter-controls-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .filter-row-1 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .filter-select {
+      width: 100%;
+      appearance: none;
+      background: #ffffff;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 32px 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .date-filter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .date-filter-box i.fa-calendar-days {
+      color: #64748b;
+      font-size: 13.5px;
+    }
+
+    .date-filter-box:hover {
+      border-color: var(--primary);
+    }
+
+    .filter-row-2 {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #dce4ee;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    /* Table Wrapper & Table */
+    .table-wrapper {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .fee-table thead th {
+      background: var(--table-header);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 14px 16px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .fee-table tbody tr {
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s ease;
+    }
+
+    .fee-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .fee-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .fee-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #1e293b;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .table-index {
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+    }
+
+    .table-adm {
+      font-weight: 700;
+      color: #0f172a;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #eef2f6;
+      flex-shrink: 0;
+    }
+
+    .student-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .table-class {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .table-type {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .amount-bold {
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .table-date {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 12.5px;
+    }
+
+    /* Status Badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.1px;
+    }
+
+    .status-pill.paid {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-pill.partial {
+      background: var(--amber-bg);
+      color: #b45309;
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-pill.pending {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Action View Button (with icon and text "View") */
+    .btn-action-view-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-action-view-text:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Cards View (Zero Scrollbar) */
+    .mobile-fee-cards {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .mobile-fee-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf4;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(18, 43, 73, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+    }
+
+    .mfc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mfc-student-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mfc-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #eef2f6;
+      flex-shrink: 0;
+    }
+
+    .mfc-student-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mfc-student-name {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: #0b1f3b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mfc-badges-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .mfc-adm-badge {
+      font-family: monospace;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .mfc-sep {
+      color: #cbd5e1;
+    }
+
+    .mfc-class-pill {
+      background: #eef6ff;
+      color: #1d72f2;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .mfc-middle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px dashed #f1f5f9;
+      border-bottom: 1px dashed #f1f5f9;
+      font-size: 12px;
+    }
+
+    .mfc-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      color: #334155;
+    }
+
+    .mfc-type-tag i {
+      color: #1d72f2;
+    }
+
+    .mfc-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mfc-amount-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mfc-amount-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .mfc-amount-val {
+      font-size: 15px;
+      font-weight: 850;
+      color: #0b1f3b;
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: SIDEBAR CARDS
+       ======================================================== */
+    .sidebar-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 170px;
+      height: 65px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 65' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C65,45 110,8 170,22 L170,0 Z' fill='%23e2efff' opacity='0.75'/%3E%3Cpath d='M35,0 C85,50 125,12 170,36 L170,0 Z' fill='%23c2ddff' opacity='0.55'/%3E%3C/svg%3E") no-repeat top right;
+      background-size: 170px 65px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .side-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-card-header i {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .side-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1f3b;
+      letter-spacing: -0.3px;
+    }
+
+    /* Card 1: Fee Collection Overview */
+    .overview-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .donut-chart-wrap {
+      position: relative;
+      width: 135px;
+      height: 135px;
+      flex-shrink: 0;
+    }
+
+    .donut-center-info {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct-text {
+      font-size: 20px;
+      font-weight: 850;
+      color: #0b1f3b;
+      line-height: 1.1;
+    }
+
+    .donut-sub-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .overview-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .overview-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .stat-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .circle-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .circle-dot.green { background: #16a34a; }
+    .circle-dot.red { background: #ef4444; }
+    .circle-dot.blue { background: #0095ff; }
+
+    .stat-amount-text {
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    /* Graphic Accent (3D Bars with upward arrow) */
+    .overview-bars-graphic {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 55px;
+      padding-top: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .chart-bar-item {
+      width: 10px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #38bdf8 0%, #1d72f2 100%);
+    }
+
+    /* Card 2: Quick Actions (3 Column Row matching mockup) */
+    .quick-actions-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .quick-action-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 18px 10px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-action-card.green {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .quick-action-card.green:hover {
+      background: #dcfce7;
+    }
+
+    .quick-action-card.blue {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .quick-action-card.blue:hover {
+      background: #dbeafe;
+    }
+
+    .quick-action-card.purple {
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+    }
+
+    .quick-action-card.purple:hover {
+      background: #f3e8ff;
+    }
+
+    .qa-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .qa-icon-wrap.green {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .qa-icon-wrap.blue {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .qa-icon-wrap.purple {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .qa-title {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: #0b1f3b;
+      line-height: 1.25;
+    }
+
+    /* ========================================================
+       FOOTER (Exact match to index.html)
+       ======================================================== */
+    .site-footer,
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color, #e2e8f0);
+      padding: 56px 0 28px;
+      color: #475569;
+      margin-top: 0;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.1fr 2.1fr;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      color: var(--navy, #0f172a);
+      text-decoration: none;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo svg {
+      width: 32px;
+      height: 32px;
+      color: var(--primary, #0d6efd);
+      flex-shrink: 0;
+    }
+
+    .footer-logo-text {
+      font-size: 14.5px;
+    }
+
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted, #64748b);
+      margin-bottom: 22px;
+      max-width: 290px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn.fb { background: #1877f2; }
+    .social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+    .social-btn.yt { background: #ff0000; }
+    .social-btn.li { background: #0a66c2; }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--navy, #0f172a);
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--text-muted, #64748b);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary, #0d6efd);
+      transform: translateX(2px);
+    }
+
+    .footer-col a .chevron {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .footer-newsletter p {
+      font-size: 13.5px;
+      color: var(--text-muted, #64748b);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      max-width: 300px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 310px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--primary, #0d6efd);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--text-dark, #1e293b);
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 44px;
+      height: 40px;
+      background: var(--primary, #0d6efd);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover {
+      background: #0b5ed7;
+    }
+
+    .newsletter-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color, #e2e8f0);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted, #64748b);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--text-muted, #64748b);
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--primary, #0d6efd);
+    }
+
+    .footer-bottom-links span {
+      color: #cbd5e1;
+    }
+
+    /* ========================================================
+       MODALS & TOAST STYLING
+       ======================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 59, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(11, 31, 59, 0.25);
+      position: relative;
+      animation: modalScale 0.2s ease;
+    }
+
+    @keyframes modalScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3b;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1.5px solid #dce4ee;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      color: #0f172a;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 114, 242, 0.12);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid #dce4ee;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0b1f3b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-box i {
+      color: #4ade80;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS (Zero Scrollbar on Mobile)
+       ======================================================== */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .links {
+        gap: 2px;
+      }
+
+      .links a {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 992px) {
+
+      .main-content {
+        padding: 28px 0 20px;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-row-1 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sidebar-cards {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .banner-text-wrap {
+        padding: 36px 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 60px;
+      }
+
+      .wrap {
+        width: calc(100% - 32px);
+        max-width: 100%;
+      }
+
+      .header {
+        height: 60px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 35px;
+        height: 35px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #f1f5fa;
+        color: #101b50;
+        font-size: 20px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        box-shadow: 0 16px 32px rgba(16, 27, 80, 0.14);
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 0 0 16px 16px;
+        border-bottom: 2px solid #dce8f5;
+        gap: 4px;
+        z-index: 1000;
+      }
+
+      .links.open {
+        display: flex;
+        animation: slideDownNav 0.22s ease-out;
+      }
+
+      @keyframes slideDownNav {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .links a {
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        color: #101a3b;
+      }
+
+      .links a:hover,
+      .links a.active {
+        background: #eef6ff;
+        color: #0862ce;
+      }
+
+      .nav-actions {
+        display: flex;
+        margin-left: auto;
+        gap: 8px;
+      }
+
+      .nav-actions .btn.outline {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 13px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+
+      .hero-banner {
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-banner-img {
+        aspect-ratio: auto;
+      }
+      .banner-text-wrap {
+        padding: 24px 0 28px;
+      }
+      .banner-title {
+        font-size: clamp(26px, 7vw, 36px);
+      }
+      .banner-desc {
+        font-size: 14px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .stat-card {
+        min-width: 0;
+        padding: 14px 12px;
+        border-radius: 16px;
+        gap: 8px;
+      }
+      .stat-main {
+        min-width: 0;
+        flex: 1;
+        gap: 8px;
+      }
+      .stat-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        font-size: 18px;
+      }
+      .stat-info {
+        min-width: 0;
+      }
+      .stat-number {
+        font-size: clamp(15px, 4vw, 20px);
+        overflow-wrap: anywhere;
+      }
+      .stat-title {
+        font-size: 11.5px;
+        line-height: 1.2;
+      }
+      .stat-title-row {
+        flex-wrap: wrap;
+        gap: 4px 6px;
+      }
+      .stat-pct-pill {
+        padding: 3px 7px;
+        font-size: 10px;
+      }
+      .subtabs-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        overflow: visible;
+        padding: 0;
+      }
+      .subtab-btn {
+        min-width: 0;
+        flex-shrink: 1;
+        justify-content: center;
+        padding: 10px 8px;
+        font-size: 12.5px;
+        border-radius: 12px;
+        line-height: 1.25;
+        white-space: normal;
+        text-align: center;
+      }
+      .subtab-btn:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .fee-card {
+        padding: 18px 14px;
+        border-radius: 20px;
+      }
+      .filter-row-1 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      /* STRICTLY ZERO HORIZONTAL SCROLLBAR IN TABLE */
+      .table-wrapper {
+        border: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+      }
+      .desktop-table {
+        display: none !important;
+      }
+      .mobile-fee-cards {
+        display: flex !important;
+      }
+
+      .quick-actions-3col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .quick-action-card {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+        padding: 12px 16px;
+        gap: 14px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .main-content {
+        padding: 24px 0 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats-row {
+        gap: 8px;
+      }
+      .stat-card {
+        padding: 12px 9px;
+        gap: 6px;
+      }
+      .stat-main {
+        gap: 6px;
+      }
+      .stat-icon-wrap {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 15px;
+      }
+      .stat-number {
+        font-size: clamp(14px, 4.2vw, 17px);
+        letter-spacing: -0.4px;
+      }
+      .stat-title {
+        font-size: 10px;
+      }
+      .stat-pct-pill {
+        padding: 3px 6px;
+        font-size: 9px;
+      }
+      .subtab-btn {
+        padding: 9px 6px;
+        font-size: 11.5px;
+      }
+      .filter-row-1 {
+        grid-template-columns: 1fr;
+      }
+    }
+      @media (max-width: 480px) {
+      .brand span {
+        font-size: 11.5px;
+      }
+
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav-actions .btn {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       TOP HEADER (Exact match to index.html)
+       ======================================================== -->
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="School Management System home"><svg viewBox="0 0 48 48" fill="none"
+          aria-hidden="true">
+          <path d="M24 3 4 12l20 9 20-9L24 3Z" fill="#101b50" />
+          <path d="M9 17v13l15 8 15-8V17l-15 8-15-8Z" fill="#0b68cf" />
+          <path d="M15 28v9l9 5 9-5v-9l-9 5-9-5Z" fill="#d9ecff" />
+          <path d="M42 13v15" stroke="#101b50" stroke-width="2" />
+        </svg><span>School Management<br />System</span></a>
+      <nav class="links" id="site-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about-us.html">About</a><a href="./features.html">Features</a><a
+          href="benifit.html">Benefits</a>
+        <a class="active" href="./module.html">Modules</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="./pricing.html">Pricing</a><a href="contact-us.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn outline" href="admin/login.html">♟ &nbsp;Login</a><a class="btn" href="contact-us.html">Get Started</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       TOP HERO BANNER (Full-width image with overlaid text)
+       ======================================================== -->
+  <section class="hero-banner">
+    <img 
+      src="assets/fees-admin-top.png" 
+      alt="Fees Management" 
+      class="hero-banner-img"
+      onerror="this.onerror=null; this.src='admin/assets/fees-admin-top.png';" 
+    />
+    <div class="wrap banner-text-wrap">
+      <div class="banner-copy">
+        <div class="banner-breadcrumb">
+          <i class="fa-solid fa-house"></i>
+          <a href="index.html">Home</a>
+          <span class="sep">&gt;</span>
+          <span class="current">Fees Management</span>
+        </div>
+        <h1 class="banner-title">Fees <span class="highlight">Management</span></h1>
+        <p class="banner-desc">Manage fee structure, collect payments, track dues and generate receipts effortlessly.</p>
+        <div class="banner-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MAIN PAGE CONTENT (Inside .wrap)
+       ======================================================== -->
+  <main class="main-content">
+    <div class="wrap">
+
+      <!-- 2. KPI METRIC STAT CARDS (4 in a row) -->
+      <section class="stats-row">
+      <!-- Card 1: Total Students -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap blue">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">1,250</span>
+            <span class="stat-title">Total Students</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#1d72f2" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Card 2: Total Fees -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap yellow">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">₹ 12,50,000</span>
+            <span class="stat-title">Total Fees</span>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#f59e0b" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Card 3: Collected -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">₹ 9,85,000</span>
+            <div class="stat-title-row">
+              <span class="stat-title">Collected</span>
+              <span class="stat-pct-pill green">78.8%</span>
+            </div>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#16a34a" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Card 4: Pending -->
+      <div class="stat-card">
+        <div class="stat-main">
+          <div class="stat-icon-wrap red">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">₹ 2,65,000</span>
+            <div class="stat-title-row">
+              <span class="stat-title">Pending</span>
+              <span class="stat-pct-pill red">21.2%</span>
+            </div>
+          </div>
+        </div>
+        <svg class="stat-card-wave" viewBox="0 0 100 50" fill="none">
+          <path d="M0 35 Q 25 15, 50 35 T 100 35" stroke="#ef4444" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. SUB-TABS NAVIGATION (Pills matching mockup) -->
+    <section class="subtabs-container">
+      <button class="subtab-btn active" id="tabFeeCollection" onclick="switchSubTab('collection')">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <span>Fee Collection</span>
+      </button>
+      <button class="subtab-btn" id="tabFeeStructure" onclick="switchSubTab('structure')">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Fee Structure</span>
+      </button>
+      <button class="subtab-btn" id="tabPaymentRecords" onclick="switchSubTab('records')">
+        <i class="fa-solid fa-receipt"></i>
+        <span>Payment Records</span>
+      </button>
+      <button class="subtab-btn" id="tabDueList" onclick="switchSubTab('dues')">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Due List</span>
+      </button>
+      <button class="subtab-btn" id="tabFeeReports" onclick="switchSubTab('reports')">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Fee Reports</span>
+      </button>
+    </section>
+
+    <!-- 4. TWO-COLUMN MAIN CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN: RECENT FEE COLLECTIONS -->
+      <div class="fee-card">
+
+        <!-- Card Header -->
+        <div class="fee-card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h2 class="card-main-heading">Recent Fee Collections</h2>
+          </div>
+          <a href="admin/fee-admin.html" class="view-all-link">
+            <span>View All</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Filter Controls Wrap -->
+        <div class="filter-controls-wrap">
+          <!-- Row 1: Dropdown Filters -->
+          <div class="filter-row-1">
+            <!-- Class Selector -->
+            <div class="filter-item">
+              <label class="filter-label" for="classSelect">Class</label>
+              <div class="select-wrapper">
+                <select id="classSelect" class="filter-select" onchange="applyFilters()">
+                  <option value="all" selected>All Classes</option>
+                  <option value="10-A">Class 10-A</option>
+                  <option value="10-B">Class 10-B</option>
+                  <option value="9-A">Class 9-A</option>
+                  <option value="8-A">Class 8-A</option>
+                  <option value="7-B">Class 7-B</option>
+                  <option value="6-A">Class 6-A</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <!-- Section Selector -->
+            <div class="filter-item">
+              <label class="filter-label" for="sectionSelect">Section</label>
+              <div class="select-wrapper">
+                <select id="sectionSelect" class="filter-select" onchange="applyFilters()">
+                  <option value="all" selected>All Sections</option>
+                  <option value="A">Section A</option>
+                  <option value="B">Section B</option>
+                  <option value="C">Section C</option>
+                  <option value="D">Section D</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <!-- Fee Type Selector -->
+            <div class="filter-item">
+              <label class="filter-label" for="feeTypeSelect">Fee Type</label>
+              <div class="select-wrapper">
+                <select id="feeTypeSelect" class="filter-select" onchange="applyFilters()">
+                  <option value="all" selected>All Fee Types</option>
+                  <option value="Annual Fee">Annual Fee</option>
+                  <option value="Tuition Fee">Tuition Fee</option>
+                  <option value="Exam Fee">Exam Fee</option>
+                  <option value="Transport Fee">Transport Fee</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <!-- Date Range Selector -->
+            <div class="filter-item">
+              <label class="filter-label">Date Range</label>
+              <div class="date-filter-box" onclick="showToast('Date range: This Month selected')">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>This Month</span>
+                <i class="fa-solid fa-chevron-down select-chevron" style="position:static; transform:none;"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Search Input -->
+          <div class="filter-row-2">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input 
+                type="text" 
+                class="search-input" 
+                id="feeSearchInput" 
+                placeholder="Search by Student Name or Adm. No."
+                oninput="applyFilters()"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Fee Data Table & Mobile Responsive Cards -->
+        <div class="table-wrapper">
+          <!-- Desktop Table (Visible > 768px) -->
+          <table class="fee-table desktop-table" id="feeTable">
+            <thead>
+              <tr>
+                <th style="width: 44px; text-align: center;">#</th>
+                <th style="width: 125px;">Admission No.</th>
+                <th>Student Name</th>
+                <th style="width: 75px;">Class</th>
+                <th style="width: 120px;">Fee Type</th>
+                <th style="width: 100px;">Amount</th>
+                <th style="width: 120px;">Payment Date</th>
+                <th style="width: 110px;">Status</th>
+                <th style="width: 85px; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="feeTableBody">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+
+          <!-- Mobile Fee Cards (Visible <= 768px - Strictly Zero Scrollbar) -->
+          <div class="mobile-fee-cards" id="mobileFeeCards">
+            <!-- Rendered via JavaScript -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR CARDS -->
+      <aside class="sidebar-cards">
+
+        <!-- Card 1: Fee Collection Overview -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-chart-column"></i>
+            <h2 class="side-card-title">Fee Collection Overview</h2>
+          </div>
+
+          <!-- Donut Chart & Legend -->
+          <div class="overview-body">
+            <!-- Donut SVG Wrap -->
+            <div class="donut-chart-wrap">
+              <svg width="135" height="135" viewBox="0 0 135 135">
+                <circle cx="67.5" cy="67.5" r="54" stroke="#f1f5f9" stroke-width="13" fill="none" />
+                <circle id="donutPendingArc" cx="67.5" cy="67.5" r="54" stroke="#ef4444" stroke-width="13" fill="none"
+                  stroke-dasharray="339.29" stroke-dashoffset="0" stroke-linecap="round"
+                  transform="rotate(-90 67.5 67.5)" />
+                <circle id="donutCollectedArc" cx="67.5" cy="67.5" r="54" stroke="#10b981" stroke-width="13" fill="none"
+                  stroke-dasharray="267.36 339.29" stroke-dashoffset="0" stroke-linecap="round"
+                  transform="rotate(-90 67.5 67.5)" />
+              </svg>
+
+              <!-- Center Text -->
+              <div class="donut-center-info">
+                <span class="donut-pct-text">78.8%</span>
+                <span class="donut-sub-text">Collected</span>
+              </div>
+            </div>
+
+            <!-- Breakdown Legend -->
+            <div class="overview-stats-list">
+              <div class="overview-stat-row">
+                <div class="stat-label-wrap">
+                  <span class="circle-dot green"></span>
+                  <span>Collected :</span>
+                </div>
+                <span class="stat-amount-text">₹ 9,85,000</span>
+              </div>
+
+              <div class="overview-stat-row">
+                <div class="stat-label-wrap">
+                  <span class="circle-dot red"></span>
+                  <span>Pending :</span>
+                </div>
+                <span class="stat-amount-text">₹ 2,65,000</span>
+              </div>
+
+              <div class="overview-stat-row">
+                <div class="stat-label-wrap">
+                  <span class="circle-dot blue"></span>
+                  <span>Total :</span>
+                </div>
+                <span class="stat-amount-text">₹ 12,50,000</span>
+              </div>
+            </div>
+
+            <!-- Stylized Bar Accent -->
+            <div class="overview-bars-graphic">
+              <div class="chart-bar-item" style="height: 25px;"></div>
+              <div class="chart-bar-item" style="height: 38px;"></div>
+              <div class="chart-bar-item" style="height: 50px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Quick Actions (3 Column Row) -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h2 class="side-card-title">Quick Actions</h2>
+          </div>
+
+          <div class="quick-actions-3col">
+            <!-- 1. Collect Fee -->
+            <div class="quick-action-card green" onclick="openModal('collectFeeModal')">
+              <div class="qa-icon-wrap green">
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+              <span class="qa-title">Collect Fee</span>
+            </div>
+
+            <!-- 2. Generate Receipt -->
+            <div class="quick-action-card blue" onclick="openModal('receiptModal')">
+              <div class="qa-icon-wrap blue">
+                <i class="fa-solid fa-receipt"></i>
+              </div>
+              <span class="qa-title">Generate Receipt</span>
+            </div>
+
+            <!-- 3. Send Reminder -->
+            <div class="quick-action-card purple" onclick="openModal('reminderModal')">
+              <div class="qa-icon-wrap purple">
+                <i class="fa-regular fa-bell"></i>
+              </div>
+              <span class="qa-title">Send Reminder</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================
+       FOOTER (Exact match to index.html)
+       ======================================================== -->
+  <footer class="site-footer footer">
+    <div class="wrap">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand Info & Socials -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="School Management System Home">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L4 14l20 10 20-10L24 4z" fill="#0d6efd" />
+              <path d="M9 19v12l15 8 15-8V19l-15 8-15-8z" fill="#0b5ed7" />
+              <path d="M15 28v7l9 5 9-5v-7l-9 5-9-5z" fill="#93c5fd" />
+              <path d="M42 15v14" stroke="#0d6efd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="footer-logo-text">
+              <strong>School Management</strong><br />System
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A complete and modern school management solution to simplify administration, academics, communication, and more.
+          </p>
+          <div class="footer-socials" aria-label="Social media channels">
+            <!-- Facebook -->
+            <a href="#" class="social-btn fb" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-btn ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn li" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="about-us.html"><span class="chevron">›</span> About Us</a></li>
+            <li><a href="module.html"><span class="chevron">›</span> Modules</a></li>
+            <li><a href="benifit.html"><span class="chevron">›</span> Benefits</a></li>
+            <li><a href="features.html"><span class="chevron">›</span> Features</a></li>
+            <li><a href="pricing.html"><span class="chevron">›</span> Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="features.html#schools"><span class="chevron">›</span> For Schools</a></li>
+            <li><a href="features.html#administrators"><span class="chevron">›</span> For Administrators</a></li>
+            <li><a href="features.html#teachers"><span class="chevron">›</span> For Teachers</a></li>
+            <li><a href="features.html#parents"><span class="chevron">›</span> For Parents</a></li>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Partner Program</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Help -->
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact-us.html"><span class="chevron">›</span> Contact Us</a></li>
+            <li><a href="support.html"><span class="chevron">›</span> Support</a></li>
+            <li><a href="features.html#services"><span class="chevron">›</span> Services</a></li>
+            <li><a href="pricing.html#faq"><span class="chevron">›</span> FAQ</a></li>
+            <li><a href="features.html#api"><span class="chevron">›</span> API Playground</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Subscribe to Our Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Subscribe to Our Newsletter</h4>
+          <p>Get the latest updates, features, and school management tips.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); showToast('Thank you for subscribing to our newsletter!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email address for newsletter" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="year">2026</span> Fordian Technologies. All Rights Reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       MODAL 1: COLLECT FEE MODAL
+       ======================================================== -->
+  <div class="modal-overlay" id="collectFeeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-wallet" style="color:var(--primary);"></i>
+          <h3 class="modal-title">Collect Student Fee</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('collectFeeModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Select Student</label>
+          <select id="collectStudentSelect" class="filter-select">
+            <option value="1">ADM1001 - Aryan Kumar (Class 10-A)</option>
+            <option value="2">ADM1002 - Ananya Behera (Class 10-A)</option>
+            <option value="3">ADM1003 - Rohit Patra (Class 10-A)</option>
+            <option value="4">ADM1004 - Sneha Das (Class 10-A)</option>
+            <option value="5">ADM1005 - Subham Jena (Class 10-A)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fee Type</label>
+          <select id="collectFeeType" class="filter-select">
+            <option value="Tuition Fee">Tuition Fee</option>
+            <option value="Annual Fee" selected>Annual Fee</option>
+            <option value="Exam Fee">Exam Fee</option>
+            <option value="Transport Fee">Transport Fee</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Payment Amount (₹)</label>
+          <input type="number" id="collectAmount" class="form-input" placeholder="e.g. 10000" value="10000">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Payment Mode</label>
+          <select id="collectPayMode" class="filter-select">
+            <option value="Cash">Cash</option>
+            <option value="UPI / QR" selected>UPI / QR Code</option>
+            <option value="Net Banking">Net Banking / NEFT</option>
+            <option value="Cheque">Cheque / Demand Draft</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('collectFeeModal')">Cancel</button>
+        <button class="btn-primary" onclick="submitFeePayment()">
+          <i class="fa-solid fa-check"></i>
+          <span>Record Payment</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: GENERATE RECEIPT MODAL
+       ======================================================== -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-receipt" style="color:var(--primary);"></i>
+          <h3 class="modal-title">Fee Payment Receipt</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('receiptModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="receiptPrintArea">
+        <div style="text-align:center; padding-bottom:12px; border-bottom:2px dashed #cbd5e1;">
+          <h4 style="font-size:17px; font-weight:800; color:#0b1f3b;">SCHOOL MANAGEMENT SYSTEM</h4>
+          <p style="font-size:12px; color:#64748b;">Affiliated to CBSE • Kendrapara, Odisha</p>
+          <p style="font-size:11.5px; color:#0b1f3b; font-weight:700; margin-top:4px;">Official Fee Payment Receipt</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12.5px; margin:12px 0;">
+          <div><span style="color:#64748b;">Receipt No:</span> <strong id="recNo">REC-2026-8921</strong></div>
+          <div><span style="color:#64748b;">Date:</span> <strong id="recDate">18 Nov 2026</strong></div>
+          <div><span style="color:#64748b;">Student:</span> <strong id="recStudentName">Aryan Kumar</strong></div>
+          <div><span style="color:#64748b;">Adm No:</span> <strong id="recAdmNo">ADM1001</strong></div>
+          <div><span style="color:#64748b;">Class:</span> <strong id="recClass">10-A</strong></div>
+          <div><span style="color:#64748b;">Session:</span> <strong>2026 – 2027</strong></div>
+        </div>
+
+        <div style="border:1px solid #e2eaf4; border-radius:8px; overflow:hidden; margin-top:8px;">
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+            <thead style="background:#f8fafc; border-bottom:1px solid #e2eaf4;">
+              <tr>
+                <th style="padding:8px 12px; text-align:left; color:#475569;">Fee Particulars</th>
+                <th style="padding:8px 12px; text-align:right; color:#475569;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px 12px; font-weight:600;" id="recFeeType">Annual Fee</td>
+                <td style="padding:10px 12px; text-align:right; font-weight:750;" id="recAmount">₹ 10,000</td>
+              </tr>
+              <tr style="background:#f8fafc; border-top:1px solid #e2eaf4;">
+                <td style="padding:10px 12px; font-weight:800; color:#0b1f3b;">Total Paid</td>
+                <td style="padding:10px 12px; text-align:right; font-weight:850; color:#16a34a;" id="recTotalPaid">₹ 10,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('receiptModal')">Close</button>
+        <button class="btn-primary" onclick="printReceipt()">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Receipt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: SEND REMINDER MODAL
+       ======================================================== -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-regular fa-bell" style="color:#f59e0b;"></i>
+          <h3 class="modal-title">Send Fee Reminder</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('reminderModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Reminder Target</label>
+          <select class="filter-select">
+            <option>All Students with Pending Fees (42 Students)</option>
+            <option>Class 10 Pending Students (8 Students)</option>
+            <option>Overdue > 15 Days</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notification Channels</label>
+          <div style="display:flex; gap:16px; margin-top:4px;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" checked accent-color="#1d72f2"> SMS Alert
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" checked accent-color="#1d72f2"> WhatsApp Notice
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" accent-color="#1d72f2"> Email
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message Preview</label>
+          <textarea class="form-input" rows="3" style="resize:none;" readonly>Dear Parent, gentle reminder that school fees for your ward are due. Kindly clear the pending balance through the online portal or school accounts office. Thank you!</textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('reminderModal')">Cancel</button>
+        <button class="btn-primary" onclick="closeModal('reminderModal'); showToast('Reminders dispatched via SMS & WhatsApp!');">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Send Reminders</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- ========================================================
+       JAVASCRIPT LOGIC & INTERACTIONS
+       ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // RECENT FEE COLLECTIONS DATASET
+    // ----------------------------------------------------
+    const feeRecordsData = [
+      {
+        id: 1,
+        admNo: 'ADM1001',
+        name: 'Aryan Kumar',
+        class: '10-A',
+        feeType: 'Annual Fee',
+        amount: 10000,
+        date: '18 Nov 2026',
+        status: 'paid',
+        photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=faces'
+      },
+      {
+        id: 2,
+        admNo: 'ADM1002',
+        name: 'Ananya Behera',
+        class: '10-A',
+        feeType: 'Tuition Fee',
+        amount: 8000,
+        date: '17 Nov 2026',
+        status: 'partial',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces'
+      },
+      {
+        id: 3,
+        admNo: 'ADM1003',
+        name: 'Rohit Patra',
+        class: '10-A',
+        feeType: 'Annual Fee',
+        amount: 10000,
+        date: '16 Nov 2026',
+        status: 'pending',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces'
+      },
+      {
+        id: 4,
+        admNo: 'ADM1004',
+        name: 'Sneha Das',
+        class: '10-A',
+        feeType: 'Tuition Fee',
+        amount: 10000,
+        date: '16 Nov 2026',
+        status: 'paid',
+        photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces'
+      },
+      {
+        id: 5,
+        admNo: 'ADM1005',
+        name: 'Subham Jena',
+        class: '10-A',
+        feeType: 'Exam Fee',
+        amount: 5000,
+        date: '15 Nov 2026',
+        status: 'paid',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces'
+      }
+    ];
+
+    function getFallbackAvatar(name) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'ST';
+      return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbeafe' rx='40'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' font-weight='700' fill='%231d72f2'%3E${initials}%3C/text%3E%3C/svg%3E`;
+    }
+
+    let filteredRecords = [...feeRecordsData];
+    let selectedStudentForReceipt = feeRecordsData[0];
+
+    function formatINR(val) {
+      return '₹ ' + Number(val).toLocaleString('en-IN');
+    }
+
+    // ----------------------------------------------------
+    // RENDER RECENT FEE COLLECTIONS
+    // ----------------------------------------------------
+    function renderTable() {
+      const tbody = document.getElementById('feeTableBody');
+      const mobileCards = document.getElementById('mobileFeeCards');
+      if (tbody) tbody.innerHTML = '';
+      if (mobileCards) mobileCards.innerHTML = '';
+
+      if (filteredRecords.length === 0) {
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="9" style="text-align:center; padding:36px; color:#64748b;">
+                <i class="fa-solid fa-folder-open" style="font-size:28px; margin-bottom:8px; color:#94a3b8; display:block;"></i>
+                No matching fee records found.
+              </td>
+            </tr>
+          `;
+        }
+        if (mobileCards) {
+          mobileCards.innerHTML = `
+            <div style="text-align:center; padding:32px 16px; background:#ffffff; border:1px solid #e2eaf4; border-radius:16px; color:#64748b;">
+              <i class="fa-solid fa-folder-open" style="font-size:28px; margin-bottom:8px; color:#94a3b8; display:block;"></i>
+              No matching fee records found.
+            </div>
+          `;
+        }
+        return;
+      }
+
+      filteredRecords.forEach((item, idx) => {
+        let statusBadge = '';
+        if (item.status === 'paid') {
+          statusBadge = `<span class="status-pill paid"><i class="fa-solid fa-check"></i> Paid</span>`;
+        } else if (item.status === 'partial') {
+          statusBadge = `<span class="status-pill partial"><i class="fa-solid fa-hourglass-half"></i> Partial</span>`;
+        } else {
+          statusBadge = `<span class="status-pill pending"><i class="fa-solid fa-circle-xmark"></i> Pending</span>`;
+        }
+
+        // 1. Desktop Table Row
+        if (tbody) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="table-index">${idx + 1}</td>
+            <td class="table-adm">${item.admNo}</td>
+            <td>
+              <div class="student-cell">
+                <img 
+                  src="${item.photo}" 
+                  alt="${item.name}" 
+                  class="student-avatar"
+                  onerror="this.onerror=null; this.src='${getFallbackAvatar(item.name)}';"
+                >
+                <span class="student-name">${item.name}</span>
+              </div>
+            </td>
+            <td class="table-class">${item.class}</td>
+            <td class="table-type">${item.feeType}</td>
+            <td class="amount-bold">${formatINR(item.amount)}</td>
+            <td class="table-date">${item.date}</td>
+            <td>${statusBadge}</td>
+            <td style="text-align:center;">
+              <button class="btn-action-view-text" onclick="viewReceiptForItem(${item.id})" title="View Details">
+                <i class="fa-regular fa-eye"></i>
+                <span>View</span>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        // 2. Mobile Card Row (Strictly zero scrollbar!)
+        if (mobileCards) {
+          const card = document.createElement('div');
+          card.className = 'mobile-fee-card';
+          card.innerHTML = `
+            <div class="mfc-top-row">
+              <div class="mfc-student-group">
+                <img 
+                  src="${item.photo}" 
+                  alt="${item.name}" 
+                  class="mfc-avatar"
+                  onerror="this.onerror=null; this.src='${getFallbackAvatar(item.name)}';"
+                >
+                <div class="mfc-student-meta">
+                  <span class="mfc-student-name">${item.name}</span>
+                  <div class="mfc-badges-sub">
+                    <span class="mfc-adm-badge">${item.admNo}</span>
+                    <span class="mfc-sep">•</span>
+                    <span class="mfc-class-pill">${item.class}</span>
+                  </div>
+                </div>
+              </div>
+              <div>${statusBadge}</div>
+            </div>
+
+            <div class="mfc-middle-row">
+              <div class="mfc-type-tag">
+                <i class="fa-solid fa-receipt"></i>
+                <span>${item.feeType}</span>
+              </div>
+              <span style="color:#64748b; font-weight:600;">${item.date}</span>
+            </div>
+
+            <div class="mfc-bottom-row">
+              <div class="mfc-amount-box">
+                <span class="mfc-amount-label">Amount</span>
+                <span class="mfc-amount-val">${formatINR(item.amount)}</span>
+              </div>
+              <button class="btn-action-view-text" onclick="viewReceiptForItem(${item.id})">
+                <i class="fa-regular fa-eye"></i>
+                <span>View Details</span>
+              </button>
+            </div>
+          `;
+          mobileCards.appendChild(card);
+        }
+      });
+    }
+
+    function viewReceiptForItem(id) {
+      const student = feeRecordsData.find(s => s.id === id);
+      if (student) {
+        selectedStudentForReceipt = student;
+        document.getElementById('recStudentName').textContent = student.name;
+        document.getElementById('recAdmNo').textContent = student.admNo;
+        document.getElementById('recClass').textContent = student.class;
+        document.getElementById('recFeeType').textContent = student.feeType;
+        document.getElementById('recAmount').textContent = formatINR(student.amount);
+        document.getElementById('recTotalPaid').textContent = formatINR(student.amount);
+        document.getElementById('recDate').textContent = student.date;
+      }
+      openModal('receiptModal');
+    }
+
+    function applyFilters() {
+      const classVal = document.getElementById('classSelect').value;
+      const sectionVal = document.getElementById('sectionSelect').value;
+      const feeTypeVal = document.getElementById('feeTypeSelect').value;
+      const searchVal = document.getElementById('feeSearchInput').value.trim().toLowerCase();
+
+      filteredRecords = feeRecordsData.filter(item => {
+        const matchClass = (classVal === 'all') || (item.class === classVal);
+        const itemSec = item.class.split('-')[1] || '';
+        const matchSection = (sectionVal === 'all') || (itemSec === sectionVal);
+        const matchFeeType = (feeTypeVal === 'all') || (item.feeType === feeTypeVal);
+        const matchSearch = (!searchVal) || 
+          item.name.toLowerCase().includes(searchVal) || 
+          item.admNo.toLowerCase().includes(searchVal);
+
+        return matchClass && matchSection && matchFeeType && matchSearch;
+      });
+
+      renderTable();
+    }
+
+    function switchSubTab(key) {
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+      if (key === 'collection') document.getElementById('tabFeeCollection').classList.add('active');
+      if (key === 'structure') document.getElementById('tabFeeStructure').classList.add('active');
+      if (key === 'records') document.getElementById('tabPaymentRecords').classList.add('active');
+      if (key === 'dues') document.getElementById('tabDueList').classList.add('active');
+      if (key === 'reports') document.getElementById('tabFeeReports').classList.add('active');
+      showToast(`Switched to: ${key.toUpperCase()} view`);
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('active');
+    }
+
+    function submitFeePayment() {
+      closeModal('collectFeeModal');
+      showToast('Fee payment recorded successfully!');
+    }
+
+    function printReceipt() {
+      closeModal('receiptModal');
+      showToast('Opening official printable receipt...');
+      setTimeout(() => { window.print(); }, 400);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.add('show');
+        toastTimer = setTimeout(() => { box.classList.remove('show'); }, 3000);
+      }
+    }
+
+    // Mobile navigation toggle (match index.html)
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation",
+        );
+        menuButton.textContent = open ? "×" : "☰";
+      });
+      menu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }),
+      );
+      document.addEventListener("click", (e) => {
+        if (
+          menu &&
+          menu.classList.contains("open") &&
+          !menu.contains(e.target) &&
+          !menuButton.contains(e.target)
+        ) {
+          menu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }
+      });
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+      o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('active'); });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('active'));
+    });
+
+    // Year update for copyright
+    const yearEl = document.querySelector("#year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+    });
+  </script>
+</body>
+
+</html>
